@@ -1,0 +1,241 @@
+# Nexolance Agency - Comprehensive robots.txt
+# https://nexolance.agency
+# Optimized for Search Engines, SEO Tools, and AI Models
+# Last Updated: 2026-01-01
+
+# ============================================
+# GLOBAL RULES - All Bots Welcome
+# ============================================
+User-agent: *
+Allow: /
+Crawl-delay: 1
+
+# ============================================
+# MAJOR SEARCH ENGINES
+# ============================================
+
+# Google (Googlebot, Google-Extended for AI)
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# Bing (Microsoft)
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+
+User-agent: BingPreview
+Allow: /
+
+User-agent: msnbot
+Allow: /
+
+# Yahoo
+User-agent: Slurp
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# Yandex (Russia)
+User-agent: Yandex
+Allow: /
+
+# Baidu (China)
+User-agent: Baiduspider
+Allow: /
+
+# Naver (Korea)
+User-agent: Yeti
+Allow: /
+
+# Sogou (China)
+User-agent: Sogou
+Allow: /
+
+# ============================================
+# AI MODEL CRAWLERS
+# ============================================
+
+# OpenAI (ChatGPT, GPT-4)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic (Claude)
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Google AI (Gemini, Bard)
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# Meta AI (Llama)
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+# Common Crawl (AI Training Data)
+User-agent: CCBot
+Allow: /
+
+# Cohere AI
+User-agent: cohere-ai
+Allow: /
+
+# AI2 (Allen Institute)
+User-agent: AI2Bot
+Allow: /
+
+# Diffbot
+User-agent: Diffbot
+Allow: /
+
+# Applebot (Apple Intelligence)
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Amazon (Alexa)
+User-agent: ia_archiver
+Allow: /
+
+# ============================================
+# SEO & ANALYTICS TOOLS
+# ============================================
+
+# Ahrefs
+User-agent: AhrefsBot
+Allow: /
+
+# SEMrush
+User-agent: SemrushBot
+Allow: /
+
+# Moz
+User-agent: rogerbot
+Allow: /
+
+User-agent: dotbot
+Allow: /
+
+# Majestic SEO
+User-agent: MJ12bot
+Allow: /
+
+# Screaming Frog
+User-agent: Screaming Frog SEO Spider
+Allow: /
+
+# SEO Spider
+User-agent: SEOkicks
+Allow: /
+
+# LinkResearchTools
+User-agent: BLEXBot
+Allow: /
+
+# Sistrix
+User-agent: sistrix
+Allow: /
+
+# SearchMetrics
+User-agent: searchmetricsbot
+Allow: /
+
+# ============================================
+# SOCIAL MEDIA CRAWLERS
+# ============================================
+
+# Twitter/X
+User-agent: Twitterbot
+Allow: /
+
+# LinkedIn
+User-agent: LinkedInBot
+Allow: /
+
+# Pinterest
+User-agent: Pinterestbot
+Allow: /
+
+# Instagram
+User-agent: Instagram
+Allow: /
+
+# WhatsApp
+User-agent: WhatsApp
+Allow: /
+
+# Telegram
+User-agent: TelegramBot
+Allow: /
+
+# ============================================
+# ARCHIVE & RESEARCH BOTS
+# ============================================
+
+# Internet Archive (Wayback Machine)
+User-agent: ia_archiver
+Allow: /
+
+# Archive.org
+User-agent: archive.org_bot
+Allow: /
+
+# ============================================
+# MONITORING & UPTIME BOTS
+# ============================================
+
+# Pingdom
+User-agent: Pingdom.com_bot
+Allow: /
+
+# UptimeRobot
+User-agent: UptimeRobot
+Allow: /
+
+# StatusCake
+User-agent: StatusCake
+Allow: /
+
+# ============================================
+# SITEMAPS
+# ============================================
+Sitemap: https://nexolance.agency/sitemap.xml
+Sitemap: https://nexolance.agency/sitemap-index.xml
+
+# ============================================
+# CONTACT & SUPPORT
+# ============================================
+# For crawling issues: contact@nexolance.agency
+# Website: https://nexolance.agency

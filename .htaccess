@@ -1,0 +1,38 @@
+# 🚀 Nexolance Agency - cPanel Node.js .htaccess (Vercel-Compatible Version)
+# IMPORTANT: This file is for cPanel ONLY. Vercel uses vercel.json.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Force HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 2. Skip rewrite for existing files/directories
+    # This allows images, CSS, and JS in your /public folder to be served directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 3. Pass everything else to the Node.js Application (Passenger)
+    # This is the standard entry point for cPanel Node.js Apps
+    RewriteRule ^(.*)$ server.js/$1 [PT,L]
+</IfModule>
+
+# 4. Cache Control for Speed
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# 5. Safety/Security Headers (Simplified to prevent 500 errors)
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
