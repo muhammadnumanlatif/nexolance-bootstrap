@@ -97,54 +97,80 @@ const Testimonials = () => {
     );
 
     return (
-        <section className="py-16 px-6 bg-kansas-night relative overflow-hidden">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
+    return (
+        <section className="section-spacing px-6 bg-kansas-night relative overflow-hidden">
+            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
 
             <div className="max-w-7xl mx-auto relative z-10">
-                <div className="text-center mb-6 md:mb-8">
-                    <h2 className="fluid-h2 font-bold mb-3 md:mb-4 uppercase tracking-tighter">Verified Testimonials</h2>
-                    <p className="text-slate-500 font-mono text-[10px] md:text-sm uppercase tracking-widest leading-none">Feedback from 1600+ performance nodes</p>
+                <div className="text-center mb-16 md:mb-24">
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/10 mb-6"
+                    >
+                        <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">Social proof matrix</span>
+                    </motion.div>
+                    <h2 className="fluid-h2 text-white italic tracking-[-0.05em] mb-6">
+                        Verified <span className="glow-text">Feedback.</span>
+                    </h2>
+                    <p className="text-slate-500 text-sm md:text-lg max-w-xl mx-auto font-medium">
+                        Insights from over 1,600 successful performance node deployments across the global grid.
+                    </p>
                 </div>
 
-                {/* Desktop Grid Layout */}
-                <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Desktop and Mobile Snap Container */}
+                <div className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 scrollbar-hide -mx-6 px-6 md:mx-0 md:px-0">
                     {testimonials.map((t, idx) => (
-                        <TestimonialCard key={idx} t={t} idx={idx} />
+                        <motion.div
+                            key={idx}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: idx * 0.1 }}
+                            className="min-w-[85vw] md:min-w-0 snap-center"
+                        >
+                            <div className="glass-card p-8 h-full border-white/5 hover:border-emerald-500/20 transition-all duration-500 group">
+                                <div className="flex items-center justify-between mb-8">
+                                    <div className="flex items-center gap-4">
+                                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-white/10 flex items-center justify-center text-emerald-400 font-bold text-lg">
+                                            {t.author[0]}
+                                        </div>
+                                        <div>
+                                            <h4 className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">{t.author}</h4>
+                                            <p className="text-[10px] text-slate-500 font-mono uppercase tracking-widest">{t.location}</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex gap-0.5">
+                                        {[1, 2, 3, 4, 5].map(i => (
+                                            <Star key={i} size={10} className="text-emerald-500 fill-emerald-500" />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="relative mb-8">
+                                    <p className="text-slate-400 text-sm leading-relaxed relative z-10">
+                                        "{t.text}"
+                                    </p>
+                                </div>
+
+                                <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                                    <div className="flex flex-col gap-1">
+                                        <span className="text-[9px] font-mono text-emerald-500/50 uppercase tracking-widest font-bold">Node type</span>
+                                        <span className="text-[10px] text-slate-400 font-medium">{t.nodeType}</span>
+                                    </div>
+                                    <div className="text-[10px] font-mono text-slate-600 uppercase font-black">{t.platform}</div>
+                                </div>
+                            </div>
+                        </motion.div>
                     ))}
                 </div>
 
-                {/* Mobile Carousel Layout */}
-                <div className="md:hidden relative">
-                    <div className="overflow-hidden">
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={activeIndex}
-                                initial={{ opacity: 0, x: 50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -50 }}
-                                transition={{ duration: 0.5 }}
-                            >
-                                <TestimonialCard t={testimonials[activeIndex]} idx={activeIndex} isMobile={true} />
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
-
-                    <div className="flex justify-between items-center mt-8">
-                        <button onClick={prevSlide} className="p-3 bg-white/5 border border-white/10 rounded-full text-white/50 hover:text-emerald-500 transition-colors">
-                            <ChevronLeft size={20} />
-                        </button>
-                        <div className="flex gap-2">
-                            {testimonials.map((_, i) => (
-                                <div
-                                    key={i}
-                                    className={`h-1 rounded-full transition-all duration-300 ${activeIndex === i ? 'w-6 bg-emerald-500' : 'w-2 bg-white/10'}`}
-                                />
-                            ))}
-                        </div>
-                        <button onClick={nextSlide} className="p-3 bg-white/5 border border-white/10 rounded-full text-white/50 hover:text-emerald-500 transition-colors">
-                            <ChevronRight size={20} />
-                        </button>
-                    </div>
+                {/* Mobile Scroll Indicator */}
+                <div className="mt-12 flex justify-center gap-2 md:hidden">
+                    {testimonials.slice(0, 6).map((_, i) => (
+                        <div key={i} className="h-1 w-4 rounded-full bg-white/10" />
+                    ))}
                 </div>
             </div>
         </section>

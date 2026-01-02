@@ -58,98 +58,107 @@ const LiveStatsCounter = () => {
         return () => observer.disconnect();
     }, []);
 
-    const Counter = ({ value, suffix }) => {
+    const RadialProgress = ({ value, suffix, color, icon: Icon, isInView }) => {
         const [count, setCount] = useState(0);
+        const circumference = 2 * Math.PI * 45; // radius is 45
+        const offset = circumference - (count / (value * 1.2)) * circumference; // Normalize to somewhat more than 100% for effect
 
         useEffect(() => {
             if (!isInView) return;
+            const duration = 2000;
+            const start = 0;
+            const end = value;
+            const startTime = performance.now();
 
-            const duration = 2000; // 2 seconds
-            const steps = 60;
-            const increment = value / steps;
-            let current = 0;
-
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= value) {
-                    setCount(value);
-                    clearInterval(timer);
-                } else {
-                    setCount(Math.floor(current));
-                }
-            }, duration / steps);
-
-            return () => clearInterval(timer);
+            const animate = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                setCount(progress * end);
+                if (progress < 1) requestAnimationFrame(animate);
+            };
+            requestAnimationFrame(animate);
         }, [isInView, value]);
 
         return (
-            <span className="font-black">
-                {count.toLocaleString()}{suffix}
-            </span>
+            <div className="relative flex flex-col items-center text-center p-6 group">
+                <div className="relative w-32 h-32 md:w-48 md:h-48 mb-6">
+                    <svg className="w-full h-full -rotate-90 transform">
+                        <circle
+                            cx="50%"
+                            cy="50%"
+                            r="45%"
+                            className="stroke-white/5 fill-transparent"
+                            strokeWidth="2"
+                        />
+                        <motion.circle
+                            cx="50%"
+                            cy="50%"
+                            r="45%"
+                            className="stroke-emerald-500 fill-transparent"
+                            strokeWidth="2"
+                            strokeDasharray={circumference}
+                            initial={{ strokeDashoffset: circumference }}
+                            animate={isInView ? { strokeDashoffset: circumference - (Math.min(count / (value * 1.05), 0.95)) * circumference } : {}}
+                            transition={{ duration: 2, ease: "easeOut" }}
+                            strokeLinecap="round"
+                        />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                        <Icon size={20} className="text-emerald-500 mb-2 opacity-30 group-hover:opacity-100 transition-opacity" />
+                        <div className="text-2xl md:text-4xl font-black text-white tracking-tighter">
+                            {count < 1 && value > 1 ? count.toFixed(1) : Math.floor(count).toLocaleString()}{suffix}
+                        </div>
+                    </div>
+                </div>
+            </div>
         );
     };
 
     return (
-        <section ref={sectionRef} className="py-12 md:py-20 px-6 bg-gradient-to-b from-kansas-night to-slate-950 relative overflow-hidden">
-            {/* Background Grid */}
-            <div className="absolute inset-0 opacity-5">
-                <div className="absolute inset-0" style={{
-                    backgroundImage: 'linear-gradient(to right, rgba(16,185,129,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,185,129,0.1) 1px, transparent 1px)',
-                    backgroundSize: '40px 40px'
-                }} />
-            </div>
-
+        <section ref={sectionRef} className="section-spacing px-6 relative overflow-hidden bg-kansas-night">
             <div className="max-w-7xl mx-auto relative z-10">
                 {/* Header */}
-                <div className="text-center mb-10 md:mb-16">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-4">
-                        <Activity size={12} className="text-emerald-500 animate-pulse" />
-                        <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">LIVE_METRICS_SYNC</span>
-                    </div>
-                    <h2 className="fluid-h2 font-black text-white uppercase italic tracking-tighter leading-none mb-4">
-                        Real-Time <span className="glow-text">Performance</span>
+                <div className="text-center mb-16 md:mb-24">
+                    <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : {}}
+                        className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/10 mb-6"
+                    >
+                        <span className="relative flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">Real-time synchronization</span>
+                    </motion.div>
+                    <h2 className="fluid-h2 text-white italic tracking-[-0.05em] mb-6">
+                        Dominate your <span className="glow-text">Market Hub.</span>
                     </h2>
-                    <p className="text-slate-400 text-xs md:text-base italic max-w-2xl mx-auto">
-                        Our Kansas digital infrastructure is actively synchronizing growth across the entire regional grid.
+                    <p className="text-slate-500 text-sm md:text-lg max-w-xl mx-auto font-medium">
+                        Our regional infrastructure is actively scaling growth across the entire Kansas digital grid.
                     </p>
                 </div>
 
                 {/* Stats Grid */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {stats.map((stat, index) => (
                         <motion.div
                             key={stat.label}
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 20 }}
                             animate={isInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ delay: index * 0.1, duration: 0.5 }}
-                            className="glass-card p-4 md:p-8 border-white/5 hover:border-emerald-500/30 transition-all group relative overflow-hidden"
+                            transition={{ delay: index * 0.1 }}
+                            className="flex flex-col items-center"
                         >
-                            {/* Glow Effect */}
-                            <div className={`absolute inset-0 bg-gradient-to-br from-${stat.color}-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity`} />
-
-                            {/* Icon */}
-                            <div className={`w-10 h-10 md:w-14 md:h-14 bg-${stat.color}-500/10 border border-${stat.color}-500/20 rounded-xl md:rounded-2xl flex items-center justify-center mb-4 md:mb-6 group-hover:scale-110 transition-transform`}>
-                                <stat.icon size={20} className={`text-${stat.color}-500`} />
-                            </div>
-
-                            {/* Value */}
-                            <div className={`text-2xl md:text-5xl font-black text-${stat.color}-500 mb-2 md:mb-3 leading-none`}>
-                                <Counter value={stat.value} suffix={stat.suffix} />
-                            </div>
-
-                            {/* Label */}
-                            <div className="text-[8px] md:text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1 md:mb-2">
-                                {stat.label}
-                            </div>
-
-                            {/* Description */}
-                            <div className="text-[10px] md:text-xs text-slate-400 italic leading-tight">
-                                {stat.description}
-                            </div>
-
-                            {/* Pulse Indicator */}
-                            <div className="absolute bottom-4 right-4">
-                                <div className={`w-2 h-2 bg-${stat.color}-500 rounded-full animate-pulse`} />
+                            <RadialProgress
+                                {...stat}
+                                isInView={isInView}
+                            />
+                            <div className="text-center -mt-4">
+                                <div className="text-[10px] font-mono text-emerald-500 uppercase tracking-[0.3em] font-bold mb-3">
+                                    {stat.label.replace('_', ' ')}
+                                </div>
+                                <p className="text-xs md:text-sm text-slate-500 font-medium leading-relaxed max-w-[200px]">
+                                    {stat.description}
+                                </p>
                             </div>
                         </motion.div>
                     ))}
@@ -160,17 +169,14 @@ const LiveStatsCounter = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: 0.6 }}
-                    className="mt-12 text-center"
+                    className="mt-20 md:mt-32 text-center"
                 >
-                    <p className="text-slate-500 text-sm font-mono uppercase tracking-widest mb-4">
-                        Ready to join the Kansas growth matrix?
-                    </p>
                     <a
                         href="/initialize-project"
-                        className="inline-flex items-center gap-3 px-8 py-4 bg-emerald-500 text-slate-950 rounded-2xl font-black uppercase italic text-sm shadow-[0_0_30px_rgba(16,185,129,0.3)] hover:bg-emerald-400 transition-all group"
+                        className="glass-button !bg-emerald-600 hover:!bg-emerald-500 border-none !py-4 !px-10 inline-flex items-center gap-3 relative overflow-hidden group/btn"
                     >
-                        INITIALIZE YOUR NODE
-                        <Zap size={18} className="group-hover:rotate-12 transition-transform" />
+                        <span className="relative z-10 font-bold uppercase tracking-widest text-[11px]">Initialize Your Node</span>
+                        <Zap size={16} className="relative z-10 group-hover/btn:rotate-12 transition-transform" />
                     </a>
                 </motion.div>
             </div>

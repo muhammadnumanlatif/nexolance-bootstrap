@@ -6,7 +6,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/common/Header';
 import Footer from './components/common/Footer';
 import PulseTicker from './components/common/PulseTicker';
-import MobileStickyNav from './components/layout/MobileStickyNav';
+import FloatingActionHub from './components/layout/FloatingActionHub';
 import HolographicLoader from './components/common/HolographicLoader';
 import KnowledgeWidget from './components/common/KnowledgeWidget';
 import SyncTerminal from './components/common/SyncTerminal';
@@ -73,7 +73,7 @@ function App() {
           <SyncTerminal />
           <ExitIntentPopup />
           <ScrollToTop />
-          <MobileStickyNav />
+          <FloatingActionHub />
         </div>
       </HelmetProvider>
     </ErrorBoundary>

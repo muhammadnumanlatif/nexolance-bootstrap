@@ -35,28 +35,28 @@ const Home = () => {
             <SuccessStories />
 
             {/* Section 3: Smart Quote (Conversion Hub) */}
-            <section id="quote" className="py-24 px-6 relative overflow-hidden">
-                {/* Glow Padding */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-emerald-500/[0.02] blur-[150px] pointer-events-none" />
+            <section id="quote" className="section-spacing px-6 relative overflow-hidden bg-white/[0.01]">
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
 
                 <div className="max-w-7xl mx-auto relative z-10">
-                    <div className="text-center mb-20">
+                    <div className="text-center mb-16 md:mb-24">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
                             whileInView={{ opacity: 1, scale: 1 }}
-                            className="bg-slate-900 border border-emerald-500/30 p-4 rounded-xl inline-block mb-8 font-mono text-emerald-400 text-sm md:text-xl shadow-2xl shadow-emerald-500/10"
+                            className="inline-flex items-center gap-4 bg-slate-950/80 border border-white/5 p-4 rounded-2xl mb-12 font-mono text-emerald-400 text-xs md:text-sm shadow-2xl backdrop-blur-xl"
                         >
-                            <span className="text-slate-600">$</span> nexolance --calc-roi <span className="text-white px-2 py-0.5 bg-white/5 rounded border border-white/10 animate-pulse">[YOUR_BUSINESS]</span>
+                            <span className="text-slate-600">$</span>
+                            <span>nexolance --visualize-roi</span>
+                            <span className="text-white px-3 py-1 bg-white/5 rounded-lg border border-white/10 animate-pulse font-black italic tracking-tighter uppercase text-[10px]">Your Business</span>
                         </motion.div>
-                        <h2 className="text-4xl md:text-6xl font-black mb-4 uppercase tracking-tighter italic text-white leading-tight">ROI Calculator</h2>
-                        <p className="text-slate-400 font-mono text-xs uppercase tracking-[0.3em] max-w-2xl mx-auto">Configure your growth parameters below to synchronize your expected return on investment.</p>
+                        <h2 className="fluid-h2 text-white italic tracking-[-0.05em]">Investment <span className="glow-text">Forecasting.</span></h2>
+                        <p className="text-slate-500 text-sm md:text-lg max-w-xl mx-auto mt-6 font-medium leading-relaxed">
+                            Configure your deployment parameters below to synchronize your expected return on investment trajectory.
+                        </p>
                     </div>
 
-                    <div className="max-w-5xl mx-auto bg-slate-950/40 backdrop-blur-2xl rounded-[40px] p-8 md:p-16 border border-white/5 relative group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 rounded-[41px] blur-2xl opacity-0 group-hover:opacity-100 transition duration-1000" />
-                        <div className="relative">
-                            <SmartQuote />
-                        </div>
+                    <div className="max-w-4xl mx-auto">
+                        <SmartQuote />
                     </div>
                 </div>
             </section>

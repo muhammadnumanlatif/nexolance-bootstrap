@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LOCATIONS, SERVICES, INDUSTRIES } from '../../data/matrixData';
 import { useBreadcrumbParser } from '../../hooks/useBreadcrumbParser';
-import { CheckCircle2, ChevronRight, Zap, ArrowLeft, Search, ChevronDown, X } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Zap, ArrowLeft, Search, ChevronDown, X, Activity } from 'lucide-react';
 import ROILockPopup from './ROILockPopup';
 
 const SmartQuote = ({ isInHero = false, initialService = null }) => {
@@ -18,6 +18,7 @@ const SmartQuote = ({ isInHero = false, initialService = null }) => {
     const [isIndustryOpen, setIsIndustryOpen] = useState(false);
     const [displayPrice, setDisplayPrice] = useState(750);
     const [showLockPopup, setShowLockPopup] = useState(false);
+    const [isAnalyzing, setIsAnalyzing] = useState(false);
 
     const industryRef = useRef(null);
 
@@ -72,7 +73,20 @@ const SmartQuote = ({ isInHero = false, initialService = null }) => {
         i.name.toLowerCase().includes(industrySearch.toLowerCase())
     );
 
-    const nextStep = () => setCurrentStep(prev => Math.min(prev + 1, 3));
+    const nextStep = () => {
+        const preRevealStep = selectedService?.hasIndustries ? 3 : 2;
+
+        if (currentStep === preRevealStep) {
+            setIsAnalyzing(true);
+            setTimeout(() => {
+                setIsAnalyzing(false);
+                setCurrentStep(prev => prev + 1);
+            }, 1800);
+        } else {
+            setCurrentStep(prev => Math.min(prev + 1, selectedService?.hasIndustries ? 4 : 3));
+        }
+    };
+
     const prevStep = () => setCurrentStep(prev => Math.max(prev - 1, 1));
 
     const steps = [
@@ -86,325 +100,293 @@ const SmartQuote = ({ isInHero = false, initialService = null }) => {
     const hasIndustryStep = selectedService?.hasIndustries;
 
     return (
-        <div id="quote-container" className={`${isInHero ? 'glass-card p-4 md:p-6 w-full' : 'glass-card p-6 md:p-12 max-w-4xl mx-auto my-6 md:my-12'} relative overflow-hidden transition-all duration-500`}>
+        <div id="quote-container" className={`${isInHero ? 'glass-card p-4 md:p-8 w-full border-white/5' : 'glass-card p-8 md:p-16 max-w-5xl mx-auto my-12'} relative overflow-hidden bg-slate-950/40 backdrop-blur-3xl transition-all duration-500`}>
             {/* Background Glow */}
-            <div className="absolute top-0 right-0 p-4 opacity-10 md:opacity-100">
-                <Zap className="text-emerald-500 w-6 h-6 md:w-8 md:h-8 animate-pulse" />
+            <div className="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
+                <Zap className="text-emerald-500 w-12 h-12 animate-pulse" />
             </div>
 
-            {/* Breadcrumb Path */}
-            <div className="flex items-center gap-2 mb-8 md:mb-12 overflow-x-auto whitespace-nowrap scrollbar-hide">
-                <span className="text-[8px] font-mono text-slate-600 uppercase tracking-widest">ROOT</span>
-                <ChevronRight size={8} className="text-slate-800" />
-                <span className={`text-[8px] font-mono uppercase tracking-widest ${currentStep >= 1 ? 'text-emerald-500/60' : 'text-slate-700'}`}>{selectedService?.slug || 'NULL'}</span>
+            {/* Breadcrumb Context (Top) */}
+            <div className="flex items-center gap-3 mb-12 opacity-40">
+                <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold">Protocol</span>
+                <ChevronRight size={10} className="text-slate-800" />
+                <span className="text-[10px] font-mono text-emerald-500 uppercase tracking-widest font-bold">{selectedService?.name || 'Initialization'}</span>
                 {currentStep >= 2 && (
                     <>
-                        <ChevronRight size={8} className="text-slate-800" />
-                        <span className={`text-[8px] font-mono uppercase tracking-widest ${currentStep >= 2 ? 'text-emerald-500/60' : 'text-slate-700'}`}>{selectedCity?.name || 'NULL'}</span>
-                    </>
-                )}
-                {hasIndustryStep && currentStep >= 3 && (
-                    <>
-                        <ChevronRight size={8} className="text-slate-800" />
-                        <span className={`text-[8px] font-mono uppercase tracking-widest ${currentStep >= 3 ? 'text-emerald-500/60' : 'text-slate-700'}`}>{selectedIndustry?.name || 'SYNCING...'}</span>
+                        <ChevronRight size={10} className="text-slate-800" />
+                        <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest font-bold">{selectedCity?.name}</span>
                     </>
                 )}
             </div>
 
-            {/* Stepped Progress Bar */}
-            <div className="flex items-center justify-between mb-8 md:mb-10 relative max-w-sm mx-auto">
-                <div className="absolute top-1/2 left-0 w-full h-0.5 bg-white/5 -translate-y-1/2" />
-                <div
-                    className="absolute top-1/2 left-0 h-0.5 bg-emerald-500 transition-all duration-500 -translate-y-1/2"
-                    style={{ width: `${((currentStep - 1) / (steps.length - 1)) * 100}%` }}
-                />
-                {steps.map((s, idx) => (
-                    <div key={s.id} className="relative z-10 flex flex-col items-center">
-                        <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[9px] font-bold transition-all duration-300 ${currentStep >= (idx + 1) ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/40' : 'bg-slate-800 text-slate-500 border border-white/10'
-                            }`}>
-                            {currentStep > (idx + 1) ? <CheckCircle2 size={14} /> : s.id}
-                        </div>
-                        <span className={`text-[8px] uppercase tracking-tighter mt-2 font-mono ${currentStep >= (idx + 1) ? 'text-emerald-400' : 'text-slate-600'}`}>
-                            {s.label}
-                        </span>
-                    </div>
-                ))}
-            </div>
-
-            <AnimatePresence mode="wait">
-                {currentStep === 1 && (
-                    <motion.div
-                        key="step1"
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="space-y-6"
-                    >
-                        <div className="text-center">
-                            <div className="flex items-center justify-center gap-2 mb-2">
-                                <span className="w-5 h-5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold flex items-center justify-center border border-emerald-500/30">01</span>
-                                <h3 className="text-lg md:text-xl font-black text-white italic uppercase tracking-tighter">Select Service Pillar</h3>
-                            </div>
-                            <p className="text-slate-500 text-[10px] font-mono tracking-tight">Specify the core growth architecture to initialize.</p>
-                        </div>
-                        <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-                            {SERVICES.map((s) => (
-                                <button
-                                    key={s.slug}
-                                    onClick={() => {
-                                        setSelectedService(s);
-                                        if (!s.hasIndustries) setSelectedIndustry(null);
-                                    }}
-                                    className={`p-4 md:p-6 rounded-2xl border transition-all flex flex-col items-center text-center gap-3 relative group overflow-hidden ${selectedService?.slug === s.slug
-                                        ? 'border-emerald-500 bg-emerald-500/10 shadow-lg shadow-emerald-500/5'
-                                        : 'border-white/5 bg-white/5 hover:border-white/10 hover:bg-white/10'
-                                        }`}
-                                >
-                                    <div className={`p-3 rounded-full transition-colors ${selectedService?.slug === s.slug ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-900 text-slate-500 group-hover:text-slate-300'}`}>
-                                        <s.icon size={20} />
-                                    </div>
-                                    <span className={`text-xs font-bold uppercase tracking-tight ${selectedService?.slug === s.slug ? 'text-white' : 'text-slate-400'}`}>{s.name}</span>
-                                    {selectedService?.slug === s.slug && (
-                                        <motion.div layoutId="selection" className="absolute bottom-0 left-0 w-full h-1 bg-emerald-500" />
-                                    )}
-                                </button>
-                            ))}
-                        </div>
-                        <div className="flex justify-end pt-4">
-                            <button onClick={nextStep} className="flex items-center gap-2 px-8 py-4 bg-emerald-500 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-emerald-400 transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
-                                Next Step <ChevronRight size={16} />
-                            </button>
-                        </div>
-                    </motion.div>
-                )}
-
-                {currentStep === 2 && (
-                    <motion.div
-                        key="step2"
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="space-y-6"
-                    >
-                        <div className="text-center">
-                            <div className="flex items-center justify-center gap-2 mb-2">
-                                <span className="w-5 h-5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold flex items-center justify-center border border-emerald-500/30">02</span>
-                                <h3 className="text-lg md:text-xl font-black text-white italic uppercase tracking-tighter">Market Hub</h3>
-                            </div>
-                            <p className="text-slate-500 text-[10px] font-mono tracking-tight">Select your primary regional deployment hub.</p>
-                        </div>
-                        <div className="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-3">
-                            {LOCATIONS.slice(0, 10).map((l) => (
-                                <button
-                                    key={l.slug}
-                                    onClick={() => setSelectedCity(l)}
-                                    className={`p-2.5 md:p-3 rounded-xl border text-[9px] md:text-[10px] font-bold uppercase tracking-tighter transition-all ${selectedCity?.slug === l.slug
-                                        ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
-                                        : 'border-white/5 bg-white/5 text-slate-500 hover:bg-white/10'
-                                        }`}
-                                >
-                                    {l.name.split(' ')[0]}
-                                </button>
-                            ))}
-                        </div>
-                        <div className="flex items-center justify-between pt-4">
-                            <button onClick={prevStep} className="flex items-center gap-2 px-6 py-4 text-slate-400 text-xs font-black uppercase tracking-widest hover:text-white transition-all">
-                                <ArrowLeft size={16} /> Back
-                            </button>
-                            <button onClick={nextStep} className="flex items-center gap-2 px-8 py-4 bg-emerald-500 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-emerald-400 transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
-                                {hasIndustryStep ? 'Set Vertical' : 'Calculate ROI'} <ChevronRight size={16} />
-                            </button>
-                        </div>
-                    </motion.div>
-                )}
-
-                {hasIndustryStep && currentStep === 3 && (
-                    <motion.div
-                        key="step3"
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                        className="space-y-6"
-                    >
-                        <div className="text-center">
-                            <div className="flex items-center justify-center gap-2 mb-2">
-                                <span className="w-5 h-5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold flex items-center justify-center border border-emerald-500/30">03</span>
-                                <h3 className="text-lg md:text-xl font-black text-white italic uppercase tracking-tighter">Competitive Vertical</h3>
-                            </div>
-                            <p className="text-slate-500 text-[10px] font-mono tracking-tight">Synchronize with your specific industry node.</p>
-                        </div>
-
-                        <div className="relative" ref={industryRef}>
-                            <button
-                                onClick={() => setIsIndustryOpen(!isIndustryOpen)}
-                                className={`w-full p-4 md:p-5 rounded-2xl bg-white/5 border transition-all flex items-center justify-between group overflow-hidden ${isIndustryOpen ? 'border-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.15)]' : 'border-white/10'}`}
-                            >
-                                {isIndustryOpen && <div className="absolute inset-x-0 top-0 h-[1px] bg-emerald-500 animate-pulse" />}
-                                <div className="flex items-center gap-4">
-                                    {selectedIndustry ? (
-                                        <>
-                                            <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400">
-                                                <selectedIndustry.icon size={18} />
-                                            </div>
-                                            <span className="text-white text-sm font-bold">{selectedIndustry.name}</span>
-                                        </>
-                                    ) : (
-                                        <span className="text-slate-500 text-sm font-mono tracking-widest uppercase">
-                                            {isIndustryOpen ? 'Syncing Node...' : 'Select Industry Node...'}
-                                        </span>
-                                    )}
+            <div className="min-h-[400px]">
+                <AnimatePresence mode="wait">
+                    {isAnalyzing ? (
+                        <motion.div
+                            key="analyzing"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="min-h-[400px] flex flex-col items-center justify-center p-12 text-center"
+                        >
+                            <div className="relative w-48 h-48 md:w-64 md:h-64 mb-12">
+                                <div className="absolute inset-0 border-2 border-emerald-500/10 rounded-full" />
+                                <motion.div
+                                    animate={{ rotate: 360 }}
+                                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                                    className="absolute inset-[-4px] border-t-2 border-emerald-500 rounded-full"
+                                />
+                                <motion.div
+                                    animate={{ top: ['10%', '90%', '10%'] }}
+                                    transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                                    className="absolute left-1/4 right-1/4 h-[1px] bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,1)] z-10"
+                                />
+                                <div className="absolute inset-0 flex items-center justify-center">
+                                    <Activity className="text-emerald-500 w-12 h-12 md:w-16 md:h-16 animate-pulse" />
                                 </div>
-                                <div className="text-slate-500 transition-transform">
-                                    {isIndustryOpen ? <X size={18} /> : <ChevronDown size={18} />}
-                                </div>
-                            </button>
-
-                            <AnimatePresence>
-                                {isIndustryOpen && (
-                                    <motion.div
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: 10 }}
-                                        className="absolute z-50 left-0 right-0 mt-2 bg-slate-950 border border-white/10 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl"
+                            </div>
+                            <h3 className="text-xl md:text-3xl font-black text-white italic uppercase tracking-tighter">Synchronizing ROI Matrix.</h3>
+                            <p className="text-[10px] font-mono text-emerald-500/60 uppercase tracking-[0.3em] font-bold mt-4 animate-pulse">Evaluating Market Variables...</p>
+                        </motion.div>
+                    ) : currentStep === 1 ? (
+                        <motion.div
+                            key="step1"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            className="space-y-10"
+                        >
+                            <div className="space-y-4">
+                                <h3 className="text-3xl md:text-5xl font-black text-white italic uppercase tracking-tighter">Choose your <span className="glow-text">Pillar.</span></h3>
+                                <p className="text-slate-500 text-sm md:text-lg max-w-xl font-medium leading-relaxed">Select the core engineering protocol to initialize for your business architecture.</p>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                {SERVICES.map((s) => (
+                                    <button
+                                        key={s.slug}
+                                        onClick={() => {
+                                            setSelectedService(s);
+                                            if (!s.hasIndustries) setSelectedIndustry(null);
+                                        }}
+                                        className={`group p-6 rounded-3xl border transition-all duration-500 text-left relative overflow-hidden ${selectedService?.slug === s.slug
+                                            ? 'border-emerald-500 bg-emerald-500/5 shadow-2xl shadow-emerald-500/10'
+                                            : 'border-white/5 bg-white/5 hover:border-white/10'
+                                            }`}
                                     >
-                                        <div className="p-3 border-b border-white/5 flex items-center gap-3">
-                                            <Search size={16} className="text-slate-500" />
-                                            <input
-                                                type="text"
-                                                placeholder="SEARCH_REGION_NODES..."
-                                                className="bg-transparent border-none outline-none text-white text-sm w-full font-mono placeholder:text-slate-800"
-                                                value={industrySearch}
-                                                onChange={(e) => setIndustrySearch(e.target.value)}
-                                                autoFocus
-                                            />
+                                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 mb-6 ${selectedService?.slug === s.slug ? 'bg-emerald-500 text-white' : 'bg-slate-900 text-slate-500 group-hover:text-white group-hover:bg-slate-800'}`}>
+                                            <s.icon size={22} />
                                         </div>
-                                        <div className="max-h-60 overflow-y-auto scrollbar-hide">
-                                            <div className="grid grid-cols-1 md:grid-cols-2 p-2 gap-1">
-                                                {filteredIndustries.map((i) => (
-                                                    <button
-                                                        key={i.slug}
-                                                        onClick={() => {
-                                                            setSelectedIndustry(i);
-                                                            setIsIndustryOpen(false);
-                                                        }}
-                                                        className={`flex items-center gap-3 p-3 rounded-xl transition-all ${selectedIndustry?.slug === i.slug ? 'bg-emerald-500/10 text-emerald-400' : 'text-slate-400 hover:bg-white/5'}`}
-                                                    >
-                                                        <i.icon size={16} />
-                                                        <span className="text-[11px] font-bold uppercase tracking-tight">{i.name}</span>
-                                                    </button>
-                                                ))}
+                                        <div className="space-y-1">
+                                            <span className={`text-lg font-black uppercase italic tracking-tighter block ${selectedService?.slug === s.slug ? 'text-white' : 'text-slate-400'}`}>{s.name}</span>
+                                            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold opacity-0 group-hover:opacity-100 transition-opacity">Select Pillar</span>
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                        </motion.div>
+                    ) : currentStep === 2 ? (
+                        <motion.div
+                            key="step2"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            className="space-y-10"
+                        >
+                            <div className="space-y-4">
+                                <h3 className="text-3xl md:text-5xl font-black text-white italic uppercase tracking-tighter">Select <span className="glow-text">Hub.</span></h3>
+                                <p className="text-slate-500 text-sm md:text-lg max-w-xl font-medium leading-relaxed">Specify the regional market hub for this deployment cycle.</p>
+                            </div>
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                                {LOCATIONS.slice(0, 15).map((l) => (
+                                    <button
+                                        key={l.slug}
+                                        onClick={() => setSelectedCity(l)}
+                                        className={`p-4 rounded-2xl border text-[10px] font-bold uppercase tracking-widest transition-all duration-300 ${selectedCity?.slug === l.slug
+                                            ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400 shadow-xl shadow-emerald-500/5'
+                                            : 'border-white/5 bg-white/5 text-slate-500 hover:bg-white/10 hover:text-white'
+                                            }`}
+                                    >
+                                        {l.name}
+                                    </button>
+                                ))}
+                            </div>
+                        </motion.div>
+                    ) : hasIndustryStep && currentStep === 3 ? (
+                        <motion.div
+                            key="step3"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            className="space-y-10"
+                        >
+                            <div className="space-y-4">
+                                <h3 className="text-3xl md:text-5xl font-black text-white italic uppercase tracking-tighter">Define <span className="glow-text">Vertical.</span></h3>
+                                <p className="text-slate-500 text-sm md:text-lg max-w-xl font-medium leading-relaxed">Synchronize parameters with your specific industry architecture.</p>
+                            </div>
+
+                            <div className="relative" ref={industryRef}>
+                                <button
+                                    onClick={() => setIsIndustryOpen(!isIndustryOpen)}
+                                    className={`w-full p-8 rounded-3xl bg-white/5 border transition-all flex items-center justify-between group overflow-hidden ${isIndustryOpen ? 'border-emerald-500 bg-emerald-500/5' : 'border-white/10'}`}
+                                >
+                                    <div className="flex items-center gap-6">
+                                        {selectedIndustry ? (
+                                            <>
+                                                <div className="w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                                    <selectedIndustry.icon size={28} />
+                                                </div>
+                                                <span className="text-white text-2xl font-black italic uppercase tracking-tight">{selectedIndustry.name}</span>
+                                            </>
+                                        ) : (
+                                            <span className="text-slate-500 text-lg md:text-2xl font-black italic uppercase tracking-tighter opacity-40">
+                                                {isIndustryOpen ? 'Syncing...' : 'Select Industry Node'}
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className="text-slate-500 group-hover:text-emerald-500 transition-colors">
+                                        {isIndustryOpen ? <X size={24} /> : <ChevronDown size={24} />}
+                                    </div>
+                                </button>
+
+                                <AnimatePresence>
+                                    {isIndustryOpen && (
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 10 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: 10 }}
+                                            className="absolute z-50 left-0 right-0 mt-4 bg-slate-950 border border-white/5 rounded-[2rem] shadow-[0_40px_100px_rgba(0,0,0,0.8)] overflow-hidden backdrop-blur-3xl"
+                                        >
+                                            <div className="p-6 border-b border-white/5 flex items-center gap-4 bg-white/[0.02]">
+                                                <Search size={20} className="text-slate-600" />
+                                                <input
+                                                    type="text"
+                                                    placeholder="Search industry nodes..."
+                                                    className="bg-transparent border-none outline-none text-white text-lg w-full font-medium"
+                                                    value={industrySearch}
+                                                    onChange={(e) => setIndustrySearch(e.target.value)}
+                                                    autoFocus
+                                                />
                                             </div>
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
+                                            <div className="max-h-80 overflow-y-auto custom-scrollbar p-6">
+                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                                    {filteredIndustries.map((i) => (
+                                                        <button
+                                                            key={i.slug}
+                                                            onClick={() => {
+                                                                setSelectedIndustry(i);
+                                                                setIsIndustryOpen(false);
+                                                            }}
+                                                            className={`flex items-center gap-4 p-4 rounded-2xl transition-all ${selectedIndustry?.slug === i.slug ? 'bg-emerald-500/10 text-emerald-400' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}
+                                                        >
+                                                            <i.icon size={18} />
+                                                            <span className="text-sm font-bold uppercase tracking-widest">{i.name}</span>
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+                        </motion.div>
+                    ) : isLastStep && (
+                        <motion.div
+                            key="reveal"
+                            initial={{ opacity: 0, scale: 0.98 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.98 }}
+                            className="space-y-12"
+                        >
+                            <div className="text-center space-y-4">
+                                <h3 className="text-3xl md:text-6xl font-black text-white italic uppercase tracking-tighter leading-none">Calibration <span className="glow-text">Complete.</span></h3>
+                                <p className="text-emerald-500/60 text-[10px] font-mono uppercase tracking-[0.3em] font-bold">Projection synchronized successfully</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <div className="glass-card p-10 border-white/5 bg-white/[0.01] rounded-[2rem]">
+                                    <div className="text-slate-600 text-[10px] font-mono mb-6 uppercase tracking-[0.3em] font-bold">Monthly Infrastructure</div>
+                                    <div className="flex items-baseline gap-4">
+                                        <span className="text-6xl md:text-8xl font-black text-white tracking-tighter leading-none">${displayPrice.toLocaleString()}</span>
+                                        <span className="text-slate-800 line-through text-lg font-mono tracking-tighter opacity-50">${Math.round(displayPrice * 1.5).toLocaleString()}</span>
+                                    </div>
+                                    <div className="mt-8 flex items-center gap-3 px-4 py-2 rounded-xl bg-emerald-500/5 border border-emerald-500/10 w-fit">
+                                        <CheckCircle2 size={14} className="text-emerald-500" />
+                                        <span className="text-[10px] text-emerald-500 font-bold uppercase tracking-widest leading-none">Grit Protocol Secured</span>
+                                    </div>
+                                </div>
+
+                                <div className="glass-card p-10 border-emerald-500/20 bg-emerald-500/[0.02] rounded-[2rem]">
+                                    <div className="text-emerald-500/80 text-[10px] font-mono mb-6 uppercase tracking-[0.3em] font-bold">Estimated Monthly Returns</div>
+                                    <div className="text-4xl md:text-6xl font-black text-white tracking-tighter leading-tight">
+                                        ${roiMin.toLocaleString()} <span className="text-slate-800 mx-2 text-2xl font-light">to</span> <br /> ${roiMax.toLocaleString()}
+                                    </div>
+                                    <p className="mt-8 text-xs text-slate-500 font-medium leading-relaxed">Calculated based on <span className="text-white font-bold">{selectedCity.name}</span> market volatility indices.</p>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col md:flex-row gap-4">
+                                <button
+                                    onClick={() => setShowLockPopup(true)}
+                                    className="flex-1 glass-button !bg-emerald-600 hover:!bg-emerald-500 !py-6 !text-lg !font-black !uppercase !italic !tracking-tighter flex items-center justify-center gap-4 transition-all hover:scale-[1.02] active:scale-95 shadow-2xl shadow-emerald-500/20"
+                                >
+                                    Lock Rate & Initialize <ChevronRight size={24} />
+                                </button>
+                                <button
+                                    onClick={() => setCurrentStep(1)}
+                                    className="px-10 glass-button !bg-white/5 hover:!bg-white/10 !py-6 !text-sm !font-bold !uppercase !tracking-widest transition-all"
+                                >
+                                    Reset
+                                </button>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </div>
+
+            {/* Bottom Navigation & Progress Hub */}
+            {!isLastStep && !isAnalyzing && (
+                <div className="mt-16 pt-12 border-t border-white/5">
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div className="flex items-center gap-6 overflow-x-auto pb-4 md:pb-0 w-full md:w-auto">
+                            {steps.map((s) => (
+                                <div key={s.id} className="flex items-center gap-3 shrink-0">
+                                    <div className={`w-2 h-2 rounded-full transition-colors duration-500 ${currentStep >= s.id ? 'bg-emerald-500' : 'bg-white/10'}`} />
+                                    <span className={`text-[10px] font-mono uppercase tracking-[0.2em] font-bold transition-colors duration-500 ${currentStep === s.id ? 'text-white' : 'text-slate-600'}`}>
+                                        {s.label}
+                                    </span>
+                                </div>
+                            ))}
                         </div>
-                        <div className="flex items-center justify-between pt-4">
-                            <button onClick={prevStep} className="flex items-center gap-2 px-6 py-4 text-slate-400 text-xs font-black uppercase tracking-widest hover:text-white transition-all">
-                                <ArrowLeft size={16} /> Back
-                            </button>
+
+                        <div className="flex items-center gap-6 w-full md:w-auto">
+                            {currentStep > 1 && (
+                                <button onClick={prevStep} className="flex-1 md:flex-none text-slate-500 hover:text-white transition-colors uppercase tracking-[0.3em] font-mono font-bold text-[10px]">
+                                    Back
+                                </button>
+                            )}
                             <button
                                 onClick={nextStep}
-                                disabled={!selectedIndustry}
-                                className="flex items-center gap-2 px-8 py-4 bg-emerald-500 text-white rounded-xl font-black text-xs uppercase tracking-widest hover:bg-emerald-400 transition-all shadow-xl shadow-emerald-500/20 active:scale-95 disabled:opacity-50 disabled:grayscale"
+                                disabled={currentStep === 3 && hasIndustryStep && !selectedIndustry}
+                                className="flex-1 md:flex-none glass-button !bg-emerald-600 hover:!bg-emerald-500 !py-4 px-12 flex items-center justify-center gap-3 shadow-2xl shadow-emerald-500/20 active:scale-95 disabled:grayscale disabled:opacity-30"
                             >
-                                Calculate ROI <ChevronRight size={16} />
+                                <span className="font-black italic uppercase tracking-tighter text-sm">
+                                    {currentStep === (hasIndustryStep ? 3 : 2) ? 'Reveal ROI Matrix' : 'Continue'}
+                                </span>
+                                <ChevronRight size={18} />
                             </button>
                         </div>
-                    </motion.div>
-                )}
+                    </div>
 
-                {isLastStep && (
-                    <motion.div
-                        key="reveal"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        className="space-y-6"
-                    >
-                        <div className="text-center">
-                            <h3 className="text-2xl md:text-3xl font-black text-white italic uppercase tracking-tighter">ROI Calibration Complete</h3>
-                            <p className="text-emerald-400 text-[10px] uppercase font-mono tracking-widest mt-2 animate-pulse">Projection synchronized successfully</p>
-                        </div>
-
-                        {/* Combined Result Card */}
-                        <div className="relative group">
-                            <div className="absolute -inset-1 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-[32px] blur-xl opacity-20 group-hover:opacity-40 transition duration-1000" />
-                            <div className="relative p-6 md:p-10 rounded-[30px] bg-slate-950 border border-white/10 overflow-hidden">
-                                <div className="absolute top-0 right-0 p-6 opacity-10 rotate-12 group-hover:rotate-45 transition-transform duration-700">
-                                    <Zap className="text-emerald-500" size={120} />
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 relative z-10">
-                                    <div>
-                                        <div className="text-slate-500 text-[10px] font-mono mb-2 uppercase tracking-[0.3em]">Infrastructure (Monthly)</div>
-                                        <div className="flex items-baseline gap-3">
-                                            <span className="text-4xl md:text-6xl font-black text-white tracking-tighter">${displayPrice.toLocaleString()}</span>
-                                            <span className="text-slate-700 line-through text-xs font-mono tracking-tighter">${Math.round(displayPrice * 1.5).toLocaleString()}</span>
-                                        </div>
-                                        <div className="text-[9px] text-emerald-500/80 mt-4 flex items-center gap-2 font-mono uppercase tracking-widest">
-                                            <CheckCircle2 size={12} /> Grit Protocol Secured
-                                        </div>
-                                    </div>
-
-                                    <div className="md:border-l md:border-white/5 md:pl-10">
-                                        <div className="text-emerald-400 text-[10px] font-mono mb-2 uppercase tracking-[0.3em]">Est. Monthly Returns</div>
-                                        <div className="text-3xl md:text-5xl font-black text-emerald-500 tracking-tighter">
-                                            ${roiMin.toLocaleString()} - <br className="hidden md:block" /> ${roiMax.toLocaleString()}
-                                        </div>
-                                        <div className="text-[8px] text-slate-600 mt-4 font-mono uppercase tracking-tighter italic leading-relaxed">
-                                            Optimized for <span className="text-white not-italic">{selectedCity.name}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="space-y-4">
-                            <button onClick={() => setShowLockPopup(true)} className="relative w-full group overflow-hidden rounded-2xl">
-                                <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-500 bg-[length:200%_100%] animate-ticker opacity-0 group-hover:opacity-100 transition-opacity" />
-                                <div className="relative m-[1px] py-5 bg-emerald-500 md:bg-slate-950 rounded-[calc(1rem-1px)] flex items-center justify-center gap-3 transition-all">
-                                    <span className="text-xs md:text-sm font-black text-white uppercase italic tracking-tighter group-hover:text-emerald-400 transition-colors">Lock Rate & Sync ROI</span>
-                                    <ChevronRight className="text-white md:text-emerald-500 group-hover:translate-x-1 transition-transform" />
-                                </div>
-                            </button>
-                            <div className="flex justify-center">
-                                <button onClick={prevStep} className="text-slate-500 hover:text-white text-[9px] font-mono uppercase tracking-[0.4em] transition-colors border-b border-white/5 pb-1">Adjust Parameters</button>
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Mobile Sticky Bar */}
-            <AnimatePresence>
-                {!isLastStep && (
-                    <motion.div
-                        initial={{ y: 100 }}
-                        animate={{ y: 0 }}
-                        exit={{ y: 100 }}
-                        className="fixed bottom-0 left-0 right-0 z-[60] p-4 pointer-events-none block md:hidden"
-                    >
-                        <div className="max-w-md mx-auto pointer-events-auto">
-                            <div className="bg-slate-950/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 shadow-2xl flex items-center justify-between">
-                                <div>
-                                    <div className="text-[8px] text-slate-500 uppercase font-mono tracking-widest">ROI Flowing...</div>
-                                    <div className="text-base font-black text-emerald-500 tracking-tighter">
-                                        ${roiMin.toLocaleString()} - ${roiMax.toLocaleString()}
-                                    </div>
-                                </div>
-                                <button
-                                    onClick={nextStep}
-                                    disabled={currentStep === 3 && hasIndustryStep && !selectedIndustry}
-                                    className="bg-emerald-500 text-white p-3 rounded-xl font-black text-[10px] uppercase tracking-tighter flex items-center gap-2 shadow-lg shadow-emerald-500/20 disabled:grayscale disabled:opacity-50"
-                                >
-                                    {currentStep === (hasIndustryStep ? 3 : 2) ? 'Reveal ROI' : `Step 0${currentStep + 1}`} <ChevronRight size={14} />
-                                </button>
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                    <div className="mt-10 w-full h-[2px] bg-white/5 relative overflow-hidden">
+                        <motion.div
+                            className="absolute inset-y-0 left-0 bg-emerald-500"
+                            initial={{ width: 0 }}
+                            animate={{ width: `${(currentStep / steps.length) * 100}%` }}
+                            transition={{ type: 'spring', stiffness: 50, damping: 20 }}
+                        />
+                    </div>
+                </div>
+            )}
 
             {/* ROI Lock Popup */}
             <ROILockPopup

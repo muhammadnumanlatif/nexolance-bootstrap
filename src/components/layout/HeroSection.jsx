@@ -76,31 +76,21 @@ const HeroSection = ({
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-start">
 
                 {/* Column One Container: Dynamic Content */}
-                <div className="relative z-10 w-full space-y-6 md:space-y-8">
-                    {/* Badge */}
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-2 md:mb-6"
-                    >
-                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping" />
-                        <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">{badge}</span>
-                    </motion.div>
-
-                    {/* Animated Headline - Scaled Font (50%) */}
-                    <div className="mb-4 md:mb-6">
-                        <div className="flex items-center gap-2 mb-4">
-                            <div className="flex text-emerald-400">
-                                {[1, 2, 3, 4, 5].map((i) => (
-                                    <Star key={i} size={14} fill="currentColor" />
-                                ))}
-                            </div>
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                                4.9/5 Trust Score
+                <div className="relative z-10 w-full space-y-8 md:space-y-12">
+                    <div className="space-y-4 md:space-y-6">
+                        {/* Pre-header Context */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            className="flex items-center gap-3"
+                        >
+                            <div className="h-[1px] w-8 bg-emerald-500/50" />
+                            <span className="text-[10px] md:text-xs font-mono font-bold text-emerald-400 uppercase tracking-[0.4em]">
+                                {industry ? `DEPLOYING ${industry.name.toUpperCase()}` : 'INITIALIZING GROWTH PROTOCOL'}
                             </span>
-                        </div>
+                        </motion.div>
 
-                        <h1 className="fluid-h1 font-bold leading-tight tracking-tighter text-white mb-6 uppercase italic">
+                        <h1 className="fluid-h1 text-white leading-[0.9] tracking-[-0.07em]">
                             {initialTitle ? (
                                 <>
                                     {initialTitle} <br />
@@ -109,15 +99,15 @@ const HeroSection = ({
                             ) : (
                                 <>
                                     Build sales machine <br />
-                                    for your <span className="inline-block relative min-w-[140px] md:min-w-[200px]">
+                                    for your <span className="inline-block relative min-w-[140px] md:min-w-[200px] glow-text">
                                         <AnimatePresence mode="wait">
                                             <motion.span
                                                 key={indIndex}
-                                                initial={{ opacity: 0, scale: 0.9 }}
-                                                animate={{ opacity: 1, scale: 1 }}
-                                                exit={{ opacity: 0, scale: 0.9 }}
-                                                transition={{ duration: 0.4 }}
-                                                className="glow-text inline-block"
+                                                initial={{ opacity: 0, y: 10 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                exit={{ opacity: 0, y: -10 }}
+                                                transition={{ duration: 0.3 }}
+                                                className="inline-block"
                                             >
                                                 {industries[indIndex]}
                                             </motion.span>
@@ -134,7 +124,7 @@ const HeroSection = ({
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-xs md:text-base text-slate-400 mb-6 md:mb-10 leading-relaxed max-w-xl italic"
+                            className="text-sm md:text-lg text-slate-400 leading-relaxed max-w-xl font-medium"
                         >
                             {initialDescription || descriptionText}
                         </motion.p>

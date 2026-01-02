@@ -32,66 +32,84 @@ const CityServiceTemplate = () => {
             />
 
             {/* 1. DYNAMIC HERO SECTION (Geo-Focus) */}
-            <section className="relative pt-12 pb-20 px-6 overflow-hidden">
-                <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
+            <section className="relative pt-24 pb-32 px-6 overflow-hidden">
+                <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
 
-                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
                     {/* Column 1: Local Logic mesh */}
-                    <div className="relative z-10 w-full space-y-8">
+                    <div className="relative z-10 w-full space-y-12">
                         <motion.div
                             initial={{ opacity: 0, y: -20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6"
+                            className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/10"
                         >
-                            <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping" />
-                            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">{city.name} Local Pulse</span>
+                            <span className="relative flex h-2 w-2">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">{city.name} Local Pulse</span>
                         </motion.div>
 
-                        <div className="mb-6">
-                            <div className="flex items-center gap-2 mb-4">
-                                <div className="flex text-emerald-400">
+                        <div>
+                            <div className="flex items-center gap-2 mb-6">
+                                <div className="flex text-emerald-500">
                                     {[1, 2, 3, 4, 5].map((i) => (
                                         <Star key={i} size={14} fill="currentColor" />
                                     ))}
                                 </div>
-                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                                    Local Trust Index: {city.multiplier}x
+                                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] font-mono">
+                                    Trust Multiplier: {city.multiplier}x
                                 </span>
                             </div>
 
-                            <h1 className="text-4xl md:text-6xl font-bold leading-tight tracking-tighter text-white mb-6 uppercase italic">
+                            <h1 className="text-5xl md:text-8xl font-black leading-none tracking-tighter text-white mb-8 uppercase italic">
                                 Owning the {city.name} <br />
-                                <span className="glow-text">Digital Grid.</span>
+                                <span className="glow-text tracking-[-0.05em]">Digital Grid.</span>
                             </h1>
 
                             <motion.p
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
-                                className="text-base md:text-lg text-slate-400 mb-10 leading-relaxed max-w-xl italic"
+                                className="text-base md:text-xl text-slate-500 mb-12 leading-relaxed max-w-xl font-medium"
                             >
                                 {aeoAnswer}
                             </motion.p>
-                        </div>
 
-                        {/* Bento-lite Stats */}
-                        <div className="grid grid-cols-2 gap-4 mb-10">
-                            <div className="p-4 bg-white/5 border border-white/10 rounded-2xl">
-                                <MapPin className="text-emerald-500 mb-2" size={20} />
-                                <div className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Geo Targeting</div>
-                                <div className="text-sm font-bold text-white mt-1 uppercase italic">{city.landmarks[0]} Hub</div>
-                            </div>
-                            <div className="p-4 bg-white/5 border border-white/10 rounded-2xl">
-                                <Shield className="text-cyan-500 mb-2" size={20} />
-                                <div className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Market Node</div>
-                                <div className="text-sm font-bold text-white mt-1 uppercase italic">{city.zipCodes[0]} Sector</div>
+                            {/* Bento-lite Geo Stats */}
+                            <div className="grid grid-cols-2 gap-6 pt-8 border-t border-white/5">
+                                <div className="glass-card p-6 border-white/5 bg-white/[0.01]">
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                            <MapPin size={20} />
+                                        </div>
+                                        <div className="text-[10px] font-mono text-slate-500 uppercase tracking-[0.2em] font-bold">Geo Targeting</div>
+                                    </div>
+                                    <div className="text-sm md:text-base font-black text-white italic truncate uppercase tracking-tighter">
+                                        {city.landmarks[0]} Hub
+                                    </div>
+                                </div>
+                                <div className="glass-card p-6 border-white/5 bg-white/[0.01]">
+                                    <div className="flex items-center gap-3 mb-4">
+                                        <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                                            <Shield size={20} />
+                                        </div>
+                                        <div className="text-[10px] font-mono text-slate-500 uppercase tracking-[0.2em] font-bold">Market Node</div>
+                                    </div>
+                                    <div className="text-sm md:text-base font-black text-white italic truncate uppercase tracking-tighter">
+                                        {city.zipCodes[0]} Sector
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Column 2: Handshake */}
+                    {/* Column 2: Lead Gen Form */}
                     <div className="relative z-10 w-full lg:sticky lg:top-32 h-fit self-start">
-                        <LeadGenForm />
+                        <div className="relative group p-1">
+                            <div className="absolute -inset-2 bg-gradient-to-r from-emerald-500/10 to-transparent rounded-[3rem] blur-2xl opacity-50 group-hover:opacity-100 transition duration-1000" />
+                            <LeadGenForm className="relative" />
+                        </div>
                     </div>
                 </div>
             </section>
@@ -100,16 +118,19 @@ const CityServiceTemplate = () => {
             <SuccessStories />
 
             {/* 3. ROI CALCULATOR */}
-            <section className="py-24 px-6 relative overflow-hidden bg-slate-950/20 border-y border-white/5">
+            <section id="quote" className="section-spacing px-6 relative overflow-hidden bg-white/[0.01] border-y border-white/5">
                 <div className="max-w-7xl mx-auto relative z-10">
-                    <div className="text-center mb-16">
-                        <div className="inline-flex items-center gap-2 text-emerald-400 font-mono text-[10px] uppercase tracking-widest mb-4">
+                    <div className="text-center mb-16 md:mb-24">
+                        <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/10 mb-6 font-mono text-[10px] uppercase font-bold tracking-[0.2em] text-emerald-400">
                             <Calculator size={14} /> Regional ROI Engine
                         </div>
-                        <h2 className="text-3xl md:text-5xl font-black text-white mb-4 uppercase tracking-tighter italic">Calculate {city.name} ROI</h2>
+                        <h2 className="fluid-h2 text-white italic tracking-[-0.05em]">Calculate {city.name} <span className="glow-text">ROI.</span></h2>
+                        <p className="text-slate-500 text-sm md:text-lg max-w-xl mx-auto mt-6 font-medium leading-relaxed">
+                            Configure your local parameters to visualize the projected financial trajectory of your regional project node.
+                        </p>
                     </div>
 
-                    <div className="max-w-5xl mx-auto">
+                    <div className="max-w-4xl mx-auto">
                         <SmartQuote initialService={service.slug} />
                     </div>
                 </div>
@@ -119,25 +140,37 @@ const CityServiceTemplate = () => {
             <Testimonials />
 
             {/* GEO Footer Grid */}
-            <section className="max-w-7xl mx-auto px-6 py-20">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-white/5 pt-20">
-                    <div>
-                        <h3 className="text-2xl font-bold mb-6 flex items-center gap-3 italic uppercase tracking-tighter text-white">
-                            <Rocket className="text-emerald-500" />
-                            Targeting {city.name}
-                        </h3>
-                        <p className="text-slate-400 leading-relaxed italic">
-                            Our {displayName.toLowerCase()} protocols are specifically tuned for the Kansas business climate. Whether you're a legal firm in Leawood or a startup in Corporate Woods, we architect systems that convert local search intent into high-value B2B relationships.
-                        </p>
-                    </div>
-                    <div className="glass-card p-6 bg-slate-900/50">
-                        <h4 className="font-bold mb-4 font-mono text-[10px] uppercase tracking-widest text-emerald-400 italic">Regional Footprint Cluster</h4>
-                        <div className="flex flex-wrap gap-2">
-                            {LOCATIONS.filter(l => l.multiplier >= city.multiplier - 0.2 && l.multiplier <= city.multiplier + 0.2).map(l => (
-                                <Link key={l.slug} to={`/kansas/${l.slug}/${service.slug}`} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] text-slate-500 hover:text-emerald-400 hover:border-emerald-500/30 transition-all uppercase font-bold">
-                                    {l.name}
-                                </Link>
-                            ))}
+            <section className="section-spacing px-6 bg-slate-950/40 border-t border-white/5">
+                <div className="max-w-7xl mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center">
+                        <div className="space-y-8">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                    <Rocket size={24} />
+                                </div>
+                                <h3 className="fluid-h2 text-white italic tracking-[-0.05em] !text-3xl md:!text-4xl">Targeting {city.name}.</h3>
+                            </div>
+                            <p className="text-slate-500 text-base md:text-lg font-medium leading-relaxed italic">
+                                Our {displayName.toLowerCase()} protocols are specifically tuned for the Kansas business climate. Whether you're a legal firm in Leawood or a startup in Corporate Woods, we architect systems that convert local search intent into high-value B2B relationships.
+                            </p>
+                        </div>
+
+                        <div className="glass-card p-10 border-white/5 bg-white/[0.01]">
+                            <div className="flex items-center gap-3 mb-8">
+                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                <h4 className="font-mono text-[10px] uppercase tracking-[0.3em] font-bold text-slate-500 italic">Regional Footprint Cluster</h4>
+                            </div>
+                            <div className="flex flex-wrap gap-2 md:gap-3">
+                                {LOCATIONS.filter(l => l.multiplier >= city.multiplier - 0.2 && l.multiplier <= city.multiplier + 0.2).map(l => (
+                                    <Link
+                                        key={l.slug}
+                                        to={`/kansas/${l.slug}/${service.slug}`}
+                                        className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all uppercase font-black font-mono tracking-widest"
+                                    >
+                                        {l.name}
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>

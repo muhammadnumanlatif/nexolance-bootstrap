@@ -81,22 +81,25 @@ const LeadGenForm = ({ className = "" }) => {
     };
 
     return (
-        <div className={`relative group ${className}`}>
-            {/* Decorative Terminal Header */}
-            <div className="flex items-center justify-between px-4 py-2 bg-slate-900/80 border-x border-t border-emerald-500/30 rounded-t-xl backdrop-blur-md">
-                <div className="flex gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-red-500/50" />
-                    <div className="w-2 h-2 rounded-full bg-yellow-500/50" />
-                    <div className="w-2 h-2 rounded-full bg-emerald-500/50" />
+    return (
+        <div className={`relative ${className}`}>
+            {/* Mission Control Header */}
+            <div className="flex items-center justify-between px-6 py-3 bg-slate-950/80 border-x border-t border-white/5 rounded-t-3xl backdrop-blur-xl">
+                <div className="flex items-center gap-4">
+                    <div className="flex gap-1.5 grayscale opacity-50">
+                        <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    </div>
                 </div>
-                <div className="text-[10px] font-mono text-emerald-500/60 uppercase tracking-[0.2em]">
-                    Sync_Terminal.v3
+                <div className="text-[9px] font-mono text-emerald-500 font-bold uppercase tracking-[0.3em]">
+                    Handshake Protocol v4.0
                 </div>
             </div>
 
             <form
                 onSubmit={handleSubmit}
-                className="glass-card !rounded-t-none p-4 md:p-6 space-y-3 md:space-y-4 border-emerald-500/20 relative overflow-hidden"
+                className="glass-card !rounded-t-none p-6 md:p-10 space-y-6 border-white/5 relative overflow-hidden"
             >
                 <AnimatePresence>
                     {isSubmitting && (
@@ -104,121 +107,106 @@ const LeadGenForm = ({ className = "" }) => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="absolute inset-0 bg-slate-950/80 backdrop-blur-md z-20 flex flex-col items-center justify-center"
+                            className="absolute inset-0 bg-slate-950/90 backdrop-blur-2xl z-20 flex flex-col items-center justify-center"
                         >
-                            <Zap className="text-emerald-500 w-12 h-12 animate-pulse mb-4" />
-                            <div className="text-xs font-mono text-emerald-400 animate-pulse tracking-widest uppercase">
-                                Encrypting Handshake...
+                            <div className="relative w-20 h-20 mb-6">
+                                <motion.div
+                                    animate={{ rotate: 360 }}
+                                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                                    className="absolute inset-0 border-t-2 border-emerald-500 rounded-full"
+                                />
+                                <Zap className="text-emerald-500 w-8 h-8 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
+                            </div>
+                            <div className="text-[10px] font-mono text-emerald-400 animate-pulse tracking-[0.4em] uppercase font-bold">
+                                Initiating...
                             </div>
                         </motion.div>
                     )}
                 </AnimatePresence>
 
-                {/* Grid for compact fields */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                        <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                            <User size={10} /> Full Name
+                {/* Input Fields */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                            <User size={12} className="text-emerald-500/50" /> Identity
                         </label>
                         <input
                             type="text"
                             required
-                            placeholder="John Doe"
-                            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
+                            placeholder="Your full name"
+                            className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder:text-slate-700 focus:outline-none focus:border-emerald-500/40 transition-all focus:bg-white/[0.07]"
                             value={formData.fullName}
                             onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                         />
                     </div>
-                    <div className="space-y-1">
-                        <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                            <Building2 size={10} /> Company
+                    <div className="space-y-2">
+                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                            <Building2 size={12} className="text-emerald-500/50" /> Organization
                         </label>
                         <input
                             type="text"
                             required
-                            placeholder="Org Name"
-                            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
+                            placeholder="Company name"
+                            className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder:text-slate-700 focus:outline-none focus:border-emerald-500/40 transition-all focus:bg-white/[0.07]"
                             value={formData.company}
                             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         />
                     </div>
                 </div>
 
-                <div className="space-y-1">
-                    <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                        <Mail size={10} /> Business Email
+                <div className="space-y-2">
+                    <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                        <Mail size={12} className="text-emerald-500/50" /> Synchronization Node
                     </label>
                     <input
                         type="email"
                         required
-                        placeholder="john@company.com"
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
+                        placeholder="Work email address"
+                        className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder:text-slate-700 focus:outline-none focus:border-emerald-500/40 transition-all focus:bg-white/[0.07]"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     />
                 </div>
 
-                <div className={`grid grid-cols-1 ${formData.service === 'local-seo' ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-4 transition-all duration-300`}>
-                    <div className="space-y-1">
-                        <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                            <Zap size={10} /> Service
+                {/* Service Selections */}
+                <div className={`grid grid-cols-1 ${formData.service === 'local-seo' ? 'md:grid-cols-2' : 'md:grid-cols-2'} gap-6`}>
+                    <div className="space-y-2">
+                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                            <Zap size={12} className="text-emerald-500/50" /> Pillar
                         </label>
                         <select
-                            className="w-full bg-slate-900 border border-white/10 rounded-lg px-3 py-2 text-[10px] text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
+                            className="w-full bg-slate-900 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-emerald-500/40 transition-all appearance-none cursor-pointer"
                             value={formData.service}
                             onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                         >
-                            <option value="">Select Service</option>
+                            <option value="">Select Pillar</option>
                             {SERVICES.map(s => <option key={s.slug} value={s.slug}>{s.name}</option>)}
                         </select>
                     </div>
 
-                    <AnimatePresence>
-                        {formData.service === 'local-seo' && (
-                            <motion.div
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.95 }}
-                                className="space-y-1"
-                            >
-                                <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                                    <ShieldCheck size={10} /> Industry
-                                </label>
-                                <select
-                                    className="w-full bg-slate-900 border border-white/10 rounded-lg px-3 py-2 text-[10px] text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
-                                    value={formData.industry}
-                                    onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                                >
-                                    <option value="">Select Industry</option>
-                                    {INDUSTRIES.map(i => <option key={i.slug} value={i.slug}>{i.name}</option>)}
-                                </select>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-
-                    <div className="space-y-1">
-                        <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                            <Globe size={10} /> Market Hub
+                    <div className="space-y-2">
+                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                            <Globe size={12} className="text-emerald-500/50" /> Market Hub
                         </label>
                         <select
-                            className="w-full bg-slate-900 border border-white/10 rounded-lg px-3 py-2 text-[10px] text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
+                            className="w-full bg-slate-900 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-emerald-500/40 transition-all appearance-none cursor-pointer"
                             value={formData.city}
                             onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                         >
-                            <option value="">All Regions</option>
+                            <option value="">Regional Focus</option>
                             {LOCATIONS.map(l => <option key={l.slug} value={l.slug}>{l.name}</option>)}
                         </select>
                     </div>
                 </div>
 
-                <div className="space-y-1">
-                    <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                        <MessageSquare size={10} /> Message / Requirements
+                <div className="space-y-2">
+                    <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                        <MessageSquare size={12} className="text-emerald-500/50" /> Parameters
                     </label>
                     <textarea
-                        rows="2"
-                        placeholder="Briefly describe your growth goals..."
-                        className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500/50 transition-colors resize-none"
+                        rows="3"
+                        placeholder="Detail your performance objectives or specific requirements..."
+                        className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder:text-slate-700 focus:outline-none focus:border-emerald-500/40 transition-all resize-none focus:bg-white/[0.07]"
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     ></textarea>
@@ -227,16 +215,17 @@ const LeadGenForm = ({ className = "" }) => {
                 <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full glass-button !bg-emerald-600 hover:!bg-emerald-500 border-none py-3 flex items-center justify-center gap-2 relative overflow-hidden group/btn mt-2"
+                    className="w-full glass-button !bg-emerald-600 hover:!bg-emerald-500 !py-5 flex items-center justify-center gap-4 group/btn mt-4 active:scale-[0.98] transition-all"
                 >
-                    <span className="relative z-10 text-[10px] font-mono font-bold tracking-[0.2em]">{`> INITIALIZE GROWTH_`}</span>
-                    <ChevronRight size={14} className="relative z-10 group-hover/btn:translate-x-1 transition-transform" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000" />
+                    <span className="font-black italic uppercase tracking-tighter text-base">Initialize Project</span>
+                    <ChevronRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
                 </button>
 
-                <div className="pt-2 flex items-center justify-center gap-4 border-t border-white/5 opacity-30 grayscale">
-                    <div className="text-[7px] font-mono text-slate-500 uppercase">E2E Encrypted</div>
-                    <div className="text-[7px] font-mono text-slate-500 uppercase">Secure Handshake</div>
+                <div className="pt-6 flex items-center justify-center gap-6 border-t border-white/5">
+                    <div className="flex items-center gap-2 opacity-30">
+                        <ShieldCheck size={12} className="text-emerald-500" />
+                        <span className="text-[8px] font-mono text-slate-500 uppercase tracking-widest font-bold">End-To-End Security</span>
+                    </div>
                 </div>
             </form>
         </div>
