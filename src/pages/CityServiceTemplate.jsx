@@ -21,7 +21,7 @@ const CityServiceTemplate = () => {
     const landmarkList = city.landmarks?.length > 1 ? `${city.landmarks[0]} and ${city.landmarks[1]}` : (city.landmarks?.[0] || 'the city center');
     const description = `The most effective way to grow a ${city.name} business is through structural SEO. Owning the local digital grid near ${landmarkList}.`;
 
-    const aeoAnswer = `In the competitive ${city.name} market, our ${displayName} protocol ensures your business captures maximum market share by appearing directly in front of high-intent buyers. We sync your business with local landmarks like ${city.landmarks[0]} to build massive trust.`;
+    const aeoAnswer = `In the competitive ${city.name} market, our ${displayName} strategies ensure your business captures maximum market share by appearing directly in front of buyers. We help your business rank near local landmarks like ${city.landmarks[0]} to build trust.`;
 
     return (
         <div className="bg-kansas-night">
@@ -47,7 +47,7 @@ const CityServiceTemplate = () => {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                             </span>
-                            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">{city.name} Local Pulse</span>
+                            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">{city.name} Service Area</span>
                         </motion.div>
 
                         <div>
@@ -58,13 +58,13 @@ const CityServiceTemplate = () => {
                                     ))}
                                 </div>
                                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] font-mono">
-                                    Trust Multiplier: {city.multiplier}x
+                                    Trust Score: {city.multiplier}x
                                 </span>
                             </div>
 
                             <h1 className="text-5xl md:text-8xl font-black leading-none tracking-tighter text-white mb-8 uppercase italic">
-                                Owning the {city.name} <br />
-                                <span className="glow-text tracking-[-0.05em]">Digital Grid.</span>
+                                Dominating the {city.name} <br />
+                                <span className="glow-text tracking-[-0.05em]">Market.</span>
                             </h1>
 
                             <motion.p
@@ -83,10 +83,10 @@ const CityServiceTemplate = () => {
                                         <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                                             <MapPin size={20} />
                                         </div>
-                                        <div className="text-[10px] font-mono text-slate-500 uppercase tracking-[0.2em] font-bold">Geo Targeting</div>
+                                        <div className="text-[10px] font-mono text-slate-500 uppercase tracking-[0.2em] font-bold">Location</div>
                                     </div>
                                     <div className="text-sm md:text-base font-black text-white italic truncate uppercase tracking-tighter">
-                                        {city.landmarks[0]} Hub
+                                        {city.landmarks[0]} Area
                                     </div>
                                 </div>
                                 <div className="glass-card p-6 border-white/5 bg-white/[0.01]">
@@ -94,10 +94,10 @@ const CityServiceTemplate = () => {
                                         <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400">
                                             <Shield size={20} />
                                         </div>
-                                        <div className="text-[10px] font-mono text-slate-500 uppercase tracking-[0.2em] font-bold">Market Node</div>
+                                        <div className="text-[10px] font-mono text-slate-500 uppercase tracking-[0.2em] font-bold">Zip Code</div>
                                     </div>
                                     <div className="text-sm md:text-base font-black text-white italic truncate uppercase tracking-tighter">
-                                        {city.zipCodes[0]} Sector
+                                        {city.zipCodes[0]}
                                     </div>
                                 </div>
                             </div>
@@ -122,11 +122,11 @@ const CityServiceTemplate = () => {
                 <div className="max-w-7xl mx-auto relative z-10">
                     <div className="text-center mb-16 md:mb-24">
                         <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/10 mb-6 font-mono text-[10px] uppercase font-bold tracking-[0.2em] text-emerald-400">
-                            <Calculator size={14} /> Regional ROI Engine
+                            <Calculator size={14} /> Get an Estimate
                         </div>
                         <h2 className="fluid-h2 text-white italic tracking-[-0.05em]">Calculate {city.name} <span className="glow-text">ROI.</span></h2>
                         <p className="text-slate-500 text-sm md:text-lg max-w-xl mx-auto mt-6 font-medium leading-relaxed">
-                            Configure your local parameters to visualize the projected financial trajectory of your regional project node.
+                            See how much revenue you could generate with our services calculator.
                         </p>
                     </div>
 
@@ -148,17 +148,17 @@ const CityServiceTemplate = () => {
                                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
                                     <Rocket size={24} />
                                 </div>
-                                <h3 className="fluid-h2 text-white italic tracking-[-0.05em] !text-3xl md:!text-4xl">Targeting {city.name}.</h3>
+                                <h3 className="fluid-h2 text-white italic tracking-[-0.05em] !text-3xl md:!text-4xl">Serving {city.name}.</h3>
                             </div>
                             <p className="text-slate-500 text-base md:text-lg font-medium leading-relaxed italic">
-                                Our {displayName.toLowerCase()} protocols are specifically tuned for the Kansas business climate. Whether you're a legal firm in Leawood or a startup in Corporate Woods, we architect systems that convert local search intent into high-value B2B relationships.
+                                Our {displayName.toLowerCase()} strategies are specifically tuned for the Kansas business climate. Whether you're a legal firm in Leawood or a startup in Corporate Woods, we build solutions that help you grow.
                             </p>
                         </div>
 
                         <div className="glass-card p-10 border-white/5 bg-white/[0.01]">
                             <div className="flex items-center gap-3 mb-8">
                                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                                <h4 className="font-mono text-[10px] uppercase tracking-[0.3em] font-bold text-slate-500 italic">Regional Footprint Cluster</h4>
+                                <h4 className="font-mono text-[10px] uppercase tracking-[0.3em] font-bold text-slate-500 italic">Nearby Service Areas</h4>
                             </div>
                             <div className="flex flex-wrap gap-2 md:gap-3">
                                 {LOCATIONS.filter(l => l.multiplier >= city.multiplier - 0.2 && l.multiplier <= city.multiplier + 0.2).map(l => (

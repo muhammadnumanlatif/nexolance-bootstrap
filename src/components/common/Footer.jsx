@@ -5,11 +5,11 @@ import { LOCATIONS, SERVICES } from '../../data/matrixData';
 
 const Footer = () => {
     return (
-        <footer className="relative mt-20 pt-24 pb-12 border-t border-white/5 bg-slate-950/80 backdrop-blur-3xl overflow-hidden">
+        <footer className="relative mt-12 pt-16 pb-8 md:mt-20 md:pt-24 md:pb-12 border-t border-white/5 bg-slate-950/80 backdrop-blur-3xl overflow-hidden">
             {/* Decorative Gradient Node */}
             <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-500/5 blur-[100px] rounded-full pointer-events-none" />
 
-            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 relative z-10">
+            <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 relative z-10">
                 {/* Brand Architecture */}
                 <div className="space-y-8">
                     <Link to="/" className="flex items-center gap-2 group">
@@ -19,7 +19,7 @@ const Footer = () => {
                         <span className="text-2xl font-bold tracking-tighter text-white">NEXOLANCE</span>
                     </Link>
                     <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
-                        We engineer digital dominance for Kansas businesses—from law firms in Leawood to contractors in Olathe. No fluff. Just measurable growth infrastructure.
+                        Helping Kansas businesses grow online. From local shops to big companies, we build websites that get results.
                     </p>
 
                     {/* Enhanced Accessibility Trust Badge */}
@@ -29,14 +29,14 @@ const Footer = () => {
                             <div className="absolute inset-0 bg-emerald-500 rounded-full animate-ping opacity-20" />
                         </div>
                         <div className="flex flex-col">
-                            <span className="text-[10px] font-mono font-bold text-slate-300 uppercase tracking-widest leading-none mb-1">System Status: Active</span>
-                            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest leading-none">100% Mobile Optimized</span>
+                            <span className="text-[10px] font-mono font-bold text-slate-300 uppercase tracking-widest leading-none mb-1">Website Secure</span>
+                            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest leading-none">Mobile Friendly</span>
                         </div>
 
                         <div className="absolute bottom-[calc(100%+12px)] left-0 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 pointer-events-none min-w-[200px]">
                             <div className="glass-card p-4 shadow-2xl border-emerald-500/30">
                                 <div className="flex items-center justify-between mb-4">
-                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Green Score</span>
+                                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Performance</span>
                                     <span className="text-emerald-400 font-bold font-mono">100/100</span>
                                 </div>
                                 <div className="space-y-2">
@@ -52,10 +52,10 @@ const Footer = () => {
                     </div>
                 </div>
 
-                {/* Rapid Deployment Mesh: Services */}
+                {/* Services */}
                 <div>
-                    <h4 className="text-white font-bold mb-8 text-xs uppercase tracking-[0.2em] opacity-50 flex items-center gap-2">
-                        <Globe size={14} className="text-emerald-500" /> Our Solutions
+                    <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em] opacity-50 flex items-center gap-2">
+                        <Globe size={14} className="text-emerald-500" /> Services
                     </h4>
                     <ul className="space-y-4">
                         {SERVICES.map(s => (
@@ -69,10 +69,10 @@ const Footer = () => {
                     </ul>
                 </div>
 
-                {/* Geographic Nodes */}
+                {/* Service Areas */}
                 <div>
-                    <h4 className="text-white font-bold mb-8 text-xs uppercase tracking-[0.2em] opacity-50 flex items-center gap-2">
-                        <ShieldCheck size={14} className="text-cyan-500" /> Regional Pulse
+                    <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em] opacity-50 flex items-center gap-2">
+                        <ShieldCheck size={14} className="text-cyan-500" /> Locations
                     </h4>
                     <div className="grid grid-cols-2 gap-x-6 gap-y-3">
                         {LOCATIONS.slice(0, 10).map(l => (
@@ -84,25 +84,40 @@ const Footer = () => {
                     </div>
                 </div>
 
-                {/* Legal Engineering */}
+                {/* Quick Links */}
                 <div>
-                    <h4 className="text-white font-bold mb-8 text-xs uppercase tracking-[0.2em] opacity-50">Legal Architecture</h4>
+                    <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em] opacity-50">Company</h4>
+                    <ul className="space-y-4">
+                        <li><Link to="/about" className="text-slate-400 hover:text-white text-sm">About Us</Link></li>
+                        <li><Link to="/blog" className="text-slate-400 hover:text-white text-sm">Knowledge Base</Link></li>
+                        <li><Link to="/glossary" className="text-slate-400 hover:text-white text-sm">Digital Glossary</Link></li>
+                        <li><Link to="/quote" className="text-slate-400 hover:text-white text-sm">Contact</Link></li>
+                    </ul>
+                </div>
+
+                {/* Legal (New Column) */}
+                <div>
+                    <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em] opacity-50">Legal</h4>
                     <ul className="space-y-4">
                         <li><Link to="/policies/refund" className="text-slate-400 hover:text-white text-sm">Refund Policy</Link></li>
-                        <li><Link to="/policies/service" className="text-slate-400 hover:text-white text-sm">Service Policy (T&C)</Link></li>
-                        <li><Link to="/about" className="text-slate-400 hover:text-white text-sm">The Architects</Link></li>
-                        <li><Link to="/kansas/directory" className="text-slate-400 hover:text-white text-sm">Sitemap (Master Registry)</Link></li>
+                        <li><Link to="/policies/service" className="text-slate-400 hover:text-white text-sm">Service Terms</Link></li>
+                        <li><Link to="/kansas/directory" className="text-slate-400 hover:text-white text-sm">Site Map</Link></li>
                     </ul>
+
                     <div className="mt-12 pt-8 border-t border-white/5 space-y-4">
                         <div className="flex items-center gap-2 text-slate-500 text-[10px] font-mono tracking-widest">
                             <div className="w-2 h-2 bg-emerald-900 rounded-full" />
-                            E2E ENCRYPTED HANDSHAKE
+                            SECURE CONNECTION
+                        </div>
+                        <div className="flex items-center gap-2 mt-4 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700/50 w-fit">
+                            <span className="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse" />
+                            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Kansas Operated</span>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
                 <div className="text-slate-600 text-[10px] font-mono tracking-widest">
                     © {new Date().getFullYear()} NEXOLANCE.AGENCY — REGISTRAR: KANSAS STATE OFFICE
                 </div>

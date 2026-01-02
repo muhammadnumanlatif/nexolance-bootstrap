@@ -4,6 +4,7 @@ import { Star, ShieldCheck, Zap, TrendingUp, Users, Award, CheckCircle } from 'l
 import LeadGenForm from '../leads/LeadGenForm';
 import { useParams } from 'react-router-dom';
 import { LOCATIONS, SERVICES, INDUSTRIES } from '../../data/matrixData';
+import ScrollHint from '../common/ScrollHint';
 
 // Typewriter Component for City Animation
 const TypewriterText = ({ text, delay = 1000 }) => {
@@ -45,6 +46,7 @@ const HeroSection = ({
 
     const [cityIndex, setCityIndex] = useState(0);
     const [indIndex, setIndIndex] = useState(0);
+    const statsScrollRef = React.useRef(null);
 
     const cities = LOCATIONS.map(l => l.name);
     const industries = INDUSTRIES.map(i => i.name);
@@ -131,25 +133,29 @@ const HeroSection = ({
                     </div>
 
                     {/* Stats Grid */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="grid grid-cols-3 gap-6 mb-10 pb-8 border-b border-white/5"
-                    >
-                        <div>
-                            <div className="text-lg md:text-xl font-bold text-white font-mono">2500+</div>
-                            <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">Websites <br />Optimized</div>
-                        </div>
-                        <div className="border-l border-white/10 pl-6">
-                            <div className="text-lg md:text-xl font-bold text-emerald-400 font-mono">300%</div>
-                            <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">Avg Revenue <br />Increase</div>
-                        </div>
-                        <div className="border-l border-white/10 pl-6">
-                            <div className="text-lg md:text-xl font-bold text-cyan-400 font-mono">10+</div>
-                            <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">Years <br />Experience</div>
-                        </div>
-                    </motion.div>
+                    <div className="relative">
+                        <ScrollHint containerRef={statsScrollRef} className="md:hidden" />
+                        <motion.div
+                            ref={statsScrollRef}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.3 }}
+                            className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar md:grid md:grid-cols-3 gap-8 md:gap-6 mb-10 pb-4 md:pb-8 border-b border-white/5"
+                        >
+                            <div className="min-w-[40%] md:min-w-0 snap-center flex-shrink-0 first:pl-0">
+                                <div className="text-lg md:text-xl font-bold text-white font-mono">2500+</div>
+                                <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">Websites <br />Optimized</div>
+                            </div>
+                            <div className="min-w-[40%] md:min-w-0 snap-center flex-shrink-0 border-l border-white/10 pl-6 md:pl-6">
+                                <div className="text-lg md:text-xl font-bold text-emerald-400 font-mono">300%</div>
+                                <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">Avg Revenue <br />Increase</div>
+                            </div>
+                            <div className="min-w-[40%] md:min-w-0 snap-center flex-shrink-0 border-l border-white/10 pl-6 md:pl-6 pr-4 md:pr-0">
+                                <div className="text-lg md:text-xl font-bold text-cyan-400 font-mono">10+</div>
+                                <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">Years <br />Experience</div>
+                            </div>
+                        </motion.div>
+                    </div>
                 </div>
 
                 {/* Column Two Container: Fixed Lead Generation Column */}

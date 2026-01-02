@@ -99,25 +99,25 @@ const ROILockPopup = ({ isOpen, onClose, quoteData }) => {
                         </button>
 
                         {!isSubmitted ? (
-                            <div className="p-10 md:p-16">
+                            <div className="p-6 md:p-12 overflow-y-auto max-h-[85vh] custom-scrollbar">
                                 {/* Header */}
-                                <div className="mb-12">
-                                    <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-emerald-500/5 border border-emerald-500/10 rounded-full mb-8">
+                                <div className="mb-8 md:mb-10">
+                                    <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-emerald-500/5 border border-emerald-500/10 rounded-full mb-6">
                                         <Lock size={12} className="text-emerald-500" />
                                         <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">
-                                            Lock Rate Protocol
+                                            Price Protection Active
                                         </span>
                                     </div>
-                                    <h2 className="text-4xl md:text-5xl font-black text-white uppercase italic tracking-[-0.05em] leading-[0.9] mb-6">
-                                        Secure Your <br /><span className="glow-text">Growth Rate.</span>
+                                    <h2 className="text-3xl md:text-5xl font-black text-white uppercase italic tracking-[-0.05em] leading-[0.95] mb-4">
+                                        Secure Your <br /><span className="glow-text">Custom Quote.</span>
                                     </h2>
-                                    <p className="text-slate-500 text-base md:text-lg font-medium leading-relaxed max-w-md">
-                                        Lock in your custom pricing for 12 months. Our team will contact you within 24 hours to initialize deployment.
+                                    <p className="text-slate-400 text-sm md:text-base font-medium leading-relaxed max-w-md">
+                                        Lock in this exclusive pricing for 12 months. Our team will reach out within 24 hours to get you started.
                                     </p>
                                 </div>
 
                                 {/* Quote Summary Hub */}
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 p-8 glass-card border-white/5 bg-white/[0.01]">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 p-6 md:p-8 glass-card border-white/5 bg-white/[0.01]">
                                     <div className="space-y-4">
                                         <div>
                                             <div className="text-[10px] font-mono text-slate-600 uppercase tracking-[0.2em] font-bold mb-2">Configuration</div>
@@ -159,7 +159,7 @@ const ROILockPopup = ({ isOpen, onClose, quoteData }) => {
                                                 value={formData.name}
                                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                                 placeholder="Example: John Smith"
-                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm text-white focus:outline-none focus:border-emerald-500/50 transition-all placeholder:text-slate-800 font-medium"
+                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 md:px-6 md:py-4 text-sm text-white focus:outline-none focus:border-emerald-500/50 transition-all placeholder:text-slate-600 font-medium"
                                             />
                                         </div>
                                         <div>
@@ -172,7 +172,7 @@ const ROILockPopup = ({ isOpen, onClose, quoteData }) => {
                                                 value={formData.phone}
                                                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                                 placeholder="Example: +1 (816) 555-0123"
-                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm text-white focus:outline-none focus:border-emerald-500/50 transition-all placeholder:text-slate-800 font-medium"
+                                                className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 md:px-6 md:py-4 text-sm text-white focus:outline-none focus:border-emerald-500/50 transition-all placeholder:text-slate-600 font-medium"
                                             />
                                         </div>
                                     </div>
@@ -186,7 +186,7 @@ const ROILockPopup = ({ isOpen, onClose, quoteData }) => {
                                             value={formData.email}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                             placeholder="Example: john@business.com"
-                                            className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-sm text-white focus:outline-none focus:border-emerald-500/50 transition-all placeholder:text-slate-800 font-medium"
+                                            className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-3 md:px-6 md:py-4 text-sm text-white focus:outline-none focus:border-emerald-500/50 transition-all placeholder:text-slate-600 font-medium"
                                         />
                                     </div>
                                     <button
@@ -196,7 +196,7 @@ const ROILockPopup = ({ isOpen, onClose, quoteData }) => {
                                     >
                                         {isSubmitting ? 'ANALYZING...' : (
                                             <>
-                                                Initialize Lock Protocol <ArrowRight size={22} className="group-hover:translate-x-1 transition-transform" />
+                                                Secure My Rate <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                                             </>
                                         )}
                                     </button>
@@ -212,14 +212,14 @@ const ROILockPopup = ({ isOpen, onClose, quoteData }) => {
                                 >
                                     <Zap size={48} fill="currentColor" />
                                 </motion.div>
-                                <h3 className="text-4xl md:text-5xl font-black text-white uppercase italic tracking-tighter mb-6 leading-none">
-                                    Protocol <span className="glow-text">Synchronized.</span>
+                                <h3 className="text-3xl md:text-5xl font-black text-white uppercase italic tracking-tighter mb-4 leading-none">
+                                    Quote <span className="glow-text">Saved.</span>
                                 </h3>
-                                <p className="text-slate-500 text-lg font-medium mb-12 max-w-sm mx-auto">
-                                    Your custom pricing is secured for 12 months. Deployment initialization starts now.
+                                <p className="text-slate-400 text-base md:text-lg font-medium mb-10 max-w-sm mx-auto">
+                                    Your custom pricing is secured for 12 months. We'll be in touch shortly to get started.
                                 </p>
-                                <div className="inline-flex items-center gap-3 px-6 py-3 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl font-mono text-xs text-emerald-400 font-bold uppercase tracking-widest animate-pulse">
-                                    Targeting Response: 24h Window
+                                <div className="inline-flex items-center gap-3 px-6 py-3 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl font-mono text-[10px] text-emerald-400 font-bold uppercase tracking-widest animate-pulse">
+                                    Response Time: &lt; 24 Hours
                                 </div>
                             </div>
                         )}

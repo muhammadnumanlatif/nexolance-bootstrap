@@ -1,10 +1,49 @@
 import { Helmet } from 'react-helmet-async';
+import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 
-const MetaHead = ({ title, description, path, image }) => {
+const MetaHead = ({ title, description, path, image, schemaType = 'WebPage', localOverride }) => {
     const siteUrl = 'https://nexolance.agency';
     const fullUrl = `${siteUrl}${path}`;
     const defaultImage = `${siteUrl}/og-image.jpg`; // Placeholder logic
     const ogImage = image || `https://dynamic-og.com?title=${encodeURIComponent(title)}&theme=dark`;
+
+    // AEO: Generate FAQ Schema from Knowledge Base if relevant
+    const generateFAQSchema = () => {
+        const topQuestions = KNOWLEDGE_BASE.slice(0, 5); // Use top 5 general questions
+        return {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": topQuestions.map(item => ({
+                "@type": "Question",
+                "name": item.q,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": item.a
+                }
+            }))
+        };
+    };
+
+    // GEO: Dynamic Location Data
+    const getLocalData = () => {
+        const defaultGeo = {
+            latitude: "38.9897",
+            longitude: "-94.6275",
+            addressLocality: "Kansas City",
+            postalCode: "64114",
+            region: "MO"
+        };
+
+        if (localOverride) {
+            return {
+                ...defaultGeo,
+                ...localOverride
+            };
+        }
+        return defaultGeo;
+    };
+
+    const localData = getLocalData();
 
     return (
         <Helmet>
@@ -29,7 +68,7 @@ const MetaHead = ({ title, description, path, image }) => {
 
             <link rel="canonical" href={fullUrl} />
 
-            {/* LocalBusiness Schema */}
+            {/* LocalBusiness Schema with GEO/AEO Enhancements */}
             <script type="application/ld+json">
                 {JSON.stringify({
                     "@context": "https://schema.org",
@@ -42,35 +81,23 @@ const MetaHead = ({ title, description, path, image }) => {
                     "address": {
                         "@type": "PostalAddress",
                         "streetAddress": "8301 State Line Rd ste 220 2665",
-                        "addressLocality": "Kansas City",
-                        "addressRegion": "MO",
-                        "postalCode": "64114",
+                        "addressLocality": localData.addressLocality,
+                        "addressRegion": localData.region,
+                        "postalCode": localData.postalCode,
                         "addressCountry": "US"
                     },
                     "geo": {
                         "@type": "GeoCoordinates",
-                        "latitude": "38.9897",
-                        "longitude": "-94.6275"
+                        "latitude": localData.latitude,
+                        "longitude": localData.longitude
                     },
+                    "hasMap": "https://maps.google.com/?q=8301+State+Line+Rd+ste+220+Kansas+City+MO+64114",
                     "areaServed": [
-                        {
-                            "@type": "City",
-                            "name": "Leawood"
-                        },
-                        {
-                            "@type": "City",
-                            "name": "Overland Park"
-                        },
-                        {
-                            "@type": "City",
-                            "name": "Kansas City"
-                        },
-                        {
-                            "@type": "State",
-                            "name": "Kansas"
-                        }
+                        { "@type": "City", "name": "Leawood" },
+                        { "@type": "City", "name": "Overland Park" },
+                        { "@type": "City", "name": "Kansas City" },
+                        { "@type": "State", "name": "Kansas" }
                     ],
-                    "priceRange": "$$",
                     "openingHours": "Mo-Fr 09:00-18:00",
                     "aggregateRating": {
                         "@type": "AggregateRating",
@@ -79,8 +106,38 @@ const MetaHead = ({ title, description, path, image }) => {
                     },
                     "sameAs": [
                         "https://g.page/r/CX-8E5Jw8t_UEAE"
-                    ]
+                    ],
+                    "founder": {
+                        "@type": "Person",
+                        "name": "Nexolance Founder",
+                        "jobTitle": "Lead Strategist"
+                    },
+                    "hasOfferCatalog": {
+                        "@type": "OfferCatalog",
+                        "name": "Digital Marketing Services",
+                        "itemListElement": [
+                            {
+                                "@type": "Offer",
+                                "itemOffered": {
+                                    "@type": "Service",
+                                    "name": "SEO Services"
+                                }
+                            },
+                            {
+                                "@type": "Offer",
+                                "itemOffered": {
+                                    "@type": "Service",
+                                    "name": "Local SEO"
+                                }
+                            }
+                        ]
+                    }
                 })}
+            </script>
+
+            {/* AEO: FAQ Schema */}
+            <script type="application/ld+json">
+                {JSON.stringify(generateFAQSchema())}
             </script>
 
             {/* Breadcrumb Schema */}
@@ -102,6 +159,18 @@ const MetaHead = ({ title, description, path, image }) => {
                             "item": fullUrl
                         }
                     ]
+                })}
+            </script>
+
+            {/* AEO: Speakable Schema for Voice Search */}
+            <script type="application/ld+json">
+                {JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@type": "WebPage",
+                    "speakable": {
+                        "@type": "SpeakableSpecification",
+                        "cssSelector": ["h1", "h2", ".speakable-content"]
+                    }
                 })}
             </script>
         </Helmet>

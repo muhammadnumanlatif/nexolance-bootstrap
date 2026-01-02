@@ -27,6 +27,11 @@ const CityServiceTemplate = React.lazy(() => import('./pages/CityServiceTemplate
 const LeadGenMatrix = React.lazy(() => import('./pages/LeadGenMatrix'));
 const QuotePage = React.lazy(() => import('./pages/QuotePage'));
 const NotFound = React.lazy(() => import('./pages/NotFound'));
+const BlogIndex = React.lazy(() => import('./pages/BlogIndex'));
+const BlogPost = React.lazy(() => import('./pages/BlogPost'));
+const Glossary = React.lazy(() => import('./pages/Glossary'));
+const IndustryPage = React.lazy(() => import('./pages/IndustryPage'));
+const HyperLocalPage = React.lazy(() => import('./pages/HyperLocalPage'));
 
 function App() {
   return (
@@ -55,6 +60,11 @@ function App() {
                 <Route path="/kansas/directory" element={<SiteDirectory />} />
                 <Route path="/initialize-project" element={<LeadGenMatrix />} />
                 <Route path="/quote" element={<QuotePage />} />
+                <Route path="/blog" element={<BlogIndex />} />
+                <Route path="/blog/:id" element={<BlogPost />} />
+                <Route path="/glossary" element={<Glossary />} />
+                <Route path="/industries/:industry" element={<IndustryPage />} />
+                <Route path="/kansas/:city/near/:landmark" element={<HyperLocalPage />} />
 
                 {/* Geo-Core Routes (Depth 2, 3, 4 handled by same template) */}
                 <Route path="/kansas/:city" element={<CityServiceTemplate />} />

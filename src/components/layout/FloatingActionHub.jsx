@@ -36,7 +36,7 @@ const FloatingActionHub = () => {
                     className="flex-1 glass-button !bg-emerald-600 hover:!bg-emerald-500 !rounded-full !py-3 !px-6 flex items-center justify-center gap-2 group transition-all active:scale-95"
                 >
                     <Zap size={14} className="fill-white" />
-                    <span className="font-black italic uppercase tracking-tighter text-xs">Unlock ROI Matrix</span>
+                    <span className="font-black italic uppercase tracking-tighter text-xs">Get Free Quote</span>
                     <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </button>
             </div>

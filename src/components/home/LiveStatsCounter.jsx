@@ -2,43 +2,45 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Activity, TrendingUp, Users, Zap } from 'lucide-react';
+import ScrollHint from '../common/ScrollHint';
 
 const LiveStatsCounter = () => {
     const [isInView, setIsInView] = useState(false);
     const sectionRef = useRef(null);
+    const sliderRef = useRef(null);
 
     const stats = [
         {
             icon: Activity,
-            label: 'ACTIVE_NODES',
+            label: 'Active Pages',
             value: 348,
             suffix: '+',
             color: 'emerald',
-            description: 'Optimized Landing Pages'
+            description: 'Custom Websites Built'
         },
         {
             icon: TrendingUp,
-            label: 'ORGANIC_REACH',
+            label: 'Total Reach',
             value: 2.4,
             suffix: 'M+',
             color: 'cyan',
-            description: 'Monthly Impressions'
+            description: 'People Reached Monthly'
         },
         {
             icon: Users,
-            label: 'KANSAS_CLIENTS',
+            label: 'Happy Clients',
             value: 47,
             suffix: '+',
             color: 'purple',
-            description: 'Businesses Served'
+            description: 'Kansas Businesses'
         },
         {
             icon: Zap,
-            label: 'AVG_ROI_BOOST',
+            label: 'Revenue Growth',
             value: 300,
             suffix: '%',
             color: 'yellow',
-            description: 'Revenue Increase'
+            description: 'Average Sales Increase'
         }
     ];
 
@@ -129,40 +131,43 @@ const LiveStatsCounter = () => {
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
-                        <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">Real-time synchronization</span>
+                        <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">Live Results</span>
                     </motion.div>
                     <h2 className="fluid-h2 text-white italic tracking-[-0.05em] mb-6">
-                        Dominate your <span className="glow-text">Market Hub.</span>
+                        Grow Your <span className="glow-text">Local Presence.</span>
                     </h2>
                     <p className="text-slate-500 text-sm md:text-lg max-w-xl mx-auto font-medium">
-                        Our regional infrastructure is actively scaling growth across the entire Kansas digital grid.
+                        We help businesses across Kansas reach more customers and increase their sales every day.
                     </p>
                 </div>
 
                 {/* Stats Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {stats.map((stat, index) => (
-                        <motion.div
-                            key={stat.label}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={isInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ delay: index * 0.1 }}
-                            className="flex flex-col items-center"
-                        >
-                            <RadialProgress
-                                {...stat}
-                                isInView={isInView}
-                            />
-                            <div className="text-center -mt-4">
-                                <div className="text-[10px] font-mono text-emerald-500 uppercase tracking-[0.3em] font-bold mb-3">
-                                    {stat.label.replace('_', ' ')}
+                <div className="relative">
+                    <ScrollHint containerRef={sliderRef} className="md:hidden" />
+                    <div ref={sliderRef} className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8 pb-8 md:pb-0 px-4 -mx-4 md:mx-0 md:px-0">
+                        {stats.map((stat, index) => (
+                            <motion.div
+                                key={stat.label}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                                transition={{ delay: index * 0.1 }}
+                                className="flex flex-col items-center min-w-[70vw] md:min-w-0 snap-center flex-shrink-0"
+                            >
+                                <RadialProgress
+                                    {...stat}
+                                    isInView={isInView}
+                                />
+                                <div className="text-center -mt-4">
+                                    <div className="text-[10px] font-mono text-emerald-500 uppercase tracking-[0.3em] font-bold mb-3">
+                                        {stat.label.replace('_', ' ')}
+                                    </div>
+                                    <p className="text-xs md:text-sm text-slate-500 font-medium leading-relaxed max-w-[200px]">
+                                        {stat.description}
+                                    </p>
                                 </div>
-                                <p className="text-xs md:text-sm text-slate-500 font-medium leading-relaxed max-w-[200px]">
-                                    {stat.description}
-                                </p>
-                            </div>
-                        </motion.div>
-                    ))}
+                            </motion.div>
+                        ))}
+                    </div>
                 </div>
 
                 {/* Bottom CTA */}
@@ -176,7 +181,7 @@ const LiveStatsCounter = () => {
                         to="/initialize-project"
                         className="glass-button !bg-emerald-600 hover:!bg-emerald-500 border-none !py-4 !px-10 inline-flex items-center gap-3 relative overflow-hidden group/btn"
                     >
-                        <span className="relative z-10 font-bold uppercase tracking-widest text-[11px]">Initialize Your Node</span>
+                        <span className="relative z-10 font-bold uppercase tracking-widest text-[11px]">Get Started Now</span>
                         <Zap size={16} className="relative z-10 group-hover/btn:rotate-12 transition-transform" />
                     </Link>
                 </motion.div>

@@ -18,18 +18,18 @@ const CONTACT_DATA = {
 };
 
 const CATEGORIES = [
-    { id: 'ALL', label: 'ALL_NODES', icon: LayoutGrid },
-    { id: 'GEO', label: 'LOCAL_GEO', icon: MapPin },
-    { id: 'AEO', label: 'AI_SYNC', icon: Cpu },
-    { id: 'CRO', label: 'SALES_CRO', icon: Zap },
-    { id: 'SEO', label: 'TECH_SEO', icon: ShieldCheck }
+    { id: 'ALL', label: 'ALL TOPICS', icon: LayoutGrid },
+    { id: 'GEO', label: 'LOCATIONS', icon: MapPin },
+    { id: 'AEO', label: 'AI HELP', icon: Cpu },
+    { id: 'CRO', label: 'GROWTH', icon: Zap },
+    { id: 'SEO', label: 'SEO', icon: ShieldCheck }
 ];
 
 const KnowledgeWidget = () => {
     const location = useLocation();
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
-        { role: 'bot', text: "Systems initialized. I am the Nexolance Matrix Assistant. I have indexed 50+ strategic protocols to help you dominate the Kansas digital grid. How shall we begin?" }
+        { role: 'bot', text: "Hello! I'm your Nexolance assistant. I'm here to help you grow your business in Kansas. How can I help you today?" }
     ]);
     const [input, setInput] = useState('');
     const [activeCategory, setActiveCategory] = useState('ALL');
@@ -61,10 +61,10 @@ const KnowledgeWidget = () => {
         if (kbMatch) {
             return {
                 type: 'faq_card',
-                title: `${kbMatch.category}_PROTOCOL_SYNC`,
+                title: `${kbMatch.category} INFORMATION`,
                 content: kbMatch.a,
                 action: {
-                    label: kbMatch.category === 'GEO' ? 'SYNC_MAPS_NODE' : 'VIEW_SPECS',
+                    label: kbMatch.category === 'GEO' ? 'VIEW ON GOOGLE' : 'LEARN MORE',
                     link: kbMatch.category === 'GEO' ? CONTACT_DATA.googleReview : '/services/seo-services'
                 }
             };
@@ -74,20 +74,20 @@ const KnowledgeWidget = () => {
         if (q.includes('call') || q.includes('phone') || q.includes('contact')) {
             return {
                 type: 'contact_card',
-                title: 'VOICE_PROTOCOL_INITIALIZED',
-                content: `Connect with a Lead Architect at ${CONTACT_DATA.phone}.`,
+                title: 'CALL US DIRECTLY',
+                content: `Connect with our support team at ${CONTACT_DATA.phone}.`,
                 link: `tel:${CONTACT_DATA.phone.replace(/ /g, '')}`,
-                label: 'DIAL_ENGINEER'
+                label: 'CALL NOW'
             };
         }
 
         if (q.includes('whatsapp')) {
             return {
                 type: 'contact_card',
-                title: 'WA_PROTOCOL_ACTIVE',
-                content: 'Sync with our team instantly via WhatsApp.',
+                title: 'WHATSAPP SUPPORT',
+                content: 'Chat with our team instantly via WhatsApp.',
                 link: `https://wa.me/${CONTACT_DATA.whatsapp}`,
-                label: 'START_ENCRYPTED_SYNC'
+                label: 'START CHAT'
             };
         }
 
@@ -96,13 +96,13 @@ const KnowledgeWidget = () => {
         if (cityMatch) {
             return {
                 type: 'faq_card',
-                title: `${cityMatch.name.toUpperCase()}_HUB_MATCH`,
-                content: `Active dominance node in ${cityMatch.name}. Regional multiplier: ${cityMatch.multiplier}x.`,
-                action: { label: `SYNC_${cityMatch.name.toUpperCase()}_NODE`, link: `/kansas/${cityMatch.slug}` }
+                title: `${cityMatch.name.toUpperCase()} AREA INFO`,
+                content: `We help many businesses grow in ${cityMatch.name}. Regional business multiplier: ${cityMatch.multiplier}x.`,
+                action: { label: `VIEW ${cityMatch.name.toUpperCase()} SERVICES`, link: `/kansas/${cityMatch.slug}` }
             };
         }
 
-        return "Protocol not found. Try searching for 'Maps', 'AI', 'ROI', or 'Pricing'. Or select a category above.";
+        return "I couldn't find an answer for that. Try asking about 'Pricing', 'Services', or 'Locations'. Or select a category above.";
     };
 
     const handleSend = (e, customInput) => {
@@ -135,16 +135,21 @@ const KnowledgeWidget = () => {
     return (
         <>
             <div className={`fixed bottom-24 left-6 z-[100] lg:bottom-10 transition-all duration-500 ${isHiddenPath ? 'hidden lg:block' : 'block'}`}>
-                <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center shadow-2xl relative group"
-                >
-                    <div className="absolute inset-0 bg-emerald-400 rounded-full animate-ping opacity-20 group-hover:opacity-40" />
-                    {isOpen ? <X className="text-slate-950" /> : <MessageSquare className="text-slate-950" />}
-                    {!isOpen && <div className="absolute top-0 right-0 w-4 h-4 bg-emerald-400 border-2 border-kansas-night rounded-full" />}
-                </motion.button>
+                <div className="relative group">
+                    <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.4)] relative z-10 border-2 border-emerald-400"
+                    >
+                        <div className="absolute inset-0 bg-emerald-500 rounded-full animate-ping opacity-20" />
+                        {isOpen ? <X className="text-slate-950 w-7 h-7" /> : <MessageSquare className="text-slate-950 w-7 h-7" />}
+                    </motion.button>
+                    <div className="absolute left-full top-1/2 -translate-y-1/2 ml-4 px-3 py-1.5 bg-slate-900 border border-emerald-500/30 rounded-full shadow-xl whitespace-nowrap opacity-100 transition-all">
+                        <span className="text-[10px] font-black italic text-emerald-400 tracking-wider">ASK AI</span>
+                        <div className="absolute top-1/2 right-full -translate-y-1/2 w-2 h-2 bg-slate-900 border-l border-b border-emerald-500/30 rotate-45 -mr-1"></div>
+                    </div>
+                </div>
             </div>
 
             <AnimatePresence>
@@ -162,10 +167,10 @@ const KnowledgeWidget = () => {
                                     <Bot className="text-emerald-500" size={20} />
                                 </div>
                                 <div>
-                                    <h4 className="text-white font-black text-sm uppercase italic tracking-tighter leading-none">Matrix Hub</h4>
+                                    <h4 className="text-white font-black text-sm uppercase italic tracking-tighter leading-none">Help Center</h4>
                                     <div className="flex items-center gap-1.5 mt-1.5">
                                         <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                                        <span className="text-[9px] font-mono text-emerald-500 uppercase tracking-widest">52_PROTOCOL_NODES_LIVE</span>
+                                        <span className="text-[9px] font-mono text-emerald-500 uppercase tracking-widest">Support Team Online</span>
                                     </div>
                                 </div>
                             </div>
@@ -186,7 +191,7 @@ const KnowledgeWidget = () => {
                                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 transition-colors group-focus-within:text-emerald-500" size={14} />
                                     <input
                                         type="text"
-                                        placeholder="SEARCH_KNOWLEDGE_MATRIX..."
+                                        placeholder="How can we help you?"
                                         className="w-full bg-slate-900/50 border border-white/10 rounded-xl py-3 pl-10 pr-4 text-[10px] text-white font-mono placeholder:text-slate-800 focus:outline-none focus:border-emerald-500/30 transition-all"
                                         value={input}
                                         onChange={(e) => setInput(e.target.value)}
@@ -214,7 +219,7 @@ const KnowledgeWidget = () => {
                             {showLibrary ? (
                                 <div className="space-y-3">
                                     <div className="text-[10px] font-mono text-slate-600 uppercase tracking-widest mb-4 flex items-center gap-2">
-                                        <Terminal size={10} /> {activeCategory}_REGISTRY_INDEX
+                                        <Terminal size={10} /> HELP TOPICS
                                     </div>
                                     {filteredKB.map((item, idx) => (
                                         <motion.button
@@ -226,7 +231,7 @@ const KnowledgeWidget = () => {
                                             className="w-full p-4 bg-white/5 border border-white/5 rounded-2xl text-left hover:border-emerald-500/30 hover:bg-emerald-500/[0.02] flex items-center justify-between group transition-all"
                                         >
                                             <div className="flex-1 pr-4">
-                                                <div className="text-[7px] font-mono text-emerald-500/50 uppercase tracking-widest mb-1">{item.category}_NODE</div>
+                                                <div className="text-[7px] font-mono text-emerald-500/50 uppercase tracking-widest mb-1">{item.category}</div>
                                                 <div className="text-[11px] text-slate-300 font-bold group-hover:text-white leading-tight">
                                                     {item.q}
                                                 </div>
@@ -256,7 +261,7 @@ const KnowledgeWidget = () => {
                                                         <div className="flex gap-2">
                                                             <button onClick={copyAddress} className="flex-1 py-3 bg-white/5 border border-white/10 rounded-xl text-[10px] font-black uppercase italic text-white flex items-center justify-center gap-2 hover:bg-white/10 transition-all">
                                                                 {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-                                                                {copied ? 'COPIED' : 'COPY_ADDR'}
+                                                                {copied ? 'COPIED' : 'COPY'}
                                                             </button>
                                                             <a href="https://maps.google.com/?q=8301+State+Line+Rd+ste+220+Kansas+City+MO+64114" target="_blank" rel="noreferrer" className="flex-1 py-3 bg-emerald-500 text-slate-950 rounded-xl text-[10px] font-black uppercase italic flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
                                                                 <ExternalLink size={12} /> MAPS
@@ -310,7 +315,7 @@ const KnowledgeWidget = () => {
                                         type="text"
                                         value={input}
                                         onChange={(e) => setInput(e.target.value)}
-                                        placeholder="SYNC_QUERY..."
+                                        placeholder="Ask a question..."
                                         className="flex-1 bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 text-[11px] text-white focus:outline-none focus:border-emerald-500/50 transition-all font-mono"
                                     />
                                     <button type="submit" className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center text-slate-950 hover:bg-emerald-400 transition-shadow shadow-lg shadow-emerald-500/20">
@@ -318,7 +323,7 @@ const KnowledgeWidget = () => {
                                     </button>
                                 </form>
                                 <button onClick={() => setShowLibrary(true)} className="w-full text-center mt-3 text-[9px] font-mono text-slate-600 uppercase tracking-widest hover:text-emerald-500 transition-colors">
-                                    [ RETURN_TO_PROTOCOL_LIBRARY ]
+                                    [ View all help topics ]
                                 </button>
                             </div>
                         )}
@@ -330,10 +335,10 @@ const KnowledgeWidget = () => {
                                     <Phone size={10} /> {CONTACT_DATA.phone}
                                 </a>
                                 <a href={`https://wa.me/${CONTACT_DATA.whatsapp}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-[9px] font-mono text-slate-500 hover:text-emerald-500 transition-all">
-                                    <MessageCircle size={10} /> WA_SYNC
+                                    <MessageCircle size={10} /> WhatsApp
                                 </a>
                             </div>
-                            <div className="text-[8px] font-mono text-slate-700 uppercase italic">Encryption: Active</div>
+                            <div className="text-[8px] font-mono text-slate-700 uppercase italic">Secure Support</div>
                         </div>
                     </motion.div>
                 )}

@@ -5,6 +5,7 @@ import {
     ShieldCheck, Cpu
 } from 'lucide-react';
 import { CASE_STUDIES } from '../../data/caseStudies';
+import ScrollHint from '../common/ScrollHint';
 
 const SuccessStories = () => {
     const cases = CASE_STUDIES;
@@ -12,6 +13,7 @@ const SuccessStories = () => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [currentImg, setCurrentImg] = useState(0);
     const activeCase = cases[activeIndex];
+    const storiesScrollRef = React.useRef(null);
 
     const nextCase = () => {
         setActiveIndex((prev) => (prev + 1) % cases.length);
@@ -50,10 +52,10 @@ const SuccessStories = () => {
                     <div className="space-y-4">
                         <div className="flex items-center gap-3">
                             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-[10px] font-mono text-emerald-500 uppercase tracking-[0.3em]">Operational results</span>
+                            <span className="text-[10px] font-mono text-emerald-500 uppercase tracking-[0.3em]">Recent Work</span>
                         </div>
-                        <h2 className="fluid-h2 text-white italic tracking-[-0.05em]">Results command center.</h2>
-                        <p className="text-slate-500 text-sm md:text-lg max-w-xl font-medium">Performance data from our high-velocity Kansas deployments, verified and synchronized.</p>
+                        <h2 className="fluid-h2 text-white italic tracking-[-0.05em]">Proven Success.</h2>
+                        <p className="text-slate-500 text-sm md:text-lg max-w-xl font-medium">Real examples of how we've helped Kansas businesses grow their online presence and increase revenue.</p>
                     </div>
                 </div>
 
@@ -63,7 +65,7 @@ const SuccessStories = () => {
                     <div className="col-span-1 border-r border-white/5 bg-black/10 flex flex-col">
                         <div className="p-8 border-b border-white/5 bg-black/20 flex items-center gap-4">
                             <Database size={16} className="text-slate-500" />
-                            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-[0.2em]">Case Study Archive</span>
+                            <span className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-[0.2em]">Our Selected Projects</span>
                         </div>
                         <div className="flex-1 overflow-y-auto custom-scrollbar">
                             {cases.map((c, idx) => (
@@ -102,7 +104,7 @@ const SuccessStories = () => {
                             </div>
                             <div className="px-5 py-2 glass-card !rounded-full flex items-center gap-3">
                                 <ShieldCheck size={14} className="text-emerald-400" />
-                                <span className="text-[10px] font-bold text-white uppercase tracking-widest">Grit Protocol Verified</span>
+                                <span className="text-[10px] font-bold text-white uppercase tracking-widest">Results Confirmed</span>
                             </div>
                         </div>
 
@@ -116,7 +118,7 @@ const SuccessStories = () => {
                                         animate={{ opacity: 1, scale: 1 }}
                                         exit={{ opacity: 0, scale: 1.05 }}
                                         transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-                                        className="absolute inset-0 w-full h-full object-contain p-8"
+                                        className="absolute inset-0 w-full h-full object-cover object-top p-0 transition-transform duration-700 group-hover/viewer:scale-110 cursor-zoom-in"
                                     />
                                 </AnimatePresence>
                                 <div className="absolute inset-x-8 top-1/2 -translate-y-1/2 flex justify-between opacity-0 group-hover/viewer:opacity-100 transition-opacity">
@@ -129,14 +131,14 @@ const SuccessStories = () => {
                                 <div className="col-span-2">
                                     <div className="flex items-center gap-2 mb-6">
                                         <Terminal size={14} className="text-emerald-500" />
-                                        <span className="text-[10px] font-mono uppercase tracking-widest font-black text-white">Strategy Architecture</span>
+                                        <span className="text-[10px] font-mono uppercase tracking-widest font-black text-white">Our Strategy</span>
                                     </div>
                                     <p className="text-sm text-slate-400 leading-relaxed font-medium">{activeCase.desc}</p>
                                 </div>
                                 <div className="col-span-3">
                                     <div className="flex items-center gap-2 mb-6">
                                         <Activity size={14} className="text-emerald-500" />
-                                        <span className="text-[10px] font-mono uppercase tracking-widest font-black text-white">Operational Metrics</span>
+                                        <span className="text-[10px] font-mono uppercase tracking-widest font-black text-white">Results Achieved</span>
                                     </div>
                                     <div className="grid grid-cols-2 gap-4">
                                         {activeCase.metrics.map((m, idx) => (
@@ -157,17 +159,18 @@ const SuccessStories = () => {
                 </div>
 
                 {/* Mobile Interface: Snap Carousel */}
-                <div className="lg:hidden">
-                    <div className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-6 px-6 gap-6">
+                <div className="lg:hidden relative">
+                    <ScrollHint containerRef={storiesScrollRef} />
+                    <div ref={storiesScrollRef} className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-6 px-6 gap-6">
                         {cases.map((c, idx) => (
                             <div key={c.id} className="min-w-[85vw] snap-center">
                                 <div className="glass-card overflow-hidden border-white/5">
-                                    <div className="aspect-[4/3] relative bg-black/40 border-b border-white/5">
+                                    <div className="aspect-square relative bg-black/40 border-b border-white/5">
                                         <AnimatePresence mode="wait">
                                             <motion.img
                                                 key={`${activeIndex === idx ? currentImg : 0}`}
                                                 src={c.images[activeIndex === idx ? currentImg : 0]}
-                                                className="w-full h-full object-contain p-6"
+                                                className="w-full h-full object-cover object-top p-0"
                                             />
                                         </AnimatePresence>
                                         <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 flex justify-between pointer-events-auto">
@@ -212,13 +215,13 @@ const SuccessStories = () => {
                     <div className="flex items-center gap-6">
                         <div className="flex items-center gap-2 text-[9px] font-mono text-slate-500 uppercase font-bold tracking-widest">
                             <Cpu size={12} className="text-emerald-500" />
-                            <span>Engine: nex_v4_aeo_hub</span>
+                            <span>Agency: Nexolance Growth</span>
                         </div>
-                        <div className="hidden sm:block text-[9px] font-mono text-slate-700 uppercase tracking-widest">Sync_Status: encrypted_channel_active</div>
+                        <div className="hidden sm:block text-[9px] font-mono text-slate-700 uppercase tracking-widest">Status: Fully Transparent Reporting</div>
                     </div>
                     <div className="flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/10">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span className="text-[9px] font-bold text-emerald-500 uppercase font-mono tracking-widest">Architect Verified</span>
+                        <span className="text-[9px] font-bold text-emerald-500 uppercase font-mono tracking-widest">Trusted Results</span>
                     </div>
                 </div>
             </div>

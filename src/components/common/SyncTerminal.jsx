@@ -14,27 +14,27 @@ const SyncTerminal = () => {
     // 1. Flatten all searchable nodes
     const nodes = [
         ...LOCATIONS.map(l => ({
-            type: 'GEO_NODE',
+            type: 'LOCATION',
             name: l.name,
             path: `/kansas/${l.slug}`,
             icon: MapPin,
-            meta: `${l.multiplier}x BOOST`,
+            meta: `${l.multiplier}x Faster Growth`,
             color: 'emerald'
         })),
         ...SERVICES.map(s => ({
-            type: 'PROTOCOL',
+            type: 'SERVICE',
             name: s.name,
             path: `/services/${s.slug}`,
             icon: Zap,
-            meta: 'STD_OP_PROC',
+            meta: 'Standard Process',
             color: 'cyan'
         })),
         ...INDUSTRIES.map(i => ({
-            type: 'VERTICAL',
+            type: 'INDUSTRY',
             name: i.name,
             path: `/kansas/leawood/local-seo/${i.slug}`, // Defaulting to Leawood for industry deep dives
             icon: ShieldCheck,
-            meta: `${i.multiplier}x DIFF`,
+            meta: `${i.multiplier}x Custom Strategy`,
             color: 'purple'
         }))
     ];
@@ -101,7 +101,7 @@ const SyncTerminal = () => {
 
                     {/* Desktop Command Hint */}
                     <div className="absolute left-14 bg-slate-900/90 border border-white/10 px-2 py-1 rounded text-[8px] font-mono text-slate-500 whitespace-nowrap opacity-0 lg:group-hover:opacity-100 transition-opacity pointer-events-none">
-                        [CMD + K] // SYNC_TERMINAL
+                        [CMD + K] // QUICK FIND
                     </div>
                 </motion.button>
             </div>
@@ -133,7 +133,7 @@ const SyncTerminal = () => {
                                     </div>
                                     <div className="text-[10px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-2">
                                         <Terminal size={12} />
-                                        <span>Matrix_Teleportation_v4.0.1</span>
+                                        <span>Quick Navigation</span>
                                     </div>
                                 </div>
                                 <div className="px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 rounded text-[8px] font-mono text-emerald-500">
@@ -147,7 +147,7 @@ const SyncTerminal = () => {
                                 <input
                                     ref={inputRef}
                                     type="text"
-                                    placeholder="WHERE_TO?"
+                                    placeholder="Where would you like to go?"
                                     className="w-full bg-white/5 border border-white/10 rounded-2xl py-6 pl-16 pr-6 text-xl font-black text-white focus:outline-none focus:border-emerald-500/30 transition-all placeholder:text-slate-800 italic uppercase"
                                     value={query}
                                     onChange={(e) => setQuery(e.target.value)}
@@ -155,7 +155,7 @@ const SyncTerminal = () => {
                                 />
                                 <div className="absolute right-10 top-1/2 -translate-y-1/2 flex items-center gap-2 pointer-events-none">
                                     <kbd className="px-1.5 py-1 bg-white/5 border border-white/10 rounded text-[10px] font-mono text-slate-500">ESC</kbd>
-                                    <span className="text-[8px] font-mono text-slate-700 uppercase tracking-tighter italic">TO_EXIT</span>
+                                    <span className="text-[8px] font-mono text-slate-700 uppercase tracking-tighter italic">close</span>
                                 </div>
                             </div>
 
@@ -188,7 +188,7 @@ const SyncTerminal = () => {
                                                                 </span>
                                                             </div>
                                                             <div className="text-[9px] font-mono text-slate-500 uppercase tracking-widest mt-1">
-                                                                NODE_SYNC: {node.path}
+                                                                Go to: {node.path}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -198,7 +198,7 @@ const SyncTerminal = () => {
                                                             <div className={`text-[10px] font-mono font-black ${isActive ? 'text-emerald-400' : 'text-slate-600'}`}>
                                                                 {node.meta}
                                                             </div>
-                                                            <div className="text-[7px] font-mono text-slate-700 uppercase">Integrity_Verified</div>
+                                                            <div className="text-[7px] font-mono text-slate-700 uppercase">Verified Section</div>
                                                         </div>
                                                         <ArrowRight
                                                             size={18}
@@ -213,7 +213,7 @@ const SyncTerminal = () => {
                                     <div className="py-20 text-center">
                                         <Cpu size={40} className="text-slate-800 mx-auto mb-4 animate-pulse" />
                                         <div className="text-xs font-mono text-slate-600 uppercase tracking-widest">
-                                            ERROR: Node_Not_Found_In_Matrix
+                                            No results found.
                                         </div>
                                     </div>
                                 )}
@@ -224,15 +224,15 @@ const SyncTerminal = () => {
                                 <div className="flex items-center gap-6">
                                     <div className="flex items-center gap-2 text-[8px] font-mono text-slate-600">
                                         <kbd className="px-1 py-0.5 bg-white/5 border border-white/10 rounded text-slate-400">↑↓</kbd>
-                                        <span>TO_NAVIGATE</span>
+                                        <span>navigate</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-[8px] font-mono text-slate-600">
                                         <kbd className="px-1 py-0.5 bg-white/5 border border-white/10 rounded text-slate-400">ENTER</kbd>
-                                        <span>TO_TELEPORT</span>
+                                        <span>select</span>
                                     </div>
                                 </div>
                                 <div className="text-[8px] font-mono text-slate-700 uppercase tracking-tighter">
-                                    Encryption: AES-256_ACTIVE
+                                    Secure connection
                                 </div>
                             </div>
                         </motion.div>

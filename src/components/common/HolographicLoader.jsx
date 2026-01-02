@@ -60,7 +60,7 @@ const HolographicLoader = () => {
 
                     <div className="absolute bottom-20 flex flex-col items-center">
                         <div className="text-emerald-400 font-mono text-xs uppercase tracking-[0.5em] mb-4">
-                            Syncing Regional Node...
+                            Loading Experience...
                         </div>
                         <div className="w-48 h-1 bg-white/5 rounded-full overflow-hidden">
                             <motion.div

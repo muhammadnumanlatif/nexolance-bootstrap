@@ -7,12 +7,14 @@ import Testimonials from '../components/home/Testimonials';
 import LeadGenForm from '../components/leads/LeadGenForm';
 import SmartQuote from '../components/leads/SmartQuote';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, Zap, Target, Cpu, CheckCircle, ArrowRight, Star, Activity, Rocket, Calculator } from 'lucide-react';
+import { Shield, Zap, Target, Cpu, CheckCircle, ArrowRight, Star, Activity, Rocket, Calculator, Globe } from 'lucide-react';
+import ScrollHint from '../components/common/ScrollHint';
 
 const ServicePage = () => {
     const { service: serviceSlug } = useParams();
     const service = SERVICES.find(s => s.slug === (serviceSlug || 'seo-services')) || SERVICES[0];
     const content = CONTENT_MATRIX.services[service.slug] || CONTENT_MATRIX.services['seo-services'];
+    const metricsScrollRef = React.useRef(null);
 
     return (
         <div className="bg-kansas-night">
@@ -23,7 +25,7 @@ const ServicePage = () => {
             />
 
             {/* 1. DYNAMIC HERO SECTION (2-Column Architecture) */}
-            <section className="relative pt-24 pb-32 px-6 overflow-hidden">
+            <section className="relative pt-24 md:pt-32 pb-12 md:pb-32 px-6 overflow-hidden">
                 <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
 
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -38,7 +40,7 @@ const ServicePage = () => {
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                             </span>
-                            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">Pillar: {service.slug.replace('-', '_')}</span>
+                            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-[0.2em]">Service: {service.name}</span>
                         </motion.div>
 
                         <div>
@@ -49,13 +51,13 @@ const ServicePage = () => {
                                     ))}
                                 </div>
                                 <span className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.3em] font-mono">
-                                    Precision Engineering
+                                    Expert Service
                                 </span>
                             </div>
 
                             <h1 className="text-5xl md:text-8xl font-black leading-none tracking-tighter text-white mb-8 uppercase italic">
                                 {service.name} <br />
-                                <span className="glow-text tracking-[-0.05em]">Protocol.</span>
+                                <span className="glow-text tracking-[-0.05em]">Solutions.</span>
                             </h1>
 
                             <motion.p
@@ -68,18 +70,21 @@ const ServicePage = () => {
                             </motion.p>
 
                             {/* Service Velocity Metrics */}
-                            <div className="grid grid-cols-3 gap-12 pt-8 border-t border-white/5">
-                                <div>
-                                    <div className="text-3xl md:text-4xl font-black text-white tracking-tighter">99.9<span className="text-emerald-500 italic">%</span></div>
-                                    <div className="text-[9px] text-slate-500 uppercase tracking-[0.2em] font-mono font-bold mt-2 leading-tight">Uptime <br />Dominance</div>
-                                </div>
-                                <div className="border-l border-white/5 pl-12">
-                                    <div className="text-3xl md:text-4xl font-black text-emerald-500 tracking-tighter">3.2<span className="text-white italic">x</span></div>
-                                    <div className="text-[9px] text-slate-500 uppercase tracking-[0.2em] font-mono font-bold mt-2 leading-tight">Avg ROI <br />Velocity</div>
-                                </div>
-                                <div className="border-l border-white/5 pl-12">
-                                    <div className="text-3xl md:text-4xl font-black text-cyan-500 tracking-tighter">SYNC</div>
-                                    <div className="text-[9px] text-slate-500 uppercase tracking-[0.2em] font-mono font-bold mt-2 leading-tight">Realtime <br />Active</div>
+                            <div className="relative">
+                                <ScrollHint containerRef={metricsScrollRef} className="md:hidden" />
+                                <div ref={metricsScrollRef} className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar md:grid md:grid-cols-3 gap-8 md:gap-12 pt-8 border-t border-white/5 pb-4 md:pb-0">
+                                    <div className="min-w-[50%] md:min-w-0 snap-center flex-shrink-0 pl-6 md:pl-0 first:pl-0">
+                                        <div className="text-3xl md:text-4xl font-black text-white tracking-tighter">99.9<span className="text-emerald-500 italic">%</span></div>
+                                        <div className="text-[9px] text-slate-500 uppercase tracking-[0.2em] font-mono font-bold mt-2 leading-tight">Client <br />Retention</div>
+                                    </div>
+                                    <div className="min-w-[50%] md:min-w-0 snap-center flex-shrink-0 border-l border-white/5 pl-8 md:pl-12">
+                                        <div className="text-3xl md:text-4xl font-black text-emerald-500 tracking-tighter">3.2<span className="text-white italic">x</span></div>
+                                        <div className="text-[9px] text-slate-500 uppercase tracking-[0.2em] font-mono font-bold mt-2 leading-tight">Avg ROI <br />Growth</div>
+                                    </div>
+                                    <div className="min-w-[50%] md:min-w-0 snap-center flex-shrink-0 border-l border-white/5 pl-8 md:pl-12 pr-6 md:pr-0">
+                                        <div className="text-3xl md:text-4xl font-black text-cyan-500 tracking-tighter">ACTIVE</div>
+                                        <div className="text-[9px] text-slate-500 uppercase tracking-[0.2em] font-mono font-bold mt-2 leading-tight">Online <br />Support</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -103,11 +108,11 @@ const ServicePage = () => {
                 <div className="max-w-7xl mx-auto relative z-10">
                     <div className="text-center mb-16 md:mb-24">
                         <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/10 mb-6 font-mono text-[10px] uppercase font-bold tracking-[0.2em] text-emerald-400">
-                            <Calculator size={14} /> Matrix Evaluation
+                            <Calculator size={14} /> Get an Estimate
                         </div>
                         <h2 className="fluid-h2 text-white italic tracking-[-0.05em]">Calculate {service.name} <span className="glow-text">ROI.</span></h2>
                         <p className="text-slate-500 text-sm md:text-lg max-w-xl mx-auto mt-6 font-medium leading-relaxed">
-                            Configure your regional parameters to visualize the projected financial trajectory of your project node.
+                            See how much revenue you could generate with our services calculator.
                         </p>
                     </div>
 
@@ -125,11 +130,11 @@ const ServicePage = () => {
                 <div className="max-w-7xl mx-auto">
                     <div className="mb-16 md:mb-20">
                         <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-cyan-500/5 border border-cyan-500/10 mb-6 font-mono text-[10px] uppercase font-bold tracking-[0.2em] text-cyan-400">
-                            <Globe size={14} /> Global Grid
+                            <Globe size={14} /> Global Reach
                         </div>
-                        <h3 className="fluid-h2 text-white italic tracking-[-0.05em]">Regional Infrastructure.</h3>
+                        <h3 className="fluid-h2 text-white italic tracking-[-0.05em]">Local Service Areas.</h3>
                         <p className="text-slate-500 text-sm md:text-lg max-w-xl mt-6 font-medium leading-relaxed">
-                            Initialize synchronization across these strategic Kansas market hubs.
+                            We offer our {service.name.toLowerCase()} services in all these major Kansas cities.
                         </p>
                     </div>
 
@@ -152,9 +157,9 @@ const ServicePage = () => {
                             to="/kansas/directory"
                             className="glass-card p-6 !bg-emerald-500/10 border-emerald-500/20 text-center flex flex-col items-center justify-center gap-2 group hover:bg-emerald-500/20 transition-all"
                         >
-                            <span className="text-[10px] text-emerald-400 uppercase tracking-[0.2em] font-mono font-bold">ALL_NODES</span>
+                            <span className="text-[10px] text-emerald-400 uppercase tracking-[0.2em] font-mono font-bold">ALL LOCATIONS</span>
                             <div className="flex items-center gap-2 text-white font-black italic text-sm">
-                                View Full Grid <ArrowRight size={14} />
+                                View Full List <ArrowRight size={14} />
                             </div>
                         </Link>
                     </div>

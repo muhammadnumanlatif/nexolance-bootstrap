@@ -10,10 +10,18 @@ const SiteDirectory = () => {
     const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'geo'); // geo, service, industry
     const [searchQuery, setSearchQuery] = useState('');
 
+    // Sync state with URL params
+    React.useEffect(() => {
+        const tab = searchParams.get('tab');
+        if (tab) {
+            setActiveTab(tab);
+        }
+    }, [searchParams]);
+
     const tabs = [
-        { id: 'geo', label: 'MARKET_HUBS', icon: Globe, desc: 'Grouping by geographic regional corridors' },
-        { id: 'service', label: 'PROTOCOLS', icon: Zap, desc: 'Grouping by architectural engineering pillars' },
-        { id: 'industry', label: 'VERTICALS', icon: ShieldCheck, desc: 'Grouping by competitive industry domains' }
+        { id: 'geo', label: 'LOCATIONS', icon: Globe, desc: 'Find your city' },
+        { id: 'service', label: 'SERVICES', icon: Zap, desc: 'Choose a marketing plan' },
+        { id: 'industry', label: 'INDUSTRIES', icon: ShieldCheck, desc: 'Find your industry' }
     ];
 
     const filterNodes = (items, key = 'name') => {
@@ -26,8 +34,8 @@ const SiteDirectory = () => {
     return (
         <div className="bg-kansas-night min-h-screen">
             <MetaHead
-                title="Regional Infrastructure Index | Nexolance Repository"
-                description="Deployment Registry for the Nexolance Agency growth matrix. Explore 348+ initialized nodes across the Kansas digital grid."
+                title="Local Business Directory | Nexolance Kansas"
+                description="Explore our list of service areas and marketing solutions across Kansas. We help local businesses grow in every major city."
                 path="/kansas/directory"
             />
 
@@ -38,25 +46,25 @@ const SiteDirectory = () => {
                         <div>
                             <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-4">
                                 <Database size={12} className="text-emerald-500" />
-                                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">Global_Registry.v4</span>
+                                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">Business Directory</span>
                             </div>
                             <h1 className="text-4xl md:text-6xl font-black text-white uppercase italic tracking-tighter leading-none mb-4">
-                                Infrastructure <br />
-                                <span className="glow-text">Index.</span>
+                                Area <br />
+                                <span className="glow-text">Directory.</span>
                             </h1>
                             <p className="text-slate-500 font-mono text-xs uppercase tracking-widest leading-relaxed max-w-xl">
-                                Synchronizing 348 operational nodes across the Kansas digital grid. Initialize your segment below.
+                                We serve hundreds of businesses across Kansas. Find your city or industry below to get started.
                             </p>
                         </div>
 
                         {/* Search Terminal */}
                         <div className="w-full md:w-80 group">
-                            <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2 px-2">node_search_query</label>
+                            <label className="block text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2 px-2">Search area</label>
                             <div className="relative">
                                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 group-focus-within:text-emerald-500 transition-colors" size={16} />
                                 <input
                                     type="text"
-                                    placeholder="> SEARCH_REGISTRY_"
+                                    placeholder="Search city or service..."
                                     className="w-full bg-white/5 border border-white/10 group-focus-within:border-emerald-500/50 rounded-2xl py-4 pl-12 pr-4 text-xs font-mono text-white focus:outline-none transition-all"
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -129,14 +137,14 @@ const SiteDirectory = () => {
                                             <MapPin size={10} /> {city.landmarks.join(' • ')}
                                         </div>
                                         <div className="flex items-center gap-2 text-[10px] font-mono text-slate-500 uppercase tracking-widest">
-                                            <Activity size={10} /> Regional Pulse: ACTIVE
+                                            <Activity size={10} /> Status: Online
                                         </div>
                                     </div>
                                     <Link
                                         to={`/kansas/${city.slug}`}
                                         className="inline-flex items-center gap-3 text-[10px] font-mono font-bold text-emerald-500 uppercase tracking-widest group/link"
                                     >
-                                        INITIALIZE HUB
+                                        VIEW CITY SERVICES
                                         <ArrowRight size={12} className="group-hover/link:translate-x-1 transition-transform" />
                                     </Link>
 
@@ -167,13 +175,13 @@ const SiteDirectory = () => {
                                         {service.name}
                                     </h3>
                                     <p className="text-xs text-slate-500 italic mb-8 leading-relaxed">
-                                        Standard operating protocol for {service.name.toLowerCase()} architecture across all regional grid hubs.
+                                        Our strategy for {service.name.toLowerCase()} helps businesses grow across all Kansas regions.
                                     </p>
                                     <Link
                                         to={`/services/${service.slug}`}
                                         className="inline-flex items-center gap-3 text-[10px] font-mono font-bold text-cyan-500 uppercase tracking-widest group/link"
                                     >
-                                        VIEW PROTOCOL SPECS
+                                        VIEW SERVICE DETAILS
                                         <ArrowRight size={12} className="group-hover/link:translate-x-1 transition-transform" />
                                     </Link>
 
@@ -205,7 +213,7 @@ const SiteDirectory = () => {
                                         {industry.name}
                                     </h3>
                                     <p className="text-xs text-slate-500 italic mb-8 leading-relaxed">
-                                        High-velocity niche optimization for {industry.name.toLowerCase()} domains. Validated competitive density scoring.
+                                        Specialized marketing for the {industry.name.toLowerCase()} industry. proven results in your niche.
                                     </p>
 
                                     <div className="space-y-2">

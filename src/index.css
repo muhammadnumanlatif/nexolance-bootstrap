@@ -13,8 +13,8 @@
   --color-slate-950: #050810;
 
   /* System Tokens */
-  --spacing-section: clamp(4rem, 15vw, 10rem);
-  --spacing-content: clamp(2rem, 8vw, 4rem);
+  --spacing-section: clamp(3rem, 8vw, 6rem);
+  --spacing-content: clamp(1.5rem, 5vw, 3rem);
 }
 
 :root {
@@ -138,6 +138,7 @@ body::before {
 }
 
 /* Custom Scrollbar Utility */
+
 ::-webkit-scrollbar {
   width: 6px;
 }

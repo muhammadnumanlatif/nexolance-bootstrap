@@ -14,8 +14,8 @@ const Home = () => {
     return (
         <div className="bg-kansas-night">
             <MetaHead
-                title="Nexolance | The Growth Engineering Matrix for Kansas Business"
-                description="Simple, grit-led SEO and marketing for Kansas City, Overland Park, and Leawood. We don't just find you customers; we engineer your business to lead the market."
+                title="Nexolance | Simple Marketing for Kansas Businesses"
+                description="We help Kansas businesses find more customers through simple and effective SEO and marketing. Get a plan that actually grows your revenue."
                 path="/"
             />
 
@@ -46,12 +46,12 @@ const Home = () => {
                             className="inline-flex items-center gap-4 bg-slate-950/80 border border-white/5 p-4 rounded-2xl mb-12 font-mono text-emerald-400 text-xs md:text-sm shadow-2xl backdrop-blur-xl"
                         >
                             <span className="text-slate-600">$</span>
-                            <span>nexolance --visualize-roi</span>
+                            <span>Calculating your growth...</span>
                             <span className="text-white px-3 py-1 bg-white/5 rounded-lg border border-white/10 animate-pulse font-black italic tracking-tighter uppercase text-[10px]">Your Business</span>
                         </motion.div>
-                        <h2 className="fluid-h2 text-white italic tracking-[-0.05em]">Investment <span className="glow-text">Forecasting.</span></h2>
+                        <h2 className="fluid-h2 text-white italic tracking-[-0.05em]">See Your <span className="glow-text">Potential.</span></h2>
                         <p className="text-slate-500 text-sm md:text-lg max-w-xl mx-auto mt-6 font-medium leading-relaxed">
-                            Configure your deployment parameters below to synchronize your expected return on investment trajectory.
+                            Enter your details below to see how much more revenue we can generate for your business.
                         </p>
                     </div>
 

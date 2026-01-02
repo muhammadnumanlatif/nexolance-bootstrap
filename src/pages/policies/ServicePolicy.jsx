@@ -46,14 +46,14 @@ const ServicePolicy = () => {
                     <section>
                         <h2 className="text-2xl font-black text-white mb-6 uppercase italic tracking-tighter flex items-center gap-3">
                             <Zap className="text-emerald-500" size={20} />
-                            1. The Nexolance Engine
+                            1. How We Work
                         </h2>
                         <div className="space-y-4 text-slate-400 leading-relaxed">
                             <p>
-                                Nexolance operates as a technical agency specializing in Search Engine Optimization (SEO), Local SEO Hubs, and Conversion Rate Optimization (CRO). By engaging our services, you (the "Client") agree to the deployment of our proprietary "Grit" execution model on your digital assets.
+                                Nexolance helps businesses expert digital marketing, SEO, and website optimization. When you hire us, you agree to let us use our proven strategies to improve your online presence.
                             </p>
                             <p>
-                                Engagement begins upon receipt of the initial deposit or first monthly retainer. The scope of work (SOW) is defined in your project proposal or invoice.
+                                Work begins as soon as we receive your deposit or first payment. The specific details of what we will do for you are outlined in your invoice or project proposal.
                             </p>
                         </div>
                     </section>
@@ -61,14 +61,14 @@ const ServicePolicy = () => {
                     <section>
                         <h2 className="text-2xl font-black text-white mb-6 uppercase italic tracking-tighter flex items-center gap-3">
                             <Globe className="text-cyan-500" size={20} />
-                            2. Algorithmic Variables
+                            2. Search Engine Changes
                         </h2>
                         <div className="space-y-4 text-slate-400 leading-relaxed">
                             <p>
-                                While Nexolance utilizes professional engineering standards and white-hat SEO protocols, search behavior and indexing are controlled by third-party entities (Google, Microsoft, OpenAI).
+                                We use safe, professional methods to help you rank. However, Google and other search engines change their rules often. We do not control these changes.
                             </p>
                             <p className="bg-white/5 p-6 rounded-2xl border-l-4 border-cyan-500 italic">
-                                "Nexolance does not guarantee specific ranking positions over fixed timeframes, as search algorithms are subject to autonomous shifts outside of agency control."
+                                "Because search engines change constantly, no agency can guarantee a specific spot on Google forever. We promise to do our best to get you the best results possible."
                             </p>
                         </div>
                     </section>
@@ -76,11 +76,11 @@ const ServicePolicy = () => {
                     <section>
                         <h2 className="text-2xl font-black text-white mb-6 uppercase italic tracking-tighter flex items-center gap-3">
                             <Lock className="text-slate-500" size={20} />
-                            3. Intellectual Property
+                            3. Ownership of Work
                         </h2>
                         <div className="space-y-4 text-slate-400 leading-relaxed">
                             <p>
-                                All content, code, and technical schemas developed specifically for the Client's domain become the property of the Client upon full payment of all outstanding invoices. Nexolance retains ownership of its internal methodologies, reporting software, and pre-existing deployment frameworks.
+                                Once you have paid all your invoices in full, everything we created specifically for your business (like your website content and design) belongs to you.
                             </p>
                         </div>
                     </section>
@@ -88,14 +88,11 @@ const ServicePolicy = () => {
                     <section>
                         <h2 className="text-2xl font-black text-white mb-6 uppercase italic tracking-tighter flex items-center gap-3">
                             <Gavel className="text-red-500" size={20} />
-                            4. Kansas Governing Law
+                            4. Legal Jurisdiction
                         </h2>
                         <div className="space-y-4 text-slate-400 leading-relaxed">
                             <p>
-                                This Agreement and any dispute or claim arising out of or in connection with it shall be governed by and construed in accordance with the laws of the <strong>State of Kansas, United States</strong>.
-                            </p>
-                            <p>
-                                Both parties agree to submit to the exclusive jurisdiction of the courts located in Kansas for any legal proceedings related to this contract.
+                                This agreement is governed by the laws of the <strong>State of Kansas</strong>. Any legal questions or disputes will be handled in Kansas courts.
                             </p>
                         </div>
                     </section>
@@ -105,26 +102,26 @@ const ServicePolicy = () => {
                     <div className="sticky top-32 space-y-6">
                         <div className="glass-card p-8 border-white/10 bg-slate-900/40">
                             <ShieldCheck className="text-emerald-500 mb-4" size={32} />
-                            <h3 className="text-white font-bold mb-4 uppercase italic tracking-tighter">Compliance Notice</h3>
+                            <h3 className="text-white font-bold mb-4 uppercase italic tracking-tighter">Our Promise</h3>
                             <ul className="space-y-3 text-xs text-slate-400">
                                 <li className="flex gap-2">
                                     <span className="text-emerald-500">✔</span>
-                                    Kansas Business Registry Compliant
+                                    Registered Kansas Business
                                 </li>
                                 <li className="flex gap-2">
                                     <span className="text-emerald-500">✔</span>
-                                    Data Ethics Protocol Active
+                                    Ethical Data Practices
                                 </li>
                                 <li className="flex gap-2">
                                     <span className="text-emerald-500">✔</span>
-                                    B2B Master Service Standard
+                                    Professional Standards
                                 </li>
                             </ul>
                         </div>
 
                         <div className="p-6 bg-cyan-500/10 rounded-2xl border border-cyan-500/20">
                             <p className="text-[10px] font-mono text-cyan-400 uppercase font-bold mb-2 tracking-widest">Support Line</p>
-                            <p className="text-white font-bold text-sm">legal@nexolance.agency</p>
+                            <p className="text-white font-bold text-sm">contact@nexolance.agency</p>
                         </div>
                     </div>
                 </div>
@@ -135,7 +132,7 @@ const ServicePolicy = () => {
                     All rights reserved &copy; {new Date().getFullYear()} Nexolance Agency LLC.
                 </div>
                 <div className="text-[10px] font-mono uppercase tracking-widest text-cyan-500 font-bold">
-                    // SYSTEM_PROTOCOLS_ENFORCED
+                    OFFICIAL TERMS
                 </div>
             </div>
         </div>

@@ -58,7 +58,7 @@ const LeadGenForm = ({ className = "" }) => {
 
             if (response.ok) {
                 setIsSubmitting(false);
-                alert('Handshake Initialized. Our Architects will contact you shortly.');
+                alert('Request Received. We will contact you shortly.');
                 // Reset form
                 setFormData({
                     fullName: '',
@@ -92,7 +92,7 @@ const LeadGenForm = ({ className = "" }) => {
                     </div>
                 </div>
                 <div className="text-[9px] font-mono text-emerald-500 font-bold uppercase tracking-[0.3em]">
-                    Handshake Protocol v4.0
+                    Get Started
                 </div>
             </div>
 
@@ -117,7 +117,7 @@ const LeadGenForm = ({ className = "" }) => {
                                 <Zap className="text-emerald-500 w-8 h-8 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
                             </div>
                             <div className="text-[10px] font-mono text-emerald-400 animate-pulse tracking-[0.4em] uppercase font-bold">
-                                Initiating...
+                                Sending...
                             </div>
                         </motion.div>
                     )}
@@ -126,10 +126,11 @@ const LeadGenForm = ({ className = "" }) => {
                 {/* Input Fields */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
-                            <User size={12} className="text-emerald-500/50" /> Identity
+                        <label htmlFor="lead-fullname" className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                            <User size={12} className="text-emerald-500/50" /> Name
                         </label>
                         <input
+                            id="lead-fullname"
                             type="text"
                             required
                             placeholder="Your full name"
@@ -139,10 +140,11 @@ const LeadGenForm = ({ className = "" }) => {
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
-                            <Building2 size={12} className="text-emerald-500/50" /> Organization
+                        <label htmlFor="lead-company" className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                            <Building2 size={12} className="text-emerald-500/50" /> Company
                         </label>
                         <input
+                            id="lead-company"
                             type="text"
                             required
                             placeholder="Company name"
@@ -154,10 +156,11 @@ const LeadGenForm = ({ className = "" }) => {
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
-                        <Mail size={12} className="text-emerald-500/50" /> Synchronization Node
+                    <label htmlFor="lead-email" className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                        <Mail size={12} className="text-emerald-500/50" /> Email
                     </label>
                     <input
+                        id="lead-email"
                         type="email"
                         required
                         placeholder="Work email address"
@@ -170,41 +173,44 @@ const LeadGenForm = ({ className = "" }) => {
                 {/* Service Selections */}
                 <div className={`grid grid-cols-1 ${formData.service === 'local-seo' ? 'md:grid-cols-2' : 'md:grid-cols-2'} gap-6`}>
                     <div className="space-y-2">
-                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
-                            <Zap size={12} className="text-emerald-500/50" /> Pillar
+                        <label htmlFor="lead-service" className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                            <Zap size={12} className="text-emerald-500/50" /> Service
                         </label>
                         <select
+                            id="lead-service"
                             className="w-full bg-slate-900 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-emerald-500/40 transition-all appearance-none cursor-pointer"
                             value={formData.service}
                             onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                         >
-                            <option value="">Select Pillar</option>
+                            <option value="">Select Service</option>
                             {SERVICES.map(s => <option key={s.slug} value={s.slug}>{s.name}</option>)}
                         </select>
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
-                            <Globe size={12} className="text-emerald-500/50" /> Market Hub
+                        <label htmlFor="lead-city" className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                            <Globe size={12} className="text-emerald-500/50" /> City
                         </label>
                         <select
+                            id="lead-city"
                             className="w-full bg-slate-900 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-emerald-500/40 transition-all appearance-none cursor-pointer"
                             value={formData.city}
                             onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                         >
-                            <option value="">Regional Focus</option>
+                            <option value="">Select City</option>
                             {LOCATIONS.map(l => <option key={l.slug} value={l.slug}>{l.name}</option>)}
                         </select>
                     </div>
                 </div>
 
                 <div className="space-y-2">
-                    <label className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
-                        <MessageSquare size={12} className="text-emerald-500/50" /> Parameters
+                    <label htmlFor="lead-message" className="text-[10px] font-mono text-slate-500 uppercase tracking-widest font-bold flex items-center gap-2 px-1">
+                        <MessageSquare size={12} className="text-emerald-500/50" /> Message
                     </label>
                     <textarea
+                        id="lead-message"
                         rows="3"
-                        placeholder="Detail your performance objectives or specific requirements..."
+                        placeholder="Tell us about your project..."
                         className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white placeholder:text-slate-700 focus:outline-none focus:border-emerald-500/40 transition-all resize-none focus:bg-white/[0.07]"
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -216,14 +222,14 @@ const LeadGenForm = ({ className = "" }) => {
                     disabled={isSubmitting}
                     className="w-full glass-button !bg-emerald-600 hover:!bg-emerald-500 !py-5 flex items-center justify-center gap-4 group/btn mt-4 active:scale-[0.98] transition-all"
                 >
-                    <span className="font-black italic uppercase tracking-tighter text-base">Initialize Project</span>
+                    <span className="font-black italic uppercase tracking-tighter text-base">Start Project</span>
                     <ChevronRight size={20} className="group-hover/btn:translate-x-1 transition-transform" />
                 </button>
 
                 <div className="pt-6 flex items-center justify-center gap-6 border-t border-white/5">
                     <div className="flex items-center gap-2 opacity-30">
                         <ShieldCheck size={12} className="text-emerald-500" />
-                        <span className="text-[8px] font-mono text-slate-500 uppercase tracking-widest font-bold">End-To-End Security</span>
+                        <span className="text-[8px] font-mono text-slate-500 uppercase tracking-widest font-bold">Secure Form</span>
                     </div>
                 </div>
             </form>
