@@ -302,15 +302,15 @@ const Header = () => {
                             {/* Scrollable Content */}
                             <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
                                 <nav className="p-6 space-y-8">
-                                    {/* Primary Navigation */}
+                                    {/* Main Nodes */}
                                     <div className="space-y-1">
                                         <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold">
-                                            Navigation
+                                            Core Nodes
                                         </div>
                                         {[
                                             { to: '/', label: 'Home', icon: Target },
                                             { to: '/about', label: 'About', icon: ShieldCheck },
-                                            { to: '/kansas/directory', label: 'Locations', icon: MapPin },
+                                            { to: '/kansas/directory', label: 'All Markets', icon: MapPin },
                                         ].map((link) => (
                                             <Link
                                                 key={link.to}
@@ -330,10 +330,11 @@ const Header = () => {
 
                                     {/* Services Section */}
                                     <div>
-                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold">
-                                            Services
+                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold flex justify-between items-center">
+                                            <span>Services</span>
+                                            <span className="text-[7px] text-emerald-500/50">Active_Pillars</span>
                                         </div>
-                                        <div className="space-y-2">
+                                        <div className="grid grid-cols-1 gap-2">
                                             {SERVICES.map(s => (
                                                 <Link
                                                     key={s.slug}
@@ -344,10 +345,38 @@ const Header = () => {
                                                     <div className="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
                                                         <s.icon className="text-emerald-500" size={16} />
                                                     </div>
-                                                    <span className="font-bold text-white text-sm flex-1">{s.name}</span>
+                                                    <span className="font-bold text-white text-sm flex-1 uppercase italic tracking-tighter">{s.name}</span>
                                                     <ChevronRight size={16} className="text-slate-600 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
                                                 </Link>
                                             ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Market Hubs Section */}
+                                    <div>
+                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold">
+                                            Regional Hubs
+                                        </div>
+                                        <div className="grid grid-cols-2 gap-2">
+                                            {LOCATIONS.slice(0, 6).map(city => (
+                                                <Link
+                                                    key={city.slug}
+                                                    to={`/kansas/${city.slug}`}
+                                                    onClick={() => setIsMenuOpen(false)}
+                                                    className="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-emerald-500/30 transition-all group active:scale-98"
+                                                >
+                                                    <span className="font-bold text-slate-400 group-hover:text-white text-[10px] uppercase tracking-tighter">{city.name}</span>
+                                                    <Activity size={10} className="text-emerald-500/30" />
+                                                </Link>
+                                            ))}
+                                            <Link
+                                                to="/kansas/directory"
+                                                onClick={() => setIsMenuOpen(false)}
+                                                className="col-span-2 flex items-center justify-center gap-2 p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-xl hover:bg-emerald-500/10 transition-all group active:scale-98"
+                                            >
+                                                <span className="font-black text-emerald-400 text-[10px] uppercase tracking-widest">Show All Hubs</span>
+                                                <ArrowRight size={12} className="text-emerald-500 group-hover:translate-x-1 transition-transform" />
+                                            </Link>
                                         </div>
                                     </div>
 
