@@ -97,7 +97,6 @@ const Testimonials = () => {
     );
 
     return (
-    return (
         <section className="section-spacing px-6 bg-kansas-night relative overflow-hidden">
             <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
 

@@ -40,7 +40,6 @@ const SuccessStories = () => {
     }, [activeIndex]); // Reset timer on manual interaction to prevent erratic jumps
 
     return (
-    return (
         <section className="section-spacing px-6 bg-kansas-night relative overflow-hidden">
             <div className="absolute inset-0 opacity-[0.02] pointer-events-none"
                 style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px' }} />

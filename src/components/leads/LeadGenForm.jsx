@@ -81,7 +81,6 @@ const LeadGenForm = ({ className = "" }) => {
     };
 
     return (
-    return (
         <div className={`relative ${className}`}>
             {/* Mission Control Header */}
             <div className="flex items-center justify-between px-6 py-3 bg-slate-950/80 border-x border-t border-white/5 rounded-t-3xl backdrop-blur-xl">

@@ -2,6 +2,7 @@ import React from 'react';
 import MetaHead from '../components/seo/MetaHead';
 import HeroSection from '../components/layout/HeroSection';
 import SmartQuote from '../components/leads/SmartQuote';
+import { motion } from 'framer-motion';
 import { Star, ShieldCheck, Users, Calculator } from 'lucide-react';
 
 const About = () => {
