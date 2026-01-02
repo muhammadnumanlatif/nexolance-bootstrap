@@ -158,7 +158,7 @@ const LeadGenForm = ({ className = "" }) => {
                     />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className={`grid grid-cols-1 ${formData.service === 'local-seo' ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-4 transition-all duration-300`}>
                     <div className="space-y-1">
                         <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
                             <Zap size={10} /> Service
@@ -172,19 +172,30 @@ const LeadGenForm = ({ className = "" }) => {
                             {SERVICES.map(s => <option key={s.slug} value={s.slug}>{s.name}</option>)}
                         </select>
                     </div>
-                    <div className="space-y-1">
-                        <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
-                            <ShieldCheck size={10} /> Industry
-                        </label>
-                        <select
-                            className="w-full bg-slate-900 border border-white/10 rounded-lg px-3 py-2 text-[10px] text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
-                            value={formData.industry}
-                            onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                        >
-                            <option value="">Select Industry</option>
-                            {INDUSTRIES.map(i => <option key={i.slug} value={i.slug}>{i.name}</option>)}
-                        </select>
-                    </div>
+
+                    <AnimatePresence>
+                        {formData.service === 'local-seo' && (
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                className="space-y-1"
+                            >
+                                <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                                    <ShieldCheck size={10} /> Industry
+                                </label>
+                                <select
+                                    className="w-full bg-slate-900 border border-white/10 rounded-lg px-3 py-2 text-[10px] text-white focus:outline-none focus:border-emerald-500/50 transition-colors"
+                                    value={formData.industry}
+                                    onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
+                                >
+                                    <option value="">Select Industry</option>
+                                    {INDUSTRIES.map(i => <option key={i.slug} value={i.slug}>{i.name}</option>)}
+                                </select>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+
                     <div className="space-y-1">
                         <label className="text-[9px] font-mono text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
                             <Globe size={10} /> Market Hub
