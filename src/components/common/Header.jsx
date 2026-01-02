@@ -299,58 +299,105 @@ const Header = () => {
                                 </button>
                             </div>
 
-                            <nav className="p-6 space-y-4">
-                                {[
-                                    { to: '/', label: 'HOME', icon: Target },
-                                    { to: '/services/seo-services', label: 'SERVICES', icon: Cpu },
-                                    { to: '/kansas/directory', label: 'LOCATIONS', icon: MapPin },
-                                ].map((link) => (
-                                    <Link
-                                        key={link.to}
-                                        to={link.to}
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className={`flex items-center gap-4 p-5 rounded-2xl transition-all group ${location.pathname === link.to
-                                            ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
-                                            : 'bg-white/5 border border-white/10 text-white hover:bg-white/10 active:scale-98'
-                                            }`}
-                                    >
-                                        <link.icon size={20} className={location.pathname === link.to ? 'text-emerald-500' : 'text-slate-400 group-hover:text-emerald-500'} />
-                                        <span className="font-black uppercase tracking-widest text-sm">{link.label}</span>
-                                        <ChevronRight size={18} className="ml-auto text-slate-600 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
-                                    </Link>
-                                ))}
-
-                                <div className="pt-4">
-                                    <Link
-                                        to="/initialize-project"
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className="block relative group overflow-hidden rounded-2xl shadow-2xl shadow-emerald-500/20"
-                                    >
-                                        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-500 bg-[length:200%_100%] animate-ticker" />
-                                        <div className="relative m-[2px] p-6 bg-slate-950 rounded-[calc(1rem-2px)] flex items-center justify-between active:scale-98 transition-transform">
-                                            <div className="flex flex-col">
-                                                <span className="text-lg font-black text-white uppercase italic tracking-tighter">
-                                                    Get Free Quote
-                                                </span>
-                                                <span className="text-[9px] font-mono text-emerald-500/80 uppercase tracking-[0.2em]">
-                                                    Initialize_Project
-                                                </span>
-                                            </div>
-                                            <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/40">
-                                                <ArrowRight className="text-slate-950" size={24} />
-                                            </div>
-                                        </div>
-                                    </Link>
+                            {/* Scrollable Content */}
+                            <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
+                                {/* System Status Header */}
+                                <div className="flex flex-col items-center justify-center gap-2 py-8 border-b border-white/5">
+                                    <div className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                                        <span className="text-[9px] font-mono text-slate-400 uppercase tracking-[0.2em] font-bold">System Active</span>
+                                    </div>
+                                    <div className="text-[10px] font-mono text-slate-600 uppercase tracking-[0.3em]">Kansas Digital Architects</div>
                                 </div>
-                            </nav>
+
+                                <nav className="p-6 space-y-6">
+                                    {/* Core Navigation Cluster */}
+                                    <div className="space-y-2">
+                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-4 px-2 font-bold">
+                                            Operational_Nodes
+                                        </div>
+                                        {[
+                                            { to: '/', label: 'HOME', icon: Target },
+                                            { to: '/kansas/directory?tab=service', label: 'SERVICES', icon: Cpu },
+                                            { to: '/kansas/directory?tab=geo', label: 'LOCATIONS', icon: MapPin },
+                                            { to: '/about', label: 'ABOUT', icon: ShieldCheck },
+                                            { to: '/quote', label: 'ROI CALCULATOR', icon: Rocket },
+                                            { href: '/initialize-project', label: 'PROJECT PORTAL', icon: Activity },
+                                        ].map((link) => (
+                                            link.href ? (
+                                                <a
+                                                    key={link.label}
+                                                    href={link.href}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    onClick={() => setIsMenuOpen(false)}
+                                                    className="flex items-center gap-4 p-4 rounded-xl transition-all group bg-emerald-500/5 border border-emerald-500/10 text-white hover:bg-emerald-500/10 hover:border-emerald-500/30"
+                                                >
+                                                    <link.icon size={18} className="text-emerald-500" />
+                                                    <div className="flex flex-col">
+                                                        <span className="font-bold uppercase tracking-widest text-[11px]">{link.label}</span>
+                                                        <span className="text-[7px] font-mono text-emerald-500/50 uppercase tracking-tighter">Live_Mirror_v4</span>
+                                                    </div>
+                                                    <ChevronRight size={16} className="ml-auto text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                                                </a>
+                                            ) : (
+                                                <Link
+                                                    key={link.to}
+                                                    to={link.to}
+                                                    onClick={() => setIsMenuOpen(false)}
+                                                    className={`flex items-center gap-4 p-4 rounded-xl transition-all group ${location.pathname === link.to.split('?')[0]
+                                                        ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
+                                                        : 'bg-white/[0.03] border border-white/10 text-white hover:bg-emerald-500/5 hover:border-emerald-500/30'
+                                                        }`}
+                                                >
+                                                    <link.icon size={18} className={location.pathname === link.to.split('?')[0] ? 'text-emerald-500' : 'text-slate-400 group-hover:text-emerald-500'} />
+                                                    <span className="font-bold uppercase tracking-widest text-[11px]">{link.label}</span>
+                                                    <ChevronRight size={16} className="ml-auto text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                                                </Link>
+                                            )
+                                        ))}
+                                    </div>
+
+                                    {/* Primary CTA Hub */}
+                                    <div className="pt-4">
+                                        <Link
+                                            to="/initialize-project"
+                                            onClick={() => setIsMenuOpen(false)}
+                                            className="block relative group overflow-hidden rounded-2xl shadow-2xl shadow-emerald-500/20"
+                                        >
+                                            <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-500 bg-[length:200%_100%] animate-ticker" />
+                                            <div className="relative m-[1.5px] p-6 bg-slate-950 rounded-[calc(1rem-1.5px)] flex items-center justify-between active:scale-[0.98] transition-all">
+                                                <div className="flex flex-col">
+                                                    <span className="text-xl font-black text-white uppercase italic tracking-tighter">
+                                                        Get Free Quote
+                                                    </span>
+                                                    <span className="text-[9px] font-mono text-emerald-500/80 uppercase tracking-widest mt-1">
+                                                        Initialize_Project
+                                                    </span>
+                                                </div>
+                                                <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/40 group-hover:scale-110 transition-transform">
+                                                    <ArrowRight className="text-slate-950" size={24} />
+                                                </div>
+                                            </div>
+                                        </Link>
+                                    </div>
+                                </nav>
+                            </div>
+
+                            {/* Utility Link Footer */}
+                            <div className="px-6 py-4 bg-slate-950/50 border-t border-white/5 flex items-center justify-center gap-6">
+                                <Link to="/policies/refund" className="text-[10px] font-mono text-slate-600 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
+                                <div className="w-1 h-1 bg-slate-800 rounded-full" />
+                                <Link to="/policies/service" className="text-[10px] font-mono text-slate-600 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
+                            </div>
 
                             {/* Bottom Handshake Verification */}
-                            <div className="p-8 border-t border-white/10 bg-slate-950 flex flex-col items-center gap-4">
+                            <div className="p-6 border-t border-white/10 bg-slate-950 flex flex-col items-center gap-3">
                                 <div className="flex items-center gap-2">
-                                    <ShieldCheck className="text-emerald-500" size={14} />
-                                    <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Grit Protocol Secured</span>
+                                    <ShieldCheck className="text-emerald-500/50" size={12} />
+                                    <span className="text-[9px] font-mono text-slate-600 uppercase tracking-widest">Grit Protocol Secured</span>
                                 </div>
-                                <div className="text-[8px] font-mono text-slate-700 uppercase">Nexolance Grid Sync v4.2.0</div>
+                                <div className="text-[8px] font-mono text-slate-800 uppercase tracking-widest">Nexolance Grid Sync v4.2.0</div>
                             </div>
                         </motion.div>
                     </>
