@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LOCATIONS, SERVICES, INDUSTRIES } from '../data/matrixData';
 import MetaHead from '../components/seo/MetaHead';
 import { Search, Globe, Zap, ShieldCheck, Database, LayoutGrid, Network, Cpu, ArrowRight, Activity, MapPin } from 'lucide-react';
 
 const SiteDirectory = () => {
-    const [activeTab, setActiveTab] = useState('geo'); // geo, service, industry
+    const [searchParams] = useSearchParams();
+    const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'geo'); // geo, service, industry
     const [searchQuery, setSearchQuery] = useState('');
 
     const tabs = [
@@ -74,8 +75,8 @@ const SiteDirectory = () => {
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`relative p-6 rounded-[2rem] border transition-all text-left group overflow-hidden ${activeTab === tab.id
-                                        ? 'bg-emerald-500/5 border-emerald-500/30'
-                                        : 'bg-white/[0.02] border-white/5 hover:border-white/10'
+                                    ? 'bg-emerald-500/5 border-emerald-500/30'
+                                    : 'bg-white/[0.02] border-white/5 hover:border-white/10'
                                     }`}
                             >
                                 <div className="relative z-10 flex items-center gap-4">
