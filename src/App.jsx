@@ -32,6 +32,9 @@ const BlogPost = React.lazy(() => import('./pages/BlogPost'));
 const Glossary = React.lazy(() => import('./pages/Glossary'));
 const IndustryPage = React.lazy(() => import('./pages/IndustryPage'));
 const HyperLocalPage = React.lazy(() => import('./pages/HyperLocalPage'));
+const GrowthSimulator = React.lazy(() => import('./pages/GrowthSimulator'));
+const ReviewHub = React.lazy(() => import('./pages/ReviewHub'));
+const TheVault = React.lazy(() => import('./pages/TheVault'));
 
 function App() {
   return (
@@ -65,6 +68,9 @@ function App() {
                 <Route path="/glossary" element={<Glossary />} />
                 <Route path="/industries/:industry" element={<IndustryPage />} />
                 <Route path="/kansas/:city/near/:landmark" element={<HyperLocalPage />} />
+                <Route path="/growth-simulator" element={<GrowthSimulator />} />
+                <Route path="/review" element={<ReviewHub />} />
+                <Route path="/vault" element={<TheVault />} />
 
                 {/* Geo-Core Routes (Depth 2, 3, 4 handled by same template) */}
                 <Route path="/kansas/:city" element={<CityServiceTemplate />} />

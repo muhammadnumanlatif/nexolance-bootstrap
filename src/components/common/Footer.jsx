@@ -95,13 +95,14 @@ const Footer = () => {
                     </ul>
                 </div>
 
-                {/* Legal (New Column) */}
+                {/* Tools (New Column) */}
                 <div>
-                    <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em] opacity-50">Legal</h4>
+                    <h4 className="text-white font-bold mb-6 text-xs uppercase tracking-[0.2em] opacity-50">Tools</h4>
                     <ul className="space-y-4">
-                        <li><Link to="/policies/refund" className="text-slate-400 hover:text-white text-sm">Refund Policy</Link></li>
-                        <li><Link to="/policies/service" className="text-slate-400 hover:text-white text-sm">Service Terms</Link></li>
-                        <li><Link to="/kansas/directory" className="text-slate-400 hover:text-white text-sm">Site Map</Link></li>
+                        <li><Link to="/growth-simulator" className="text-slate-400 hover:text-white text-sm">Growth Simulator</Link></li>
+                        <li><Link to="/vault" className="text-slate-400 hover:text-white text-sm">Client Vault</Link></li>
+                        <li><Link to="/review" className="text-slate-400 hover:text-white text-sm">Feedback Hub</Link></li>
+                        <li><Link to="/policies/service" className="text-slate-400 hover:text-white text-sm">Legal Policies</Link></li>
                     </ul>
 
                     <div className="mt-12 pt-8 border-t border-white/5 space-y-4">
