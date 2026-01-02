@@ -9,8 +9,8 @@ const About = () => {
     return (
         <div className="bg-kansas-night">
             <MetaHead
-                title="About Nexolance"
-                description="Kansas's leading B2B digital architects."
+                title="About Nexolance | Kansas City Growth Marketing Experts"
+                description="Top-rated Kansas City SEO and growth marketing agency. We help local businesses dominate Google search and generate qualified leads through proven ROI-driven strategies."
                 path="/about"
             />
 
