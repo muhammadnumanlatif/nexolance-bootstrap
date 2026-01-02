@@ -18,10 +18,10 @@ const FloatingActionHub = () => {
         >
             <div className="glass-card !rounded-full p-2 bg-slate-950/40 backdrop-blur-3xl border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1 pl-2">
-                    <a href="tel:+923123456789" className="p-3 rounded-full hover:bg-white/5 text-slate-400 transition-colors">
+                    <a href="tel:+18163679231" className="p-3 rounded-full hover:bg-white/5 text-slate-400 transition-colors">
                         <Phone size={18} />
                     </a>
-                    <a href="https://wa.me/923123456789" className="p-3 rounded-full hover:bg-white/5 text-emerald-500 transition-colors">
+                    <a href="https://wa.me/18163679231" className="p-3 rounded-full hover:bg-white/5 text-emerald-500 transition-colors">
                         <MessageSquare size={18} />
                     </a>
                 </div>
