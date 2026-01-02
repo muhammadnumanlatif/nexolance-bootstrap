@@ -1,12 +1,17 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, MessageSquare, Phone, ChevronRight } from 'lucide-react';
 
 const FloatingActionHub = () => {
+    const navigate = useNavigate();
+
     const scrollToQuote = () => {
         const element = document.getElementById('quote-container');
         if (element) {
             element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            navigate('/quote');
         }
     };
 

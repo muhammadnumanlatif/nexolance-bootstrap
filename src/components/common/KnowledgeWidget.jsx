@@ -6,7 +6,7 @@ import {
     Copy, Check, ArrowRight, BookOpen, Terminal, Cpu, Search,
     Filter, LayoutGrid, ChevronRight
 } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import { SERVICES, LOCATIONS, INDUSTRIES, CONTENT_MATRIX } from '../../data/matrixData';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 
@@ -263,10 +263,36 @@ const KnowledgeWidget = () => {
                                                             </a>
                                                         </div>
                                                     ) : (
-                                                        <a href={m.card.link || (m.card.action && m.card.action.link)} target="_blank" rel="noreferrer" className="block w-full py-3 bg-emerald-500 text-slate-950 rounded-xl text-[10px] font-black uppercase italic flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 group/btn hover:bg-emerald-400 transition-colors">
-                                                            {m.card.label || (m.card.action && m.card.action.label)}
-                                                            <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-                                                        </a>
+                                                        (() => {
+                                                            const linkUrl = m.card.link || (m.card.action && m.card.action.link);
+                                                            const isInternal = linkUrl && linkUrl.startsWith('/');
+                                                            const label = m.card.label || (m.card.action && m.card.action.label);
+
+                                                            if (isInternal) {
+                                                                return (
+                                                                    <Link
+                                                                        to={linkUrl}
+                                                                        onClick={() => setIsOpen(false)}
+                                                                        className="block w-full py-3 bg-emerald-500 text-slate-950 rounded-xl text-[10px] font-black uppercase italic flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 group/btn hover:bg-emerald-400 transition-colors"
+                                                                    >
+                                                                        {label}
+                                                                        <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
+                                                                    </Link>
+                                                                );
+                                                            }
+
+                                                            return (
+                                                                <a
+                                                                    href={linkUrl}
+                                                                    target="_blank"
+                                                                    rel="noreferrer"
+                                                                    className="block w-full py-3 bg-emerald-500 text-slate-950 rounded-xl text-[10px] font-black uppercase italic flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 group/btn hover:bg-emerald-400 transition-colors"
+                                                                >
+                                                                    {label}
+                                                                    <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
+                                                                </a>
+                                                            );
+                                                        })()
                                                     )}
                                                 </motion.div>
                                             )}

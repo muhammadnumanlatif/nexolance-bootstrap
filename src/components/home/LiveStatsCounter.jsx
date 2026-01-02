@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Activity, TrendingUp, Users, Zap } from 'lucide-react';
 
@@ -171,13 +172,13 @@ const LiveStatsCounter = () => {
                     transition={{ delay: 0.6 }}
                     className="mt-20 md:mt-32 text-center"
                 >
-                    <a
-                        href="/initialize-project"
+                    <Link
+                        to="/initialize-project"
                         className="glass-button !bg-emerald-600 hover:!bg-emerald-500 border-none !py-4 !px-10 inline-flex items-center gap-3 relative overflow-hidden group/btn"
                     >
                         <span className="relative z-10 font-bold uppercase tracking-widest text-[11px]">Initialize Your Node</span>
                         <Zap size={16} className="relative z-10 group-hover/btn:rotate-12 transition-transform" />
-                    </a>
+                    </Link>
                 </motion.div>
             </div>
         </section>

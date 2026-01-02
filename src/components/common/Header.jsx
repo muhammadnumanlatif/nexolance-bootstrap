@@ -323,39 +323,45 @@ const Header = () => {
                                             { to: '/about', label: 'ABOUT', icon: ShieldCheck },
                                             { to: '/quote', label: 'ROI CALCULATOR', icon: Rocket },
                                             { href: '/initialize-project', label: 'PROJECT PORTAL', icon: Activity },
-                                        ].map((link) => (
-                                            link.href ? (
-                                                <a
-                                                    key={link.label}
-                                                    href={link.href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    onClick={() => setIsMenuOpen(false)}
-                                                    className="flex items-center gap-4 p-4 rounded-xl transition-all group bg-emerald-500/5 border border-emerald-500/10 text-white hover:bg-emerald-500/10 hover:border-emerald-500/30"
-                                                >
-                                                    <link.icon size={18} className="text-emerald-500" />
-                                                    <div className="flex flex-col">
-                                                        <span className="font-bold uppercase tracking-widest text-[11px]">{link.label}</span>
-                                                        <span className="text-[7px] font-mono text-emerald-500/50 uppercase tracking-tighter">Live_Mirror_v4</span>
-                                                    </div>
-                                                    <ChevronRight size={16} className="ml-auto text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
-                                                </a>
-                                            ) : (
+                                        ].map((link) => {
+                                            const isActive = link.to ? location.pathname === link.to.split('?')[0] : false;
+
+                                            if (link.href) {
+                                                return (
+                                                    <a
+                                                        key={link.label}
+                                                        href={link.href}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        onClick={() => setIsMenuOpen(false)}
+                                                        className="flex items-center gap-4 p-4 rounded-xl transition-all group bg-emerald-500/5 border border-emerald-500/10 text-white hover:bg-emerald-500/10 hover:border-emerald-500/30"
+                                                    >
+                                                        <link.icon size={18} className="text-emerald-500" />
+                                                        <div className="flex flex-col">
+                                                            <span className="font-bold uppercase tracking-widest text-[11px]">{link.label}</span>
+                                                            <span className="text-[7px] font-mono text-emerald-500/50 uppercase tracking-tighter">Live_Mirror_v4</span>
+                                                        </div>
+                                                        <ChevronRight size={16} className="ml-auto text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                                                    </a>
+                                                );
+                                            }
+
+                                            return (
                                                 <Link
                                                     key={link.to}
                                                     to={link.to}
                                                     onClick={() => setIsMenuOpen(false)}
-                                                    className={`flex items-center gap-4 p-4 rounded-xl transition-all group ${location.pathname === link.to.split('?')[0]
+                                                    className={`flex items-center gap-4 p-4 rounded-xl transition-all group ${isActive
                                                         ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
                                                         : 'bg-white/[0.03] border border-white/10 text-white hover:bg-emerald-500/5 hover:border-emerald-500/30'
                                                         }`}
                                                 >
-                                                    <link.icon size={18} className={location.pathname === link.to.split('?')[0] ? 'text-emerald-500' : 'text-slate-400 group-hover:text-emerald-500'} />
+                                                    <link.icon size={18} className={isActive ? 'text-emerald-500' : 'text-slate-400 group-hover:text-emerald-500'} />
                                                     <span className="font-bold uppercase tracking-widest text-[11px]">{link.label}</span>
                                                     <ChevronRight size={16} className="ml-auto text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
                                                 </Link>
-                                            )
-                                        ))}
+                                            );
+                                        })}
                                     </div>
 
                                     {/* Primary CTA Hub */}

@@ -35,7 +35,7 @@ const Home = () => {
             <SuccessStories />
 
             {/* Section 3: Smart Quote (Conversion Hub) */}
-            <section id="quote" className="section-spacing px-6 relative overflow-hidden bg-white/[0.01]">
+            <section id="quote-container" className="section-spacing px-6 relative overflow-hidden bg-white/[0.01] border-y border-white/5">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent" />
 
                 <div className="max-w-7xl mx-auto relative z-10">

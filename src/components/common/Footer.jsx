@@ -107,9 +107,9 @@ const Footer = () => {
                     © {new Date().getFullYear()} NEXOLANCE.AGENCY — REGISTRAR: KANSAS STATE OFFICE
                 </div>
                 <div className="flex gap-8">
-                    {['LinkedIn', 'X/Twitter', 'GitHub'].map(social => (
-                        <a key={social} href="#" className="text-slate-600 hover:text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors">{social}</a>
-                    ))}
+                    <a href="https://linkedin.com/company/nexolance" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors">LinkedIn</a>
+                    <a href="https://x.com/nexolance" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors">X/Twitter</a>
+                    <a href="https://github.com/muhammadnumanlatif/Nexolance" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-emerald-400 text-[10px] font-bold uppercase tracking-[0.2em] transition-colors">GitHub</a>
                 </div>
             </div>
         </footer>

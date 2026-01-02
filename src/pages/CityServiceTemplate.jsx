@@ -118,7 +118,7 @@ const CityServiceTemplate = () => {
             <SuccessStories />
 
             {/* 3. ROI CALCULATOR */}
-            <section id="quote" className="section-spacing px-6 relative overflow-hidden bg-white/[0.01] border-y border-white/5">
+            <section id="quote-container" className="section-spacing px-6 relative overflow-hidden bg-white/[0.01] border-y border-white/5">
                 <div className="max-w-7xl mx-auto relative z-10">
                     <div className="text-center mb-16 md:mb-24">
                         <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/10 mb-6 font-mono text-[10px] uppercase font-bold tracking-[0.2em] text-emerald-400">
