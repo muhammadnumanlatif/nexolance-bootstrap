@@ -68,27 +68,27 @@ const HeroSection = ({
     const descriptionText = "Our architects initialize high-velocity search engines and conversion ecosystems for the most demanding B2B sectors in Kansas. From Corporate Woods to the Wichita Industrial Hub, we generate sales machines for your business.";
 
     return (
-        <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+        <section className="relative pt-24 pb-12 md:pt-32 md:pb-20 px-6 overflow-hidden">
             {/* Background Glow */}
             <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none" />
 
-            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-start">
 
                 {/* Column One Container: Dynamic Content */}
-                <div className="relative z-10 w-full space-y-8">
+                <div className="relative z-10 w-full space-y-6 md:space-y-8">
                     {/* Badge */}
                     <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-2 md:mb-6"
                     >
                         <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping" />
                         <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest">{badge}</span>
                     </motion.div>
 
                     {/* Animated Headline - Scaled Font (50%) */}
-                    <div className="mb-6">
+                    <div className="mb-4 md:mb-6">
                         <div className="flex items-center gap-2 mb-4">
                             <div className="flex text-emerald-400">
                                 {[1, 2, 3, 4, 5].map((i) => (
@@ -96,11 +96,11 @@ const HeroSection = ({
                                 ))}
                             </div>
                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                                4.9/5 by 10,000+ SEO Services Clients Globally
+                                4.9/5 Trust Score
                             </span>
                         </div>
 
-                        <h1 className="text-3xl md:text-5xl font-bold leading-tight tracking-tighter text-white mb-6 uppercase italic">
+                        <h1 className="fluid-h1 font-bold leading-tight tracking-tighter text-white mb-6 uppercase italic">
                             {initialTitle ? (
                                 <>
                                     {initialTitle} <br />
@@ -109,7 +109,7 @@ const HeroSection = ({
                             ) : (
                                 <>
                                     Build sales machine <br />
-                                    for your <span className="inline-block relative min-w-[200px]">
+                                    for your <span className="inline-block relative min-w-[140px] md:min-w-[200px]">
                                         <AnimatePresence mode="wait">
                                             <motion.span
                                                 key={indIndex}
@@ -123,7 +123,7 @@ const HeroSection = ({
                                             </motion.span>
                                         </AnimatePresence>
                                     </span> <br />
-                                    in <span className="inline-block relative min-w-[150px]">
+                                    in <span className="inline-block relative min-w-[120px] md:min-w-[150px]">
                                         <TypewriterText text={cities[cityIndex]} />
                                     </span>
                                 </>
@@ -134,7 +134,7 @@ const HeroSection = ({
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="text-sm md:text-base text-slate-400 mb-10 leading-relaxed max-w-xl italic"
+                            className="text-xs md:text-base text-slate-400 mb-6 md:mb-10 leading-relaxed max-w-xl italic"
                         >
                             {initialDescription || descriptionText}
                         </motion.p>

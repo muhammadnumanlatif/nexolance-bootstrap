@@ -96,7 +96,7 @@ const LeadGenForm = ({ className = "" }) => {
 
             <form
                 onSubmit={handleSubmit}
-                className="glass-card !rounded-t-none p-6 space-y-4 border-emerald-500/20 relative overflow-hidden"
+                className="glass-card !rounded-t-none p-4 md:p-6 space-y-3 md:space-y-4 border-emerald-500/20 relative overflow-hidden"
             >
                 <AnimatePresence>
                     {isSubmitting && (

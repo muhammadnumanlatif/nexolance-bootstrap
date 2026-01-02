@@ -40,20 +40,20 @@ const SuccessStories = () => {
     }, [activeIndex]); // Reset timer on manual interaction to prevent erratic jumps
 
     return (
-        <section className="py-16 px-4 md:px-6 bg-kansas-night relative overflow-hidden">
+        <section className="py-12 md:py-16 px-4 md:px-6 bg-kansas-night relative overflow-hidden">
             <div className="absolute inset-0 opacity-[0.02] pointer-events-none"
                 style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px' }} />
 
             <div className="max-w-7xl mx-auto">
                 {/* Section Header */}
-                <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
                     <div>
-                        <div className="flex items-center gap-2 mb-4">
+                        <div className="flex items-center gap-2 mb-3 md:mb-4">
                             <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                            <span className="text-[10px] font-mono text-emerald-500 uppercase tracking-[0.3em]">Case_Study_Intelligence // Operational_Logs</span>
+                            <span className="text-[10px] font-mono text-emerald-500 uppercase tracking-[0.3em]">Operational_Logs</span>
                         </div>
-                        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white">Results Command Center</h2>
-                        <p className="text-slate-500 font-mono text-[9px] md:text-xs mt-2 uppercase tracking-widest">Raw performance data from our most high-velocity B2B deployments</p>
+                        <h2 className="fluid-h2 font-black uppercase tracking-tighter text-white">Results Command Center</h2>
+                        <p className="text-slate-500 font-mono text-[9px] md:text-xs mt-2 uppercase tracking-widest">Raw performance data from high-velocity deployments</p>
                     </div>
                     <div className="text-right hidden md:block">
                         <div className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Active_Node: {activeCase.id}</div>

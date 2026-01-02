@@ -49,8 +49,45 @@ body::before {
   @apply text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400;
 }
 
+@utility fluid-h1 {
+  font-size: clamp(2rem, 10vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+@utility fluid-h2 {
+  font-size: clamp(1.5rem, 8vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
 @utility bento-item {
   @apply glass-card p-6 flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300;
+}
+
+/* Global Mobile UX Fixes */
+@layer base {
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+    /* Prevent iOS auto-zoom */
+  }
+
+  .tap-highlight-none {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Snap Scroll for Carousels */
+.snap-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.snap-center {
+  scroll-snap-align: center;
 }
 
 /* Custom Scrollbar Utility */

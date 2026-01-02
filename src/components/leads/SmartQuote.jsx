@@ -160,25 +160,25 @@ const SmartQuote = ({ isInHero = false, initialService = null }) => {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -20 }}
-                        className="space-y-10"
+                        className="space-y-6 md:space-y-10"
                     >
                         {/* Location Selection */}
                         <div>
-                            <div className="text-center mb-8">
-                                <h3 className="text-xl md:text-2xl font-black text-white italic uppercase tracking-tighter">02. Market Hub</h3>
-                                <p className="text-slate-400 text-[10px] uppercase font-mono tracking-widest mt-2">Where is your primary deployment vector?</p>
+                            <div className="text-center mb-6 md:mb-8">
+                                <h3 className="text-xl md:text-2xl font-black text-white italic uppercase tracking-tighter leading-none">02. Market Hub</h3>
+                                <p className="text-slate-400 text-[10px] uppercase font-mono tracking-widest mt-2">Primary deployment vector?</p>
                             </div>
-                            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+                            <div className="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-3">
                                 {LOCATIONS.slice(0, 10).map((l) => (
                                     <button
                                         key={l.slug}
                                         onClick={() => setSelectedCity(l)}
-                                        className={`p-3 rounded-xl border text-[10px] font-bold uppercase tracking-tighter transition-all ${selectedCity?.slug === l.slug
+                                        className={`p-2.5 md:p-3 rounded-xl border text-[9px] md:text-[10px] font-bold uppercase tracking-tighter transition-all ${selectedCity?.slug === l.slug
                                             ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
                                             : 'border-white/5 bg-white/5 text-slate-500 hover:bg-white/10'
                                             }`}
                                     >
-                                        {l.name}
+                                        {l.name.split(' ')[0]}
                                     </button>
                                 ))}
                             </div>

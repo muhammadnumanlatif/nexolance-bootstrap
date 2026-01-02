@@ -101,9 +101,9 @@ const Testimonials = () => {
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
 
             <div className="max-w-7xl mx-auto relative z-10">
-                <div className="text-center mb-8">
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 uppercase tracking-tighter">Verified Testimonials</h2>
-                    <p className="text-slate-500 font-mono text-sm uppercase tracking-widest leading-none">Operational feedback from 1600+ performance nodes</p>
+                <div className="text-center mb-6 md:mb-8">
+                    <h2 className="fluid-h2 font-bold mb-3 md:mb-4 uppercase tracking-tighter">Verified Testimonials</h2>
+                    <p className="text-slate-500 font-mono text-[10px] md:text-sm uppercase tracking-widest leading-none">Feedback from 1600+ performance nodes</p>
                 </div>
 
                 {/* Desktop Grid Layout */}
