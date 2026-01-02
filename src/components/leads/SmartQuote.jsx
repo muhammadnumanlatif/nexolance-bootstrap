@@ -336,5 +336,3 @@ const SmartQuote = ({ isInHero = false, initialService = null }) => {
 };
 
 export default SmartQuote;
-
-export default SmartQuote;
