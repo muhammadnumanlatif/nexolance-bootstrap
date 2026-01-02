@@ -299,174 +299,50 @@ const Header = () => {
                                 </button>
                             </div>
 
-                            {/* Top Utility Links (Matches Image) */}
-                            <div className="px-6 py-4 border-b border-white/5 bg-slate-950/20 flex items-center justify-between">
-                                <Link to="/policies/refund" className="text-[9px] font-mono text-slate-500 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
-                                <Link to="/policies/service" className="text-[9px] font-mono text-slate-500 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
-                            </div>
-
-                            {/* Scrollable Content */}
-                            <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
-                                {/* System Status Header */}
-                                <div className="flex flex-col items-center justify-center gap-2 py-8 border-b border-white/5">
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-                                        <span className="text-[9px] font-mono text-slate-400 uppercase tracking-[0.2em] font-bold">System Active</span>
-                                    </div>
-                                    <div className="text-[10px] font-mono text-slate-600 uppercase tracking-[0.3em]">Kansas Digital Architects</div>
-                                </div>
-
-                                <nav className="p-6 space-y-8">
-                                    {/* Main Nodes */}
-                                    <div className="space-y-1">
-                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold">
-                                            Core Nodes
-                                        </div>
-                                        {[
-                                            { to: '/', label: 'HOME', icon: Target },
-                                            { to: '/kansas/directory', label: 'SERVICES', icon: Cpu },
-                                            { to: '/kansas/directory', label: 'LOCATIONS', icon: MapPin },
-                                            { to: '/about', label: 'ABOUT', icon: ShieldCheck },
-                                        ].map((link) => (
-                                            <Link
-                                                key={link.to}
-                                                to={link.to}
-                                                onClick={() => setIsMenuOpen(false)}
-                                                className={`flex items-center gap-3 p-4 rounded-xl transition-all group ${location.pathname === link.to
-                                                    ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
-                                                    : 'bg-white/5 border border-white/10 text-white hover:bg-white/10 active:scale-98'
-                                                    }`}
-                                            >
-                                                <link.icon size={18} className={location.pathname === link.to ? 'text-emerald-500' : 'text-slate-400 group-hover:text-emerald-500'} />
-                                                <span className="font-bold uppercase tracking-tight">{link.label}</span>
-                                                <ChevronRight size={16} className="ml-auto text-slate-600 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
-                                            </Link>
-                                        ))}
-                                    </div>
-
-                                    {/* Services Section */}
-                                    <div>
-                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold flex justify-between items-center">
-                                            <span>SERVICES</span>
-                                            <span className="text-[7px] text-emerald-500/50">ENGINEERING_PROTOCOLS</span>
-                                        </div>
-                                        <div className="grid grid-cols-1 gap-2">
-                                            {SERVICES.map(s => (
-                                                <Link
-                                                    key={s.slug}
-                                                    to={`/services/${s.slug}`}
-                                                    onClick={() => setIsMenuOpen(false)}
-                                                    className="flex items-center gap-3 p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-emerald-500/30 transition-all group active:scale-98"
-                                                >
-                                                    <div className="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
-                                                        <s.icon className="text-emerald-500" size={16} />
-                                                    </div>
-                                                    <span className="font-bold text-white text-sm flex-1 uppercase italic tracking-tighter">{s.name}</span>
-                                                    <ChevronRight size={16} className="text-slate-600 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
-                                                </Link>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Verticals (Industries) Section */}
-                                    <div>
-                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold flex justify-between items-center">
-                                            <span>Verticals</span>
-                                            <span className="text-[7px] text-emerald-500/50">Industry_Focus</span>
-                                        </div>
-                                        <div className="grid grid-cols-1 gap-2">
-                                            {INDUSTRIES.map(i => (
-                                                <Link
-                                                    key={i.slug}
-                                                    to={`/industries/${i.slug}`}
-                                                    onClick={() => setIsMenuOpen(false)}
-                                                    className="flex items-center gap-3 p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-emerald-500/30 transition-all group active:scale-98"
-                                                >
-                                                    <div className="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
-                                                        <i.icon className="text-emerald-500" size={16} />
-                                                    </div>
-                                                    <span className="font-bold text-white text-sm flex-1 uppercase italic tracking-tighter">{i.name}</span>
-                                                    <ChevronRight size={16} className="text-slate-600 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
-                                                </Link>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    {/* Market Hubs Section */}
-                                    <div>
-                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold flex justify-between items-center">
-                                            <span>LOCATIONS</span>
-                                            <span className="text-[7px] text-emerald-500/50">GEOGRAPHIC_NODES</span>
-                                        </div>
-                                        <div className="grid grid-cols-2 gap-2">
-                                            {LOCATIONS.map(city => (
-                                                <Link
-                                                    key={city.slug}
-                                                    to={`/kansas/${city.slug}`}
-                                                    onClick={() => setIsMenuOpen(false)}
-                                                    className="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-emerald-500/30 transition-all group active:scale-98"
-                                                >
-                                                    <span className="font-bold text-slate-400 group-hover:text-white text-[10px] uppercase tracking-tighter">{city.name}</span>
-                                                    <MapPin size={10} className="text-emerald-500/30" />
-                                                </Link>
-                                            ))}
-                                        </div>
-                                        <Link
-                                            to="/kansas/directory"
-                                            onClick={() => setIsMenuOpen(false)}
-                                            className="mt-2 w-full flex items-center justify-center gap-2 p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-xl hover:bg-emerald-500/10 transition-all group"
-                                        >
-                                            <Database size={12} className="text-emerald-500" />
-                                            <span className="font-black text-emerald-400 text-[10px] uppercase tracking-widest">View All Network Pages</span>
-                                        </Link>
-                                    </div>
-
-                                    {/* ROI Calculator - Highlighted */}
+                            <nav className="p-6 space-y-4">
+                                {[
+                                    { to: '/', label: 'HOME', icon: Target },
+                                    { to: '/services/seo-services', label: 'SERVICES', icon: Cpu },
+                                    { to: '/kansas/directory', label: 'LOCATIONS', icon: MapPin },
+                                ].map((link) => (
                                     <Link
-                                        to="/quote"
+                                        key={link.to}
+                                        to={link.to}
                                         onClick={() => setIsMenuOpen(false)}
-                                        className="block p-5 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 rounded-2xl hover:from-cyan-500/30 hover:to-blue-500/30 transition-all group active:scale-98"
+                                        className={`flex items-center gap-4 p-5 rounded-2xl transition-all group ${location.pathname === link.to
+                                            ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
+                                            : 'bg-white/5 border border-white/10 text-white hover:bg-white/10 active:scale-98'
+                                            }`}
                                     >
-                                        <div className="flex items-center gap-3 mb-2">
-                                            <div className="w-10 h-10 bg-cyan-500 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/40">
-                                                <Rocket className="text-slate-950" size={20} />
-                                            </div>
-                                            <div className="flex-1">
-                                                <div className="font-black text-white uppercase tracking-tight">ROI Calculator</div>
-                                                <div className="text-[9px] font-mono text-cyan-400 uppercase tracking-wider">Pricing_Engine</div>
-                                            </div>
-                                            <ChevronRight size={18} className="text-cyan-500 group-hover:translate-x-1 transition-transform" />
-                                        </div>
-                                        <p className="text-xs text-slate-400 leading-relaxed">
-                                            Calculate your potential ROI with our precision pricing engine
-                                        </p>
+                                        <link.icon size={20} className={location.pathname === link.to ? 'text-emerald-500' : 'text-slate-400 group-hover:text-emerald-500'} />
+                                        <span className="font-black uppercase tracking-widest text-sm">{link.label}</span>
+                                        <ChevronRight size={18} className="ml-auto text-slate-600 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
                                     </Link>
+                                ))}
 
-                                    {/* CTA Button - Primary Action */}
+                                <div className="pt-4">
                                     <Link
                                         to="/initialize-project"
                                         onClick={() => setIsMenuOpen(false)}
-                                        className="block relative group overflow-hidden rounded-2xl"
+                                        className="block relative group overflow-hidden rounded-2xl shadow-2xl shadow-emerald-500/20"
                                     >
-                                        {/* Animated gradient border */}
                                         <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-500 bg-[length:200%_100%] animate-ticker" />
-
-                                        <div className="relative m-[2px] p-6 bg-slate-950 rounded-[calc(1rem-2px)] flex flex-col items-center gap-3 active:scale-98 transition-transform">
-                                            <div className="w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-2xl shadow-emerald-500/40 group-hover:scale-110 transition-transform">
-                                                <ArrowRight className="text-slate-950" size={28} />
-                                            </div>
-                                            <div className="text-center">
-                                                <span className="text-xl font-black text-white uppercase italic tracking-tighter block">
+                                        <div className="relative m-[2px] p-6 bg-slate-950 rounded-[calc(1rem-2px)] flex items-center justify-between active:scale-98 transition-transform">
+                                            <div className="flex flex-col">
+                                                <span className="text-lg font-black text-white uppercase italic tracking-tighter">
                                                     Get Free Quote
                                                 </span>
-                                                <span className="text-[9px] font-mono text-emerald-500/80 uppercase tracking-widest mt-1 block">
+                                                <span className="text-[9px] font-mono text-emerald-500/80 uppercase tracking-[0.2em]">
                                                     Initialize_Project
                                                 </span>
                                             </div>
+                                            <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/40">
+                                                <ArrowRight className="text-slate-950" size={24} />
+                                            </div>
                                         </div>
                                     </Link>
-                                </nav>
-                            </div>
+                                </div>
+                            </nav>
 
                             {/* Bottom Handshake Verification */}
                             <div className="p-8 border-t border-white/10 bg-slate-950 flex flex-col items-center gap-4">
