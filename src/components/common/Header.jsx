@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, MapPin, ChevronDown, Zap, Target, Rocket, ShieldCheck, ArrowRight, Activity, ChevronRight, Cpu } from 'lucide-react';
+import { Menu, X, MapPin, ChevronDown, Zap, Target, Rocket, ShieldCheck, ArrowRight, Activity, ChevronRight, Cpu, Database } from 'lucide-react';
 import { LOCATIONS, SERVICES, INDUSTRIES } from '../../data/matrixData';
 
 const Header = () => {
@@ -317,9 +317,10 @@ const Header = () => {
                                             Core Nodes
                                         </div>
                                         {[
-                                            { to: '/', label: 'Home', icon: Target },
+                                            { to: '/', label: 'Home Node', icon: Target },
                                             { to: '/about', label: 'The Architects', icon: ShieldCheck },
-                                            { to: '/kansas/directory', label: 'Market Registry', icon: MapPin },
+                                            { to: '/kansas/directory', label: 'Market Registry', icon: Database },
+                                            { to: '/#stories', label: 'Success Stories', icon: Activity },
                                         ].map((link) => (
                                             <Link
                                                 key={link.to}
@@ -387,11 +388,12 @@ const Header = () => {
 
                                     {/* Market Hubs Section */}
                                     <div>
-                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold">
-                                            Regional Hubs
+                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold flex justify-between items-center">
+                                            <span>Regional Hubs</span>
+                                            <span className="text-[7px] text-emerald-500/50">Grid_Nodes</span>
                                         </div>
                                         <div className="grid grid-cols-2 gap-2">
-                                            {LOCATIONS.map(city => ( // Show all locations now
+                                            {LOCATIONS.map(city => (
                                                 <Link
                                                     key={city.slug}
                                                     to={`/kansas/${city.slug}`}
@@ -399,11 +401,18 @@ const Header = () => {
                                                     className="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-emerald-500/30 transition-all group active:scale-98"
                                                 >
                                                     <span className="font-bold text-slate-400 group-hover:text-white text-[10px] uppercase tracking-tighter">{city.name}</span>
-                                                    <Activity size={10} className="text-emerald-500/30 font-bold" />
+                                                    <MapPin size={10} className="text-emerald-500/30" />
                                                 </Link>
                                             ))}
-                                            {/* Removed "View full registry matrix" as all are shown */}
                                         </div>
+                                        <Link
+                                            to="/kansas/directory"
+                                            onClick={() => setIsMenuOpen(false)}
+                                            className="mt-2 w-full flex items-center justify-center gap-2 p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-xl hover:bg-emerald-500/10 transition-all group"
+                                        >
+                                            <Database size={12} className="text-emerald-500" />
+                                            <span className="font-black text-emerald-400 text-[10px] uppercase tracking-widest">View All Network Pages</span>
+                                        </Link>
                                     </div>
 
                                     {/* ROI Calculator - Highlighted */}
