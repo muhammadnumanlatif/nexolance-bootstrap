@@ -301,109 +301,80 @@ const Header = () => {
 
                             {/* Scrollable Content */}
                             <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
-                                {/* System Status Header */}
-                                <div className="flex flex-col items-center justify-center gap-2 py-8 border-b border-white/5">
-                                    <div className="flex items-center gap-2">
-                                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-                                        <span className="text-[9px] font-mono text-slate-400 uppercase tracking-[0.2em] font-bold">System Active</span>
-                                    </div>
-                                    <div className="text-[10px] font-mono text-slate-600 uppercase tracking-[0.3em]">Kansas Digital Architects</div>
-                                </div>
-
-                                <nav className="p-6 space-y-6">
-                                    {/* Core Navigation Cluster */}
-                                    <div className="space-y-2">
-                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-4 px-2 font-bold">
-                                            Operational_Nodes
-                                        </div>
+                                <nav className="p-6">
+                                    {/* Core Navigation Nodes */}
+                                    <div className="grid grid-cols-1 gap-3">
                                         {[
-                                            { to: '/', label: 'HOME', icon: Target },
-                                            { to: '/kansas/directory?tab=service', label: 'SERVICES', icon: Cpu },
-                                            { to: '/kansas/directory?tab=geo', label: 'LOCATIONS', icon: MapPin },
-                                            { to: '/about', label: 'ABOUT', icon: ShieldCheck },
-                                            { to: '/quote', label: 'ROI CALCULATOR', icon: Rocket },
-                                            { href: '/initialize-project', label: 'PROJECT PORTAL', icon: Activity },
+                                            { to: '/', label: 'HOME', icon: Target, desc: 'Return to Command' },
+                                            { to: '/kansas/directory?tab=service', label: 'SERVICES', icon: Cpu, desc: 'Protocol Registry' },
+                                            { to: '/kansas/directory?tab=geo', label: 'LOCATIONS', icon: MapPin, desc: 'Geographic Hubs' },
+                                            { to: '/about', label: 'ABOUT', icon: ShieldCheck, desc: 'Architect Profile' },
+                                            { to: '/quote', label: 'ROI CALCULATOR', icon: Rocket, desc: 'Precision Engine' },
+                                            { to: '/initialize-project', label: 'PROJECT PORTAL', icon: Activity, desc: 'Live Mirror' },
                                         ].map((link) => {
-                                            const isActive = link.to ? location.pathname === link.to.split('?')[0] : false;
-
-                                            if (link.href) {
-                                                return (
-                                                    <a
-                                                        key={link.label}
-                                                        href={link.href}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        onClick={() => setIsMenuOpen(false)}
-                                                        className="flex items-center gap-4 p-4 rounded-xl transition-all group bg-emerald-500/5 border border-emerald-500/10 text-white hover:bg-emerald-500/10 hover:border-emerald-500/30"
-                                                    >
-                                                        <link.icon size={18} className="text-emerald-500" />
-                                                        <div className="flex flex-col">
-                                                            <span className="font-bold uppercase tracking-widest text-[11px]">{link.label}</span>
-                                                            <span className="text-[7px] font-mono text-emerald-500/50 uppercase tracking-tighter">Live_Mirror_v4</span>
-                                                        </div>
-                                                        <ChevronRight size={16} className="ml-auto text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
-                                                    </a>
-                                                );
-                                            }
+                                            const isActive = location.pathname === link.to.split('?')[0];
 
                                             return (
                                                 <Link
                                                     key={link.to}
                                                     to={link.to}
                                                     onClick={() => setIsMenuOpen(false)}
-                                                    className={`flex items-center gap-4 p-4 rounded-xl transition-all group ${isActive
-                                                        ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-                                                        : 'bg-white/[0.03] border border-white/10 text-white hover:bg-emerald-500/5 hover:border-emerald-500/30'
+                                                    className={`group relative flex items-center gap-4 p-5 rounded-2xl transition-all duration-300 ${isActive
+                                                        ? 'bg-emerald-500/10 border border-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.1)]'
+                                                        : 'hover:bg-white/[0.04] border border-white/5'
                                                         }`}
                                                 >
-                                                    <link.icon size={18} className={isActive ? 'text-emerald-500' : 'text-slate-400 group-hover:text-emerald-500'} />
-                                                    <span className="font-bold uppercase tracking-widest text-[11px]">{link.label}</span>
-                                                    <ChevronRight size={16} className="ml-auto text-slate-700 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                                                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-500 ${isActive ? 'bg-emerald-500 text-slate-950' : 'bg-slate-900 text-slate-500 group-hover:text-emerald-500 group-hover:bg-emerald-500/10'
+                                                        }`}>
+                                                        <link.icon size={22} className={isActive ? 'animate-pulse' : ''} />
+                                                    </div>
+                                                    <div className="flex flex-col">
+                                                        <span className={`font-black text-sm tracking-tighter uppercase italic ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-white'
+                                                            }`}>
+                                                            {link.label}
+                                                        </span>
+                                                        <span className="text-[9px] font-mono text-slate-600 uppercase tracking-widest">{link.desc}</span>
+                                                    </div>
+                                                    <ChevronRight size={18} className={`ml-auto transition-all duration-300 ${isActive ? 'text-emerald-500' : 'text-slate-800'}`} />
                                                 </Link>
                                             );
                                         })}
                                     </div>
 
-                                    {/* Primary CTA Hub */}
-                                    <div className="pt-4">
+                                    {/* Secondary CTA */}
+                                    <div className="mt-8 border-t border-white/5 pt-8">
                                         <Link
                                             to="/initialize-project"
                                             onClick={() => setIsMenuOpen(false)}
-                                            className="block relative group overflow-hidden rounded-2xl shadow-2xl shadow-emerald-500/20"
+                                            className="flex items-center justify-between p-6 bg-emerald-500 rounded-2xl group transition-all active:scale-[0.98] shadow-2xl shadow-emerald-500/20 overflow-hidden relative"
                                         >
-                                            <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-500 bg-[length:200%_100%] animate-ticker" />
-                                            <div className="relative m-[1.5px] p-6 bg-slate-950 rounded-[calc(1rem-1.5px)] flex items-center justify-between active:scale-[0.98] transition-all">
-                                                <div className="flex flex-col">
-                                                    <span className="text-xl font-black text-white uppercase italic tracking-tighter">
-                                                        Get Free Quote
-                                                    </span>
-                                                    <span className="text-[9px] font-mono text-emerald-500/80 uppercase tracking-widest mt-1">
-                                                        Initialize_Project
-                                                    </span>
-                                                </div>
-                                                <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/40 group-hover:scale-110 transition-transform">
-                                                    <ArrowRight className="text-slate-950" size={24} />
-                                                </div>
+                                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                                            <div className="relative z-10">
+                                                <span className="block text-xl font-black text-slate-950 uppercase italic tracking-tighter">GET FREE QUOTE</span>
+                                                <span className="text-[10px] font-mono text-slate-900/50 uppercase font-bold tracking-widest">Initialization Ready</span>
                                             </div>
+                                            <ArrowRight size={24} className="text-slate-950 relative z-10 group-hover:translate-x-2 transition-transform" />
                                         </Link>
                                     </div>
                                 </nav>
                             </div>
 
-                            {/* Utility Link Footer */}
-                            <div className="px-6 py-4 bg-slate-950/50 border-t border-white/5 flex items-center justify-center gap-6">
-                                <Link to="/policies/refund" className="text-[10px] font-mono text-slate-600 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
-                                <div className="w-1 h-1 bg-slate-800 rounded-full" />
-                                <Link to="/policies/service" className="text-[10px] font-mono text-slate-600 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
-                            </div>
-
-                            {/* Bottom Handshake Verification */}
-                            <div className="p-6 border-t border-white/10 bg-slate-950 flex flex-col items-center gap-3">
-                                <div className="flex items-center gap-2">
-                                    <ShieldCheck className="text-emerald-500/50" size={12} />
-                                    <span className="text-[9px] font-mono text-slate-600 uppercase tracking-widest">Grit Protocol Secured</span>
+                            {/* Utility Link Footer - Matches Image Design */}
+                            <div className="mt-auto">
+                                <div className="px-6 py-8 bg-slate-950/50 border-t border-white/5 flex items-center justify-center gap-6">
+                                    <Link to="/policies/refund" className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
+                                    <div className="w-1.5 h-1.5 bg-slate-800 rounded-full" />
+                                    <Link to="/policies/service" className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
                                 </div>
-                                <div className="text-[8px] font-mono text-slate-800 uppercase tracking-widest">Nexolance Grid Sync v4.2.0</div>
+
+                                {/* Bottom Brand Stamp */}
+                                <div className="p-8 border-t border-white/10 bg-black flex flex-col items-center gap-4">
+                                    <div className="flex items-center gap-3 px-4 py-2 bg-emerald-500/5 rounded-full border border-emerald-500/10">
+                                        <ShieldCheck className="text-emerald-500" size={14} />
+                                        <span className="text-[10px] font-mono font-black text-emerald-500/80 uppercase tracking-widest">Grit Protocol Secured</span>
+                                    </div>
+                                    <div className="text-[8px] font-mono text-slate-800 uppercase tracking-[0.4em] font-bold">Nexolance Sync v4.2.0</div>
+                                </div>
                             </div>
                         </motion.div>
                     </>
