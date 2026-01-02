@@ -73,8 +73,8 @@ const MetaHead = ({ title, description, path, image, schemaType = 'WebPage', loc
                 {JSON.stringify({
                     "@context": "https://schema.org",
                     "@type": "LocalBusiness",
-                    "name": "Nexolance Agency",
-                    "description": "Kansas SEO & Digital Marketing Agency specializing in Local SEO, AEO, and Conversion Optimization",
+                    "name": "Nexolance: Growth Marketing & SEO Agency",
+                    "description": "Top-rated Kansas City SEO and digital marketing agency specializing in ROI-driven strategies for local businesses, manufacturing, healthcare, and B2B services.",
                     "url": siteUrl,
                     "telephone": "+1-816-367-9231",
                     "email": "contact@nexolance.agency",
