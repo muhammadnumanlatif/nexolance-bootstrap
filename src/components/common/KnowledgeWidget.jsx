@@ -6,6 +6,7 @@ import {
     Copy, Check, ArrowRight, BookOpen, Terminal, Cpu, Search,
     Filter, LayoutGrid, ChevronRight
 } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { SERVICES, LOCATIONS, INDUSTRIES, CONTENT_MATRIX } from '../../data/matrixData';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 
@@ -25,6 +26,7 @@ const CATEGORIES = [
 ];
 
 const KnowledgeWidget = () => {
+    const location = useLocation();
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
         { role: 'bot', text: "Systems initialized. I am the Nexolance Matrix Assistant. I have indexed 50+ strategic protocols to help you dominate the Kansas digital grid. How shall we begin?" }
@@ -128,9 +130,11 @@ const KnowledgeWidget = () => {
         ? KNOWLEDGE_BASE.slice(0, 10)
         : KNOWLEDGE_BASE.filter(item => item.category === activeCategory);
 
+    const isHiddenPath = location.pathname === '/quote' || location.pathname === '/initialize-project';
+
     return (
         <>
-            <div className="fixed bottom-24 left-6 z-[100] lg:bottom-10">
+            <div className={`fixed bottom-24 left-6 z-[100] lg:bottom-10 transition-all duration-500 ${isHiddenPath ? 'hidden lg:block' : 'block'}`}>
                 <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}

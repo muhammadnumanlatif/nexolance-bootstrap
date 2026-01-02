@@ -8,19 +8,40 @@ const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeTab, setActiveTab] = useState(null);
     const [scrolled, setScrolled] = useState(false);
+    const [visible, setVisible] = useState(true);
+    const [lastScrollY, setLastScrollY] = useState(0);
     const location = useLocation();
 
-    // Scroll listener for header depth
+    // Scroll listener for header visibility and depth
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', handleScroll);
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+
+            // Visibility logic
+            if (currentScrollY > 100) {
+                if (currentScrollY > lastScrollY) {
+                    setVisible(false); // Scrolling down - hide
+                } else {
+                    setVisible(true); // Scrolling up - show
+                }
+            } else {
+                setVisible(true);
+            }
+
+            // Depth logic
+            setScrolled(currentScrollY > 20);
+            setLastScrollY(currentScrollY);
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    }, [lastScrollY]);
 
     // Close menu on route change
     useEffect(() => {
         setIsMenuOpen(false);
         setActiveTab(null);
+        setVisible(true); // Ensure header is visible on new page
     }, [location]);
 
     // Prevent body scroll when menu is open
@@ -40,8 +61,8 @@ const Header = () => {
 
     return (
         <header
-            className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 py-4 px-6 md:px-12 pointer-events-none ${scrolled ? 'lg:py-2' : 'lg:py-6'
-                }`}
+            className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 py-4 px-6 md:px-12 pointer-events-none ${scrolled ? 'lg:py-2' : 'lg:py-6'} 
+                ${!visible ? '-translate-y-full md:translate-y-0' : 'translate-y-0'}`}
         >
             <div className="max-w-[1600px] mx-auto flex items-center justify-between pointer-events-auto relative">
 

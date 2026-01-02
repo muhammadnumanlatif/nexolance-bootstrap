@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 
 const ScrollToTop = () => {
+    const { pathname } = useLocation();
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
@@ -26,9 +28,11 @@ const ScrollToTop = () => {
         });
     };
 
+    const isHiddenPath = pathname === '/quote' || pathname === '/initialize-project';
+
     return (
         <AnimatePresence>
-            {isVisible && (
+            {isVisible && !isHiddenPath && (
                 <motion.button
                     initial={{ opacity: 0, scale: 0.8, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
