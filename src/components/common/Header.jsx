@@ -299,10 +299,16 @@ const Header = () => {
                                 </button>
                             </div>
 
+                            {/* Top Utility Links (Matches Image) */}
+                            <div className="px-6 py-4 border-b border-white/5 bg-slate-950/20 flex items-center justify-between">
+                                <Link to="/policies/refund" className="text-[9px] font-mono text-slate-500 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
+                                <Link to="/policies/service" className="text-[9px] font-mono text-slate-500 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
+                            </div>
+
                             {/* Scrollable Content */}
                             <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
-                                {/* System Status Header (Matches Image) */}
-                                <div className="flex flex-col items-center justify-center gap-2 pb-8 border-b border-white/5 pt-2">
+                                {/* System Status Header */}
+                                <div className="flex flex-col items-center justify-center gap-2 py-8 border-b border-white/5">
                                     <div className="flex items-center gap-2">
                                         <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
                                         <span className="text-[9px] font-mono text-slate-400 uppercase tracking-[0.2em] font-bold">System Active</span>
@@ -462,13 +468,13 @@ const Header = () => {
                                 </nav>
                             </div>
 
-                            {/* Footer */}
-                            {/* Footer Cleaned for Minimalist Design */}
-                            <div className="p-6 border-t border-white/10 bg-slate-950/80">
-                                <div className="grid grid-cols-2 gap-4">
-                                    <Link to="/policies/refund" className="text-[9px] font-mono text-slate-600 uppercase hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
-                                    <Link to="/policies/service" className="text-[9px] font-mono text-slate-600 uppercase hover:text-white transition-colors text-right" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
+                            {/* Bottom Handshake Verification */}
+                            <div className="p-8 border-t border-white/10 bg-slate-950 flex flex-col items-center gap-4">
+                                <div className="flex items-center gap-2">
+                                    <ShieldCheck className="text-emerald-500" size={14} />
+                                    <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Grit Protocol Secured</span>
                                 </div>
+                                <div className="text-[8px] font-mono text-slate-700 uppercase">Nexolance Grid Sync v4.2.0</div>
                             </div>
                         </motion.div>
                     </>
