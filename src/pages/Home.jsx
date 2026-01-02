@@ -14,8 +14,8 @@ const Home = () => {
     return (
         <div className="bg-kansas-night">
             <MetaHead
-                title="Nexolance | Simple Marketing for Kansas Businesses"
-                description="We help Kansas businesses find more customers through simple and effective SEO and marketing. Get a plan that actually grows your revenue."
+                title="Nexolance: Growth Marketing & SEO Agency in Kansas City | Leads & ROI"
+                description="Top-rated Kansas City SEO and digital marketing agency. We help local businesses in Overland Park, Leawood, and Wichita dominate Google search and generate qualified leads. Proven ROI-driven strategies for manufacturing, healthcare, and B2B services."
                 path="/"
             />
 
