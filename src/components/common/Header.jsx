@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MapPin, ChevronDown, Zap, Target, Rocket, ShieldCheck, ArrowRight, Activity, ChevronRight, Cpu } from 'lucide-react';
-import { LOCATIONS, SERVICES } from '../../data/matrixData';
+import { LOCATIONS, SERVICES, INDUSTRIES } from '../../data/matrixData';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -301,6 +301,15 @@ const Header = () => {
 
                             {/* Scrollable Content */}
                             <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
+                                {/* System Status Header (Matches Image) */}
+                                <div className="flex flex-col items-center justify-center gap-2 pb-8 border-b border-white/5 pt-2">
+                                    <div className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+                                        <span className="text-[9px] font-mono text-slate-400 uppercase tracking-[0.2em] font-bold">System Active</span>
+                                    </div>
+                                    <div className="text-[10px] font-mono text-slate-600 uppercase tracking-[0.3em]">Kansas Digital Architects</div>
+                                </div>
+
                                 <nav className="p-6 space-y-8">
                                     {/* Main Nodes */}
                                     <div className="space-y-1">
@@ -309,8 +318,8 @@ const Header = () => {
                                         </div>
                                         {[
                                             { to: '/', label: 'Home', icon: Target },
-                                            { to: '/about', label: 'About', icon: ShieldCheck },
-                                            { to: '/kansas/directory', label: 'All Markets', icon: MapPin },
+                                            { to: '/about', label: 'The Architects', icon: ShieldCheck },
+                                            { to: '/kansas/directory', label: 'Market Registry', icon: MapPin },
                                         ].map((link) => (
                                             <Link
                                                 key={link.to}
@@ -352,13 +361,37 @@ const Header = () => {
                                         </div>
                                     </div>
 
+                                    {/* Verticals (Industries) Section */}
+                                    <div>
+                                        <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold flex justify-between items-center">
+                                            <span>Verticals</span>
+                                            <span className="text-[7px] text-emerald-500/50">Industry_Focus</span>
+                                        </div>
+                                        <div className="grid grid-cols-1 gap-2">
+                                            {INDUSTRIES.map(i => (
+                                                <Link
+                                                    key={i.slug}
+                                                    to={`/industries/${i.slug}`}
+                                                    onClick={() => setIsMenuOpen(false)}
+                                                    className="flex items-center gap-3 p-4 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-emerald-500/30 transition-all group active:scale-98"
+                                                >
+                                                    <div className="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
+                                                        <i.icon className="text-emerald-500" size={16} />
+                                                    </div>
+                                                    <span className="font-bold text-white text-sm flex-1 uppercase italic tracking-tighter">{i.name}</span>
+                                                    <ChevronRight size={16} className="text-slate-600 group-hover:text-emerald-500 group-hover:translate-x-1 transition-all" />
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    </div>
+
                                     {/* Market Hubs Section */}
                                     <div>
                                         <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold">
                                             Regional Hubs
                                         </div>
                                         <div className="grid grid-cols-2 gap-2">
-                                            {LOCATIONS.slice(0, 6).map(city => (
+                                            {LOCATIONS.map(city => ( // Show all locations now
                                                 <Link
                                                     key={city.slug}
                                                     to={`/kansas/${city.slug}`}
@@ -366,17 +399,10 @@ const Header = () => {
                                                     className="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-emerald-500/30 transition-all group active:scale-98"
                                                 >
                                                     <span className="font-bold text-slate-400 group-hover:text-white text-[10px] uppercase tracking-tighter">{city.name}</span>
-                                                    <Activity size={10} className="text-emerald-500/30" />
+                                                    <Activity size={10} className="text-emerald-500/30 font-bold" />
                                                 </Link>
                                             ))}
-                                            <Link
-                                                to="/kansas/directory"
-                                                onClick={() => setIsMenuOpen(false)}
-                                                className="col-span-2 flex items-center justify-center gap-2 p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-xl hover:bg-emerald-500/10 transition-all group active:scale-98"
-                                            >
-                                                <span className="font-black text-emerald-400 text-[10px] uppercase tracking-widest">Show All Hubs</span>
-                                                <ArrowRight size={12} className="text-emerald-500 group-hover:translate-x-1 transition-transform" />
-                                            </Link>
+                                            {/* Removed "View full registry matrix" as all are shown */}
                                         </div>
                                     </div>
 
@@ -428,16 +454,12 @@ const Header = () => {
                             </div>
 
                             {/* Footer */}
-                            <div className="p-6 border-t border-white/10 bg-slate-950/50 backdrop-blur-xl">
-                                <div className="flex items-center justify-center gap-2 mb-2">
-                                    <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
-                                    <span className="text-[9px] font-mono text-slate-500 uppercase tracking-widest font-bold">
-                                        System Active
-                                    </span>
+                            {/* Footer Cleaned for Minimalist Design */}
+                            <div className="p-6 border-t border-white/10 bg-slate-950/80">
+                                <div className="grid grid-cols-2 gap-4">
+                                    <Link to="/policies/refund" className="text-[9px] font-mono text-slate-600 uppercase hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
+                                    <Link to="/policies/service" className="text-[9px] font-mono text-slate-600 uppercase hover:text-white transition-colors text-right" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
                                 </div>
-                                <p className="text-[9px] font-mono text-slate-600 text-center uppercase tracking-wider">
-                                    Kansas Digital Architects
-                                </p>
                             </div>
                         </motion.div>
                     </>
