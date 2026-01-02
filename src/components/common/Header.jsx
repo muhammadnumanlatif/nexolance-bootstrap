@@ -251,129 +251,53 @@ const Header = () => {
                 </AnimatePresence>
             </div>
 
-            {/* --- MOBILE FULLSCREEN MENU --- */}
+            {/* --- MOBILE FULLSCREEN MENU (TOP-DOWN) --- */}
             <AnimatePresence>
                 {isMenuOpen && (
                     <>
-                        {/* Backdrop with blur */}
                         <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            transition={{ duration: 0.3 }}
-                            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] lg:hidden pointer-events-auto"
+                            className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[200] lg:hidden"
                             onClick={() => setIsMenuOpen(false)}
                         />
-
-                        {/* Menu Panel */}
                         <motion.div
-                            initial={{ x: '100%' }}
-                            animate={{ x: 0 }}
-                            exit={{ x: '100%' }}
-                            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                            className="fixed top-0 right-0 bottom-0 w-full sm:w-[400px] bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 z-[201] lg:hidden flex flex-col shadow-2xl border-l border-white/10 pointer-events-auto"
-                            style={{
-                                maxHeight: '100vh',
-                                overscrollBehavior: 'contain',
-                                touchAction: 'pan-y'
-                            }}
-                            onClick={(e) => e.stopPropagation()}
+                            initial={{ y: '-100%' }}
+                            animate={{ y: 0 }}
+                            exit={{ y: '-100%' }}
+                            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+                            className="fixed top-0 left-0 w-full bg-slate-950 border-b border-white/10 z-[201] lg:hidden overflow-hidden"
                         >
-                            {/* Header */}
-                            <div className="flex items-center justify-between p-6 border-b border-white/10 bg-slate-950/50 backdrop-blur-xl">
-                                <Link to="/" className="flex items-center gap-2" onClick={() => setIsMenuOpen(false)}>
-                                    <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/30">
-                                        <Zap className="text-white w-6 h-6 fill-white" />
-                                    </div>
-                                    <div className="flex flex-col">
-                                        <span className="text-lg font-black text-white tracking-tight">NEXOLANCE</span>
-                                        <span className="text-[7px] font-mono text-emerald-500 font-bold uppercase tracking-[0.3em]">Growth_Engine</span>
-                                    </div>
-                                </Link>
-                                <button
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="p-2.5 bg-white/5 hover:bg-white/10 rounded-xl text-white transition-all active:scale-90"
-                                    aria-label="Close menu"
-                                >
-                                    <X size={20} />
-                                </button>
-                            </div>
+                            <div className="flex flex-col p-6 pt-24 space-y-2">
+                                {[
+                                    { to: '/', label: 'Home', icon: Target },
+                                    { to: '/kansas/directory?tab=service', label: 'Services', icon: Cpu },
+                                    { to: '/kansas/directory?tab=geo', label: 'Locations', icon: MapPin },
+                                    { to: '/quote', label: 'ROI Calculator', icon: Rocket },
+                                    { to: '/initialize-project', label: 'Get free quote', icon: Activity, primary: true },
+                                ].map((link) => (
+                                    <Link
+                                        key={link.to}
+                                        to={link.to}
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className={`flex items-center justify-between p-5 rounded-2xl transition-all ${link.primary
+                                            ? 'bg-emerald-500 text-slate-950 font-black italic'
+                                            : 'text-white hover:bg-white/5 border border-transparent hover:border-white/5'
+                                            }`}
+                                    >
+                                        <div className="flex items-center gap-4">
+                                            <link.icon size={20} className={link.primary ? 'text-slate-950' : 'text-emerald-500'} />
+                                            <span className="text-lg font-bold uppercase tracking-tighter">{link.label}</span>
+                                        </div>
+                                        <ChevronRight size={18} className={link.primary ? 'text-slate-950' : 'text-slate-700'} />
+                                    </Link>
+                                ))}
 
-                            {/* Scrollable Content */}
-                            <div className="flex-1 overflow-y-auto overscroll-contain custom-scrollbar">
-                                <nav className="p-6">
-                                    {/* Core Navigation Nodes */}
-                                    <div className="grid grid-cols-1 gap-3">
-                                        {[
-                                            { to: '/', label: 'HOME', icon: Target, desc: 'Return to Command' },
-                                            { to: '/kansas/directory?tab=service', label: 'SERVICES', icon: Cpu, desc: 'Protocol Registry' },
-                                            { to: '/kansas/directory?tab=geo', label: 'LOCATIONS', icon: MapPin, desc: 'Geographic Hubs' },
-                                            { to: '/about', label: 'ABOUT', icon: ShieldCheck, desc: 'Architect Profile' },
-                                            { to: '/quote', label: 'ROI CALCULATOR', icon: Rocket, desc: 'Precision Engine' },
-                                            { to: '/initialize-project', label: 'PROJECT PORTAL', icon: Activity, desc: 'Live Mirror' },
-                                        ].map((link) => {
-                                            const isActive = location.pathname === link.to.split('?')[0];
-
-                                            return (
-                                                <Link
-                                                    key={link.to}
-                                                    to={link.to}
-                                                    onClick={() => setIsMenuOpen(false)}
-                                                    className={`group relative flex items-center gap-4 p-5 rounded-2xl transition-all duration-300 ${isActive
-                                                        ? 'bg-emerald-500/10 border border-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.1)]'
-                                                        : 'hover:bg-white/[0.04] border border-white/5'
-                                                        }`}
-                                                >
-                                                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-500 ${isActive ? 'bg-emerald-500 text-slate-950' : 'bg-slate-900 text-slate-500 group-hover:text-emerald-500 group-hover:bg-emerald-500/10'
-                                                        }`}>
-                                                        <link.icon size={22} className={isActive ? 'animate-pulse' : ''} />
-                                                    </div>
-                                                    <div className="flex flex-col">
-                                                        <span className={`font-black text-sm tracking-tighter uppercase italic ${isActive ? 'text-white' : 'text-slate-400 group-hover:text-white'
-                                                            }`}>
-                                                            {link.label}
-                                                        </span>
-                                                        <span className="text-[9px] font-mono text-slate-600 uppercase tracking-widest">{link.desc}</span>
-                                                    </div>
-                                                    <ChevronRight size={18} className={`ml-auto transition-all duration-300 ${isActive ? 'text-emerald-500' : 'text-slate-800'}`} />
-                                                </Link>
-                                            );
-                                        })}
-                                    </div>
-
-                                    {/* Secondary CTA */}
-                                    <div className="mt-8 border-t border-white/5 pt-8">
-                                        <Link
-                                            to="/initialize-project"
-                                            onClick={() => setIsMenuOpen(false)}
-                                            className="flex items-center justify-between p-6 bg-emerald-500 rounded-2xl group transition-all active:scale-[0.98] shadow-2xl shadow-emerald-500/20 overflow-hidden relative"
-                                        >
-                                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                                            <div className="relative z-10">
-                                                <span className="block text-xl font-black text-slate-950 uppercase italic tracking-tighter">GET FREE QUOTE</span>
-                                                <span className="text-[10px] font-mono text-slate-900/50 uppercase font-bold tracking-widest">Initialization Ready</span>
-                                            </div>
-                                            <ArrowRight size={24} className="text-slate-950 relative z-10 group-hover:translate-x-2 transition-transform" />
-                                        </Link>
-                                    </div>
-                                </nav>
-                            </div>
-
-                            {/* Utility Link Footer - Matches Image Design */}
-                            <div className="mt-auto">
-                                <div className="px-6 py-8 bg-slate-950/50 border-t border-white/5 flex items-center justify-center gap-6">
-                                    <Link to="/policies/refund" className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
-                                    <div className="w-1.5 h-1.5 bg-slate-800 rounded-full" />
-                                    <Link to="/policies/service" className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-widest hover:text-white transition-colors" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
-                                </div>
-
-                                {/* Bottom Brand Stamp */}
-                                <div className="p-8 border-t border-white/10 bg-black flex flex-col items-center gap-4">
-                                    <div className="flex items-center gap-3 px-4 py-2 bg-emerald-500/5 rounded-full border border-emerald-500/10">
-                                        <ShieldCheck className="text-emerald-500" size={14} />
-                                        <span className="text-[10px] font-mono font-black text-emerald-500/80 uppercase tracking-widest">Grit Protocol Secured</span>
-                                    </div>
-                                    <div className="text-[8px] font-mono text-slate-800 uppercase tracking-[0.4em] font-bold">Nexolance Sync v4.2.0</div>
+                                <div className="pt-8 flex items-center justify-center gap-6 border-t border-white/5 mt-4">
+                                    <Link to="/policies/refund" className="text-[10px] font-mono text-slate-500 uppercase tracking-widest" onClick={() => setIsMenuOpen(false)}>Refund Policy</Link>
+                                    <div className="w-1 h-1 bg-slate-800 rounded-full" />
+                                    <Link to="/policies/service" className="text-[10px] font-mono text-slate-500 uppercase tracking-widest" onClick={() => setIsMenuOpen(false)}>Service Terms</Link>
                                 </div>
                             </div>
                         </motion.div>
