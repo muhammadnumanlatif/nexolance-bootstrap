@@ -323,10 +323,10 @@ const Header = () => {
                                             Core Nodes
                                         </div>
                                         {[
-                                            { to: '/', label: 'Home Node', icon: Target },
-                                            { to: '/about', label: 'The Architects', icon: ShieldCheck },
-                                            { to: '/kansas/directory', label: 'Market Registry', icon: Database },
-                                            { to: '/#stories', label: 'Success Stories', icon: Activity },
+                                            { to: '/', label: 'HOME', icon: Target },
+                                            { to: '/kansas/directory', label: 'SERVICES', icon: Cpu },
+                                            { to: '/kansas/directory', label: 'LOCATIONS', icon: MapPin },
+                                            { to: '/about', label: 'ABOUT', icon: ShieldCheck },
                                         ].map((link) => (
                                             <Link
                                                 key={link.to}
@@ -347,8 +347,8 @@ const Header = () => {
                                     {/* Services Section */}
                                     <div>
                                         <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold flex justify-between items-center">
-                                            <span>Services</span>
-                                            <span className="text-[7px] text-emerald-500/50">Active_Pillars</span>
+                                            <span>SERVICES</span>
+                                            <span className="text-[7px] text-emerald-500/50">ENGINEERING_PROTOCOLS</span>
                                         </div>
                                         <div className="grid grid-cols-1 gap-2">
                                             {SERVICES.map(s => (
@@ -395,8 +395,8 @@ const Header = () => {
                                     {/* Market Hubs Section */}
                                     <div>
                                         <div className="text-[9px] font-mono text-slate-600 uppercase tracking-[0.3em] mb-3 px-2 font-bold flex justify-between items-center">
-                                            <span>Regional Hubs</span>
-                                            <span className="text-[7px] text-emerald-500/50">Grid_Nodes</span>
+                                            <span>LOCATIONS</span>
+                                            <span className="text-[7px] text-emerald-500/50">GEOGRAPHIC_NODES</span>
                                         </div>
                                         <div className="grid grid-cols-2 gap-2">
                                             {LOCATIONS.map(city => (
