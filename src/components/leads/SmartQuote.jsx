@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LOCATIONS, SERVICES, INDUSTRIES } from '../../data/matrixData';
 import { useBreadcrumbParser } from '../../hooks/useBreadcrumbParser';
-import { CheckCircle2, ChevronRight, Zap, ArrowLeft, Search, ChevronDown } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Zap, ArrowLeft, Search, ChevronDown, X } from 'lucide-react';
 import ROILockPopup from './ROILockPopup';
 
 const SmartQuote = ({ isInHero = false, initialService = null }) => {

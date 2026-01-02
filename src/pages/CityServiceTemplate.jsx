@@ -6,6 +6,7 @@ import SuccessStories from '../components/home/SuccessStories';
 import Testimonials from '../components/home/Testimonials';
 import LeadGenForm from '../components/leads/LeadGenForm';
 import SmartQuote from '../components/leads/SmartQuote';
+import { motion } from 'framer-motion';
 import { MapPin, Zap, Shield, BarChart3, Rocket, Calculator, Star, ArrowRight } from 'lucide-react';
 
 const CityServiceTemplate = () => {
@@ -17,7 +18,8 @@ const CityServiceTemplate = () => {
 
     const displayName = industry ? `${industry.name} SEO` : service.name;
     const pageTitle = `${displayName} in ${city.name} | Nexolance Digital Architecture`;
-    const description = `The most effective way to grow a ${city.name} business is through structural SEO. Owning the local digital grid near ${city.landmarks[0]} and ${city.landmarks[1]}.`;
+    const landmarkList = city.landmarks?.length > 1 ? `${city.landmarks[0]} and ${city.landmarks[1]}` : (city.landmarks?.[0] || 'the city center');
+    const description = `The most effective way to grow a ${city.name} business is through structural SEO. Owning the local digital grid near ${landmarkList}.`;
 
     const aeoAnswer = `In the competitive ${city.name} market, our ${displayName} protocol ensures your business captures maximum market share by appearing directly in front of high-intent buyers. We sync your business with local landmarks like ${city.landmarks[0]} to build massive trust.`;
 
