@@ -1,5 +1,6 @@
 import { LOCATIONS, SERVICES, INDUSTRIES } from '../data/matrixData.js';
 import { SITE_CONFIG } from '../config/siteConfig.js';
+import { BLOG_POSTS } from '../data/blogPosts.js';
 
 export const generateXMLSitemap = () => {
     const baseUrl = SITE_CONFIG.url;
@@ -50,6 +51,30 @@ export const generateXMLSitemap = () => {
             path: '/policies/service',
             priority: '0.3',
             changefreq: 'yearly',
+            mobile: true
+        },
+        {
+            path: '/glossary',
+            priority: '0.7',
+            changefreq: 'weekly',
+            mobile: true
+        },
+        {
+            path: '/growth-simulator',
+            priority: '0.8',
+            changefreq: 'weekly',
+            mobile: true
+        },
+        {
+            path: '/review',
+            priority: '0.6',
+            changefreq: 'weekly',
+            mobile: true
+        },
+        {
+            path: '/vault',
+            priority: '0.5',
+            changefreq: 'monthly',
             mobile: true
         }
     ];
@@ -109,6 +134,28 @@ export const generateXMLSitemap = () => {
                 priority: '0.7',
                 mobile: true
             });
+        });
+    });
+
+    // Industry detail pages
+    INDUSTRIES.forEach(industry => {
+        urls.push({
+            loc: `${baseUrl}/industries/${industry.slug}`,
+            lastmod: currentDate,
+            changefreq: 'monthly',
+            priority: '0.6',
+            mobile: true
+        });
+    });
+
+    // Blog posts
+    BLOG_POSTS.forEach(post => {
+        urls.push({
+            loc: `${baseUrl}/blog/${post.id}`,
+            lastmod: post.date,
+            changefreq: 'monthly',
+            priority: '0.6',
+            mobile: true
         });
     });
 
@@ -186,7 +233,7 @@ export const getSitemapStats = () => {
     let totalUrls = 0;
 
     // Core pages
-    totalUrls += 7;
+    totalUrls += 11; // Home, About, Quote, Init, Directory, 2 Policies, Glossary, Sim, Review, Vault
 
     // Service pages
     totalUrls += SERVICES.length;
@@ -201,11 +248,18 @@ export const getSitemapStats = () => {
     // City + Local SEO + Industry combinations
     totalUrls += LOCATIONS.length * INDUSTRIES.length;
 
+    // Industry detail pages
+    totalUrls += INDUSTRIES.length;
+
+    // Blog posts
+    totalUrls += BLOG_POSTS.length;
+
     return {
         totalUrls,
         locations: LOCATIONS.length,
         services: SERVICES.length,
         industries: INDUSTRIES.length,
+        blogPosts: BLOG_POSTS.length,
         mobileOptimized: totalUrls, // All pages are mobile optimized
         lastGenerated: new Date().toISOString(),
         sitemapUrl: `${baseUrl}/sitemap.xml`,

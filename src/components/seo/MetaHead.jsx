@@ -99,13 +99,12 @@ const MetaHead = ({ title, description, path, image, schemaType = 'WebPage', loc
                         "latitude": localData.latitude,
                         "longitude": localData.longitude
                     },
-                    "hasMap": "https://maps.google.com/?q=8301+State+Line+Rd+ste+220+Kansas+City+MO+64114",
-                    "areaServed": [
-                        { "@type": "City", "name": "Leawood" },
-                        { "@type": "City", "name": "Overland Park" },
-                        { "@type": "City", "name": "Kansas City" },
-                        { "@type": "State", "name": "Kansas" }
-                    ],
+                    "hasMap": "https://www.google.com/maps?cid=YOUR_CID_HERE",
+                    "areaServed": LOCATIONS.map(loc => ({
+                        "@type": "City",
+                        "name": loc.name,
+                        "sameAs": `https://en.wikipedia.org/wiki/${loc.name.replace(' ', '_')},_Kansas`
+                    })),
                     "openingHours": "Mo-Fr 09:00-18:00",
                     "aggregateRating": {
                         "@type": "AggregateRating",

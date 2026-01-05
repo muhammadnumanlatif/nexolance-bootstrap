@@ -32,7 +32,7 @@ const SyncTerminal = () => {
         ...INDUSTRIES.map(i => ({
             type: 'INDUSTRY',
             name: i.name,
-            path: `/kansas/leawood/local-seo/${i.slug}`, // Defaulting to Leawood for industry deep dives
+            path: `/industries/${i.slug}`,
             icon: ShieldCheck,
             meta: `${i.multiplier}x Custom Strategy`,
             color: 'purple'

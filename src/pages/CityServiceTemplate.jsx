@@ -28,7 +28,12 @@ const CityServiceTemplate = () => {
             <MetaHead
                 title={pageTitle}
                 description={description}
-                path={`/kansas/${city.slug}/${service.slug}${industry ? `/${industry.slug}` : ''}`}
+                path={industry
+                    ? `/kansas/${city.slug}/local-seo/${industry.slug}`
+                    : serviceSlug
+                        ? `/kansas/${city.slug}/${service.slug}`
+                        : `/kansas/${city.slug}`
+                }
             />
 
             {/* 1. DYNAMIC HERO SECTION (Geo-Focus) */}
@@ -164,7 +169,12 @@ const CityServiceTemplate = () => {
                                 {LOCATIONS.filter(l => l.multiplier >= city.multiplier - 0.2 && l.multiplier <= city.multiplier + 0.2).map(l => (
                                     <Link
                                         key={l.slug}
-                                        to={`/kansas/${l.slug}/${service.slug}`}
+                                        to={industry
+                                            ? `/kansas/${l.slug}/local-seo/${industry.slug}`
+                                            : serviceSlug
+                                                ? `/kansas/${l.slug}/${service.slug}`
+                                                : `/kansas/${l.slug}`
+                                        }
                                         className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] text-slate-400 hover:text-emerald-400 hover:border-emerald-500/50 hover:bg-emerald-500/5 transition-all uppercase font-black font-mono tracking-widest"
                                     >
                                         {l.name}

@@ -215,6 +215,13 @@ const SiteDirectory = () => {
                                     <p className="text-xs text-slate-500 italic mb-8 leading-relaxed">
                                         Specialized marketing for the {industry.name.toLowerCase()} industry. proven results in your niche.
                                     </p>
+                                    <Link
+                                        to={`/industries/${industry.slug}`}
+                                        className="inline-flex items-center gap-3 text-[10px] font-mono font-bold text-purple-500 uppercase tracking-widest group/link mb-8"
+                                    >
+                                        VIEW MARKET ANALYSIS
+                                        <ArrowRight size={12} className="group-hover/link:translate-x-1 transition-transform" />
+                                    </Link>
 
                                     <div className="space-y-2">
                                         <div className="text-[9px] font-mono text-slate-600 uppercase mb-3 px-1">Deploy Industry_Pillar in:</div>
