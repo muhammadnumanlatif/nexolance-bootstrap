@@ -1,7 +1,7 @@
 # Nexolance Agency - Comprehensive robots.txt
 # https://nexolance.agency
 # Optimized for Search Engines, SEO Tools, and AI Models
-# Last Updated: 2026-01-02
+# Last Updated: 2026-01-05
 
 # ============================================
 # GLOBAL RULES - All Bots Welcome

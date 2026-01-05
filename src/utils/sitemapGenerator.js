@@ -1,7 +1,8 @@
 import { LOCATIONS, SERVICES, INDUSTRIES } from '../data/matrixData.js';
+import { SITE_CONFIG } from '../config/siteConfig.js';
 
 export const generateXMLSitemap = () => {
-    const baseUrl = 'https://nexolance.agency';
+    const baseUrl = SITE_CONFIG.url;
     const currentDate = new Date().toISOString().split('T')[0];
 
     const urls = [];
@@ -133,7 +134,7 @@ ${urls.map(url => `  <url>
 
 // Generate sitemap index for multiple sitemaps
 export const generateSitemapIndex = () => {
-    const baseUrl = 'https://nexolance.agency';
+    const baseUrl = SITE_CONFIG.url;
     const currentDate = new Date().toISOString();
 
     const sitemaps = [
@@ -181,7 +182,7 @@ export const downloadSitemapIndex = () => {
 };
 
 export const getSitemapStats = () => {
-    const baseUrl = 'https://nexolance.agency';
+    const baseUrl = SITE_CONFIG.url;
     let totalUrls = 0;
 
     // Core pages

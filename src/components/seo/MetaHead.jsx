@@ -1,9 +1,16 @@
 import { Helmet } from 'react-helmet-async';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
+import { SITE_CONFIG } from '../../config/siteConfig';
 
 const MetaHead = ({ title, description, path, image, schemaType = 'WebPage', localOverride }) => {
-    const siteUrl = 'https://nexolance.agency';
-    const fullUrl = `${siteUrl}${path}`;
+    const siteUrl = SITE_CONFIG.url;
+
+    // Ensure path starts with / and handle empty path
+    const normalizedPath = path
+        ? (path.startsWith('http') ? new URL(path).pathname : (path.startsWith('/') ? path : `/${path}`))
+        : (typeof window !== 'undefined' ? window.location.pathname : '');
+
+    const fullUrl = `${siteUrl}${normalizedPath}`;
     const defaultImage = `${siteUrl}/og-image.jpg`; // Placeholder logic
     const ogImage = image || `https://dynamic-og.com?title=${encodeURIComponent(title)}&theme=dark`;
 
@@ -49,6 +56,7 @@ const MetaHead = ({ title, description, path, image, schemaType = 'WebPage', loc
         <Helmet>
             <title>{title} | Nexolance Kansas</title>
             <meta name="description" content={description} />
+            <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
             {/* Google Site Verification */}
             <meta name="google-site-verification" content="ry4XPC4qylilpHqQ2AbQ6sFVr0xL_r3M3dr1sJ0-eAU" />
@@ -73,14 +81,14 @@ const MetaHead = ({ title, description, path, image, schemaType = 'WebPage', loc
                 {JSON.stringify({
                     "@context": "https://schema.org",
                     "@type": "LocalBusiness",
-                    "name": "Nexolance: Growth Marketing & SEO Agency",
+                    "name": `${SITE_CONFIG.name}: ${SITE_CONFIG.description}`,
                     "description": "Top-rated Kansas City SEO and digital marketing agency specializing in ROI-driven strategies for local businesses, manufacturing, healthcare, and B2B services.",
                     "url": siteUrl,
-                    "telephone": "+1-816-367-9231",
-                    "email": "contact@nexolance.agency",
+                    "telephone": SITE_CONFIG.contact.phone,
+                    "email": SITE_CONFIG.contact.email,
                     "address": {
                         "@type": "PostalAddress",
-                        "streetAddress": "8301 State Line Rd ste 220 2665",
+                        "streetAddress": SITE_CONFIG.contact.address.split(',')[0],
                         "addressLocality": localData.addressLocality,
                         "addressRegion": localData.region,
                         "postalCode": localData.postalCode,
