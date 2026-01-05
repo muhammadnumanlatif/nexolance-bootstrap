@@ -2,261 +2,261 @@ export const KNOWLEDGE_BASE = [
     // --- LOCAL SEO & GOOGLE MAPS (GEO) ---
     {
         q: "How do I rank #1 on Google Maps in Kansas City?",
-        a: "We optimize your Google Business Profile and local listings to match your city's landmarks and neighborhoods. This helps Google see your business as the most relevant choice for local customers.",
+        a: "We optimize your Google Business Profile to match exactly what local customers are searching for. By aligning your business with Kansas City's local landmarks and neighborhoods, we prove to Google that you are the most relevant option nearby.",
         tags: ["maps", "local", "rank", "kansas city"],
         category: "GEO"
     },
     {
-        q: "What's the difference between SEO and Local SEO?",
-        a: "SEO helps you rank globally or nationally, while Local SEO focuses on nearby customers searching for services in your specific city (like Overland Park or Wichita).",
+        q: "What is the difference between SEO and Local SEO?",
+        a: "Regular SEO helps you show up for searches anywhere in the world. Local SEO focuses specifically on finding customers in your city—like someone searching for 'plumber in Overland Park' or 'accountant in Wichita.'",
         tags: ["difference", "local", "seo"],
         category: "GEO"
     },
     {
-        q: "Will SEO help me get more phone calls?",
-        a: "Yes. By appearing at the top of Google Maps, your phone number is the first thing people see when they need your services immediately.",
+        q: "Will SEO actually get me more phone calls?",
+        a: "Yes. When you appear at the top of Google Maps, your phone number is the first thing people see. This makes it effortless for customers to click and call you immediately.",
         tags: ["calls", "leads", "phone"],
         category: "GEO"
     },
     {
-        q: "How long until I see results on Google Maps?",
-        a: "Most local businesses see improvements within 30 to 90 days. It depends on your current reviews and how your business is listed online.",
+        q: "How long does it take to see results on Google Maps?",
+        a: "Most businesses in Kansas City see noticeable improvements within 30 to 90 days. The exact speed depends on how established your business is and the quality of your current online reviews.",
         tags: ["time", "results", "maps"],
         category: "GEO"
     },
     {
-        q: "Do I need a physical office to show up on Maps?",
-        a: "While a physical address is best, we use 'Service Area' settings to help businesses without a storefront rank in multiple cities.",
+        q: "Do I need a physical office to rank on Maps?",
+        a: "No, you don't. We can set up a 'Service Area' profile for you. This lets you rank for customers in cities like Leawood or Kansas City without publicly displaying your home address.",
         tags: ["office", "address", "location"],
         category: "GEO"
     },
     {
-        q: "Why are my competitors outranking me?",
-        a: "They likely have more reviews or better local information on their website. We fix this by building your trust and local relevance.",
+        q: "Why are my competitors outranking me right now?",
+        a: "They likely have more consistent business information or a higher number of recent reviews. We fix this by correcting your online data and helping you gather more 5-star feedback.",
         tags: ["competitors", "ranking", "maps"],
         category: "GEO"
     },
     {
-        q: "How do I fix wrong business info on Google?",
-        a: "We audit all your online listings (Yelp, Bing, Google) and correct any errors to ensure customers find your right phone number and address.",
+        q: "How do I fix wrong information about my business?",
+        a: "We perform a full audit of the web. We find every wrong phone number or old address on sites like Google, Yelp, and Bing, and we correct them so customers always find the right you.",
         tags: ["fix", "errors", "google"],
         category: "GEO"
     },
     {
         q: "Are Google Reviews really that important?",
-        a: "They are vital. High-quality reviews tell Google that you are a trusted business, which pushes you higher up on the map.",
+        a: "Yes, they are critical. Google uses reviews to judge if you are trustworthy. A steady stream of positive reviews signals that you are a safe recommendation for searchers.",
         tags: ["reviews", "stars", "trust"],
         category: "GEO"
     },
     {
-        q: "Can you help me get more customer reviews?",
-        a: "Yes. We set up simple systems that make it easy for your happy customers to leave you 5-star reviews on Google.",
+        q: "Can you help me get more reviews?",
+        a: "Absolutely. We set up simple, automated systems that encourage your happy customers to leave 5-star reviews without you having to chase them down.",
         tags: ["get reviews", "feedback"],
         category: "GEO"
     },
     {
         q: "What is 'Near Me' SEO?",
-        a: "It’s making sure you show up when someone searches for 'services near me.' we optimize your site to be the strongest signal in your local area.",
+        a: "It is the strategy of ranking for searches like 'service near me.' We optimize your online presence so your business is the strongest 'local signal' when potential customers are nearby.",
         tags: ["near me", "distance", "maps"],
         category: "GEO"
     },
 
     // --- AI SEARCH & ANSWER ENGINES (AEO) ---
     {
-        q: "How do I get AI like ChatGPT to recommend me?",
-        a: "This requires Answer Engine Optimization (AEO). We organize your website's data so AI models recognize you as a trusted local expert.",
+        q: "How do I get AI like ChatGPT to recommend my business?",
+        a: "By using Answer Engine Optimization (AEO). We structure your website's facts so clearly that AI models like ChatGPT recognize you as the verified local expert and recommend you.",
         tags: ["chatgpt", "ai", "recommend"],
         category: "AEO"
     },
     {
         q: "What is the difference between AEO and SEO?",
-        a: "SEO is for traditional search engines; AEO is for AI tools like ChatGPT or Google's AI answers. We do both so you win everywhere.",
+        a: "SEO targets traditional search engines like Google. AEO targets AI assistants like ChatGPT or SearchGPT. We optimize for both, ensuring you are visible no matter how people search.",
         tags: ["aeo", "seo", "difference"],
         category: "AEO"
     },
     {
-        q: "Is AI replacing regular Google search?",
-        a: "It's changing it. Google now shows AI answers at the top. We make sure your business is the source that those AI answers use.",
+        q: "Is AI going to replace Google search?",
+        a: "It acts as an evolution of search. Google now places AI-generated answers at the top of the page. We ensure your business provides the source material for those AI answers.",
         tags: ["future", "ai", "dying"],
         category: "AEO"
     },
     {
         q: "How do you 'talk' to AI programs?",
-        a: "We use 'Schema Markup'—a special code that tells AI exactly what you sell, where you are, and why customers trust you.",
+        a: "We use 'Schema Markup.' Think of it as a digital ID card that speaks code to AI, explaining exactly what you offer, your service area, and why you are credible.",
         tags: ["technical", "data", "schema"],
         category: "AEO"
     },
     {
         q: "Can you optimize for voice search on Siri or Alexa?",
-        a: "Yes. Voice searches are usually questions. We optimize your content to answer those specific questions naturally.",
+        a: "Yes. Voice searches are often phrased as questions. We write your website content to answer these specific questions naturally, so voice assistants can read your answer aloud.",
         tags: ["voice", "siri", "alexa"],
         category: "AEO"
     },
     {
         q: "Why isn't my business showing in AI answers?",
-        a: "It's usually because your website doesn't clearly answer the questions people are asking. We help you provide those clear answers.",
+        a: "Usually, it's because your website doesn't give a direct, clear answer to the question. We rewrite your content to be the 'best answer' that AI prefers to use.",
         tags: ["missing", "ai results"],
         category: "AEO"
     },
     {
         q: "How do you track results from AI search?",
-        a: "We track how often AI recommends your brand and monitor your visibility in Google's AI-generated answers.",
+        a: "We monitor how frequently your brand appears in AI-generated responses and track the traffic coming from these new search experiences.",
         tags: ["metrics", "tracking", "ai"],
         category: "AEO"
     },
     {
         q: "Do I need a blog to rank in AI search?",
-        a: "You need helpful content. Whether it's a blog or detailed service pages, every page should solve a problem for your customer.",
+        a: "You need helpful information. That can be a blog, a FAQ section, or detailed service pages. The key is to solve your customer's problems thoroughly on your site.",
         tags: ["blog", "content"],
         category: "AEO"
     },
 
     // --- SALES & CONVERSION (CRO) ---
     {
-        q: "Why do I have website visitors but no sales?",
-        a: "This is usually because your website is hard to use or slow. We fix your 'funnel' so more visitors become customers.",
+        q: "Why do I have visitors but no sales?",
+        a: "Your website might be confusing or slow. We fix your 'sales funnel' to ensure visitors can easily find what they need and contact you without frustration.",
         tags: ["leads", "sales", "cro"],
         category: "CRO"
     },
     {
-        q: "What is a good success rate for a website?",
-        a: "For local services, 10% to 25% is great. If you are below 5%, your website design is likely losing you money.",
+        q: "What is a good conversion rate for a local website?",
+        a: "For local services, 10% to 25% is excellent. If fewer than 5% of visitors contact you, your website design likely needs improvement.",
         tags: ["rate", "percent", "good"],
         category: "CRO"
     },
     {
         q: "How do I get better quality leads?",
-        a: "By targeting 'ready-to-buy' keywords instead of people just looking for info. We focus the marketing on people ready to hire you.",
+        a: "We target 'high-intent' keywords—phrases used by people ready to buy now—rather than people just looking for free advice.",
         tags: ["quality", "bad leads"],
         category: "CRO"
     },
     {
-        q: "Will a faster website help my business?",
-        a: "Absolutely. Most people leave a site if it doesn't load in 3 seconds. Speed equals sales.",
+        q: "Does a faster website really help sales?",
+        a: "Yes, speed is money. Most users abandon a site if it takes more than 3 seconds to load. We make your site lightning fast to keep every visitor.",
         tags: ["speed", "fast", "mobile"],
         category: "CRO"
     },
     {
-        q: "How many contact forms should I have?",
-        a: "Every page needs a clear way for people to reach you. We use easy, step-by-step forms to capture leads without being annoying.",
+        q: "How many contact forms should I use?",
+        a: "You should have a clear way to contact you on every single page. We place simple, friendly forms where they make the most sense, without being annoying.",
         tags: ["forms", "conversions"],
         category: "CRO"
     },
     {
-        q: "Can you fix my mobile website design?",
-        a: "Yes. Most people find you on their phones. We build 'Mobile-First' sites that look and work perfectly on every screen.",
+        q: "Can you fix my website for mobile phones?",
+        a: "Yes. Since most searches happen on phones, we design 'Mobile-First.' This ensures your site looks and works perfectly on any device, big or small.",
         tags: ["mobile", "design", "ui"],
         category: "CRO"
     },
     {
         q: "What is Conversion Optimization (CRO)?",
-        a: "It's the science of making your website more effective at getting people to call or buy from you.",
+        a: "It is the science of turning more of your current visitors into paying customers, rather than just paying to get new visitors.",
         tags: ["cro", "landing page"],
         category: "CRO"
     },
     {
-        q: "Do I need to build a whole new website?",
-        a: "Not always. We can often just update your existing pages and contact buttons to get you better results.",
+        q: "Do I need a brand new website?",
+        a: "Not necessarily. We can often refresh your existing design and improve your contact buttons (Call-to-Action) to significantly boost your results.",
         tags: ["new site", "update"],
         category: "CRO"
     },
     {
-        q: "How do you prove that SEO is making me money?",
-        a: "We track every lead and call. We show you exactly how much newer business is coming directly from our work.",
+        q: "How do you prove this is making money?",
+        a: "We track every phone call and form submission. You will see a clear report showing exactly how much new business came directly from our efforts.",
         tags: ["roi", "calculator", "money"],
         category: "CRO"
     },
 
     // --- TECHNICAL & GLOBAL SEO ---
     {
-        q: "What are 'Backlinks' and why do I need them?",
-        a: "They are like 'votes' from other websites. The more high-quality websites that link to you, the more Google trusts your business.",
+        q: "What are 'Backlinks'?",
+        a: "Think of backlinks as 'votes' of confidence. When other reputable websites link to yours, it tells Google your business is trusted and authoritative.",
         tags: ["links", "backlinks", "authority"],
         category: "SEO"
     },
     {
-        q: "Can you fix penalties if my site was banned or dropped?",
-        a: "Yes. We clean up any bad links or technical mistakes that caused Google to lower your ranking.",
+        q: "Can you fix my site if Google penalized it?",
+        a: "Yes. We can identify technical errors or 'bad links' that hurt your standing and submit a clean-up request to get your rankings back.",
         tags: ["penalty", "banned", "fix"],
         category: "SEO"
     },
     {
-        q: "How many keywords should I try to rank for?",
-        a: "It's better to rank #1 for 5 important keywords than #50 for 100 keywords. We focus on the search terms that actually bring customers.",
+        q: "How many keywords should I rank for?",
+        a: "Quality beats quantity. It is better to be #1 for the 5 keywords that bring in sales than to be #50 for 100 keywords that no one searches for.",
         tags: ["keywords", "how many"],
         category: "SEO"
     },
     {
         q: "What is Technical SEO?",
-        a: "It's the maintenance of your website's engine (speed, security, and structure). If the engine is broken, your site won't rank.",
+        a: "It is the 'mechanic work' for your website. We ensure your site's engine—its speed, security, and code structure—is running perfectly so Google can read it.",
         tags: ["technical", "server", "code"],
         category: "SEO"
     },
     {
-        q: "Do you offer SEO for Shopify or online stores?",
-        a: "Yes. We specialize in helping online stores sell more products by optimizing their categories and product descriptions.",
+        q: "Do you work with Shopify or online stores?",
+        a: "Yes. We help online stores organize their products and categories so shoppers can find exactly what they want to buy.",
         tags: ["ecommerce", "shopify"],
         category: "SEO"
     },
     {
-        q: "I just started my business. Where should I start?",
-        a: "Start with **Local Marketing**. Get your business on Google Maps first, then expand to other areas once your local foundation is solid.",
+        q: "I just started my business. What should I do first?",
+        a: "Start with **Google Maps**. Getting your local foundation solid is the fastest way to get your first customers. You can expand to a bigger website later.",
         tags: ["startup", "new business"],
         category: "SEO"
     },
     {
-        q: "How can a small business beat a big national brand?",
-        a: "By being more relevant to local customers. A national brand can't be everywhere at once; we make you the local king.",
+        q: "How can a small business compete with big brands?",
+        a: "By being locally relevant. A national brand can't be a 'local' everywhere. We help you own your specific neighborhood in a way they cannot.",
         tags: ["competitors", "big companies"],
         category: "SEO"
     },
     {
         q: "What is 'White Hat' SEO?",
-        a: "It means playing by the rules. We use safe, long-term strategies that won't get your website in trouble with Google.",
+        a: "It means playing by the rules. We use only safe, approved strategies that build long-term success without risking a ban from Google.",
         tags: ["legal", "white hat", "safety"],
         category: "SEO"
     },
     {
-        q: "Do you write the website content for me?",
-        a: "Yes. We have expert writers who create content that both humans and AI engines love to read.",
+        q: "Do you write the content for me?",
+        a: "Yes. Our team writes professional content that captivates your human customers while also being perfectly structured for search engines.",
         tags: ["writing", "content"],
         category: "SEO"
     },
 
     // --- REGIONAL & GENERAL ---
     {
-        q: "Why is Nexolance better than a freelancer?",
-        a: "We are a team of experts, not just one person. We provide a complete growth plan with measurable results and total transparency.",
+        q: "Why choose Nexolance over a freelancer?",
+        a: "You get a full team for the price of one person. We offer reliability, expert strategy, and transparent reporting that a single freelancer often cannot match.",
         tags: ["why you", "agency"],
         category: "GENERAL"
     },
     {
-        q: "Where is your office located?",
-        a: "Our office is at **8301 State Line Rd, Kansas City, MO**. We are local experts who know the Kansas area perfectly.",
+        q: "Where is your office?",
+        a: "We are located at **8301 State Line Rd, Kansas City, MO**. We are a local team that knows the Kansas market inside and out.",
         tags: ["address", "office", "kc"],
         category: "GENERAL"
     },
     {
-        q: "How much does SEO cost per month?",
-        a: "It depends on your goals and location. Most local business plans range from $500 to $2500 per month.",
+        q: "How much does it cost?",
+        a: "Plans are tailored to your goals. Typically, local business packages range from $500 to $2500 per month, designed to provide a strong return on investment.",
         tags: ["price", "monthly"],
         category: "GENERAL"
     },
     {
-        q: "Do you guarantee #1 rankings?",
-        a: "No one can honestly guarantee #1 because Google changes daily. However, our clients consistently see top results.",
+        q: "Can you guarantee a #1 ranking?",
+        a: "No honest agency can guarantee a specific spot, as Google changes daily. However, our proven process consistently places our clients at the top.",
         tags: ["guarantee", "risk"],
         category: "GENERAL"
     },
     {
-        q: "Is SEO a one-time setup?",
-        a: "No. SEO is ongoing maintenance. We keep your website updated so you don't lose your spot to competitors.",
+        q: "Is SEO a one-time thing?",
+        a: "No, it is ongoing. Like gym membership for your business, you need to maintain your effort to keep your results and stay ahead of competitors.",
         tags: ["one time", "ongoing"],
         category: "GENERAL"
     },
     {
-        q: "What industries do you work with?",
-        a: "We work with Lawyers, Dentists, Home Service pros, and online stores across Kansas.",
+        q: "What industries do you serve?",
+        a: "We specialize in helping Lawyers, Dentists, Home Service Pros, and eCommerce stores grow their business throughout Kansas.",
         tags: ["industries", "niches"],
         category: "GENERAL"
     }
