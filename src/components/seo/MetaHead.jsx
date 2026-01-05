@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { KNOWLEDGE_BASE } from '../../data/knowledgeBase';
 import { SITE_CONFIG } from '../../config/siteConfig';
+import { LOCATIONS } from '../../data/matrixData';
 
 const MetaHead = ({ title, description, path, image, schemaType = 'WebPage', localOverride }) => {
     const siteUrl = SITE_CONFIG.url;
