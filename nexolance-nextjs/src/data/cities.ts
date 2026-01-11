@@ -1,0 +1,223 @@
+export interface City {
+    name: string;
+    slug: string;
+    state: string;
+    stateAbbr: string;
+    latitude: number;
+    longitude: number;
+    population: number;
+    description: string;
+    nearbyCities: string[];
+    zipCodes: string[];
+    localFacts: string[];
+}
+
+export const cities: City[] = [
+    {
+        name: 'Leawood',
+        slug: 'leawood',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 38.9667,
+        longitude: -94.6169,
+        population: 35420,
+        description: 'Leawood is an affluent suburb of Kansas City, known for its high quality of life, excellent schools, and thriving business community.',
+        nearbyCities: ['Overland Park', 'Prairie Village', 'Kansas City'],
+        zipCodes: ['66206', '66209', '66211', '66224'],
+        localFacts: ['Home to Town Center Plaza', 'One of the safest cities in Kansas', 'High concentration of medical professionals'],
+    },
+    {
+        name: 'Overland Park',
+        slug: 'overland-park',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 38.9822,
+        longitude: -94.6708,
+        population: 197238,
+        description: 'Overland Park is the second-most populous city in Kansas and a major business hub in the Kansas City metropolitan area.',
+        nearbyCities: ['Leawood', 'Olathe', 'Lenexa'],
+        zipCodes: ['66062', '66085', '66204', '66207', '66210'],
+        localFacts: ['Home to over 2,400 businesses', 'Corporate headquarters for major firms', 'World-class soccer facilities'],
+    },
+    {
+        name: 'Wichita',
+        slug: 'wichita',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 37.6872,
+        longitude: -97.3301,
+        population: 397532,
+        description: 'Wichita is the largest city in Kansas and a major center for aircraft manufacturing and business services.',
+        nearbyCities: ['Derby', 'Andover', 'Goddard'],
+        zipCodes: ['67202', '67203', '67204', '67205'],
+        localFacts: ['Air Capital of the World', 'Home to Wichita State University', 'Vibrant downtown district'],
+    },
+    {
+        name: 'Olathe',
+        slug: 'olathe',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 38.8814,
+        longitude: -94.8191,
+        population: 141290,
+        description: 'Olathe is the county seat of Johnson County and one of the fastest-growing cities in the Midwest.',
+        nearbyCities: ['Overland Park', 'Lenexa', 'Gardner'],
+        zipCodes: ['66061', '66062', '66063'],
+        localFacts: ['Home to Garmin International', 'Historic Santa Fe Trail site', 'Award-winning school district'],
+    },
+    {
+        name: 'Topeka',
+        slug: 'topeka',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 39.0558,
+        longitude: -95.6890,
+        population: 126587,
+        description: 'Topeka is the capital city of Kansas, rich in history and home to major state government operations.',
+        nearbyCities: ['Lawrence', 'Silver Lake', 'Tecumseh'],
+        zipCodes: ['66603', '66604', '66605', '66606'],
+        localFacts: ['Kansas State Capitol', 'Brown v. Board of Education site', 'Washburn University home'],
+    },
+    {
+        name: 'Lawrence',
+        slug: 'lawrence',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 38.9717,
+        longitude: -95.2353,
+        population: 98193,
+        description: 'Lawrence is a vibrant college town, home to the University of Kansas and a thriving arts and culture scene.',
+        nearbyCities: ['Topeka', 'Eudora', 'Baldwin City'],
+        zipCodes: ['66044', '66045', '66046', '66047'],
+        localFacts: ['Home of the KU Jayhawks', 'Massachusetts Street shopping', 'Rich civil war history'],
+    },
+    {
+        name: 'Shawnee',
+        slug: 'shawnee',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 39.0400,
+        longitude: -94.7083,
+        population: 67311,
+        description: 'Shawnee offers a blend of historic charm and modern suburban amenities in the KC metro area.',
+        nearbyCities: ['Lenexa', 'Merriam', 'Bonner Springs'],
+        zipCodes: ['66203', '66216', '66217', '66218'],
+        localFacts: ['Old Shawnee Town', 'Shawnee Mission Park', 'Fast-growing business corridors'],
+    },
+    {
+        name: 'Lenexa',
+        slug: 'lenexa',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 38.9517,
+        longitude: -94.7319,
+        population: 57434,
+        description: 'Lenexa is known as the "City of Festivals" and provides a strategic location for logistics and technology companies.',
+        nearbyCities: ['Shawnee', 'Overland Park', 'Olathe'],
+        zipCodes: ['66215', '66219', '66220', '66227'],
+        localFacts: ['Lenexa City Center', 'Sar-Ko-Par Trails Park', 'Major logistics hub'],
+    },
+    {
+        name: 'Manhattan',
+        slug: 'manhattan',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 39.1836,
+        longitude: -96.5717,
+        population: 54100,
+        description: 'Manhattan, the "Little Apple," is a scenic city in the Flint Hills and home to Kansas State University.',
+        nearbyCities: ['Junction City', 'Wamego', 'Ogden'],
+        zipCodes: ['66502', '66503', '66506'],
+        localFacts: ['Home of Kansas State University', 'Aggieville district', 'Future home of NBAF'],
+    },
+    {
+        name: 'Salina',
+        slug: 'salina',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 38.8403,
+        longitude: -97.6114,
+        population: 46889,
+        description: 'Salina is a key regional hub for trade, transportation, and healthcare in north-central Kansas.',
+        nearbyCities: ['Abilene', 'Minneapolis', 'Lindsborg'],
+        zipCodes: ['67401', '67402'],
+        localFacts: ['Crossroads of I-70 and I-135', 'Rolling Hills Zoo', 'Strong industrial base'],
+    },
+    {
+        name: 'Hutchinson',
+        slug: 'hutchinson',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 38.0608,
+        longitude: -97.9298,
+        population: 40006,
+        description: 'Hutchinson is famous for its salt mines and the Cosmosphere space museum.',
+        nearbyCities: ['Wichita', 'Newton', 'McPherson'],
+        zipCodes: ['67501', '67502'],
+        localFacts: ['Kansas Cosmosphere', 'Strataca Salt Mine', 'Kansas State Fair home'],
+    },
+    {
+        name: 'Leavenworth',
+        slug: 'leavenworth',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 39.3111,
+        longitude: -94.9225,
+        population: 37351,
+        description: 'Leavenworth is the "First City of Kansas" with deep military roots and historic architecture.',
+        nearbyCities: ['Lansing', 'Kansas City', 'Atchison'],
+        zipCodes: ['66048'],
+        localFacts: ['Fort Leavenworth', 'Historic downtown', 'Oldest city in Kansas'],
+    },
+    {
+        slug: 'gardner',
+        name: 'Gardner',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 38.8108,
+        longitude: -94.9272,
+        population: 23287,
+        description: 'Gardner is a rapidly growing community located on the southwest edge of the Kansas City metro.',
+        nearbyCities: ['Olathe', 'Edgerton', 'Spring Hill'],
+        zipCodes: ['66030'],
+        localFacts: ['Intermodal logistics hub', 'Family-friendly atmosphere', 'Historic trails'],
+    },
+    {
+        name: 'Dodge City',
+        slug: 'dodge-city',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 37.7528,
+        longitude: -100.0171,
+        population: 27720,
+        description: 'Dodge City is an iconic frontier town famous for its cowboy history and meat packing industry.',
+        nearbyCities: ['Garden City', 'Liberal', 'Cimarron'],
+        zipCodes: ['67801'],
+        localFacts: ['Boot Hill Museum', 'Meat packing industry hub', 'Cowboy capital'],
+    },
+    {
+        name: 'Garden City',
+        slug: 'garden-city',
+        state: 'Kansas',
+        stateAbbr: 'KS',
+        latitude: 37.9717,
+        longitude: -100.8727,
+        population: 26546,
+        description: 'Garden City is a diverse agricultural powerhouse in western Kansas.',
+        nearbyCities: ['Dodge City', 'Scott City', 'Holcomb'],
+        zipCodes: ['67846'],
+        localFacts: ['Lee Richardson Zoo', 'Tyson Fresh Meats', 'Diverse community'],
+    },
+];
+
+export function getAllCities(): City[] {
+    return cities;
+}
+
+export function getCityData(slug: string): City | undefined {
+    return cities.find(city => city.slug === slug);
+}
+
+export function getCityByName(name: string): City | undefined {
+    return cities.find(city => city.name.toLowerCase() === name.toLowerCase());
+}

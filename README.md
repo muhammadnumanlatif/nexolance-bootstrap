@@ -1,16 +1,44 @@
-# React + Vite
+# Nexolance Agency - Next.js Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains the **Nexolance Agency** web application, built with **Next.js**.
 
-Currently, two official plugins are available:
+## Project Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The main application code is located in the `nexolance-nextjs` directory.
 
-## React Compiler
+- **Frontend Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS
+- **Data/Backend**: Firebase (Firestore, Auth)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quick Start
 
-## Expanding the ESLint configuration
+1. **Navigate to the project directory:**
+   ```bash
+   cd nexolance-nextjs
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000) to view the application.
+
+## Deployment
+
+This project is optimized for deployment on **Vercel**.
+
+1. Connect your GitHub repository to Vercel.
+2. Set the **Root Directory** to `nexolance-nextjs` in the Vercel project settings.
+3. Add your environment variables (Firebase config, etc.).
+4. Deploy!
+
+---
+
+*Generated for Nexolance Agency.*
