@@ -2,10 +2,14 @@ import Link from 'next/link';
 import { LOCATIONS } from '@/data/constants';
 import { MapPin } from 'lucide-react';
 
-export const metadata = {
-    title: 'Kansas Service Areas | Nexolance',
-    description: 'Find your local Nexolance team. We serve businesses across Overland Park, Wichita, Topeka, and all major Kansas hubs.',
-};
+import { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+    return {
+        title: `Kansas Service Areas | Serving ${LOCATIONS.length} Cities`,
+        description: `Find your local Nexolance team. We serve businesses across ${LOCATIONS[0].name}, ${LOCATIONS[1].name}, ${LOCATIONS[2].name}, and ${LOCATIONS.length - 3} other major Kansas hubs.`,
+    };
+}
 
 export default function LocationsIndexPage() {
     return (

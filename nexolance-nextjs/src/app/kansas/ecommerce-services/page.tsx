@@ -1,10 +1,14 @@
 import { LOCATIONS } from '@/data/constants';
 import Link from 'next/link';
 
-export const metadata = {
-    title: 'Kansas Ecommerce SEO | Grow Your Online Store',
-    description: 'Specialized Ecommerce SEO strategies for Kansas brands.',
-};
+import { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+    return {
+        title: `Kansas Ecommerce SEO Experts | Serving ${LOCATIONS.length}+ Cities`,
+        description: `Specialized Ecommerce SEO strategies for Kansas brands in ${LOCATIONS[0].name}, ${LOCATIONS[1].name}, and ${LOCATIONS.length - 2} other major hubs.`,
+    };
+}
 
 export default function EcommerceServicesIndex() {
     return (

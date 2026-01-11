@@ -1,6 +1,7 @@
-import { LOCATIONS } from '@/data/constants';
+import { LOCATIONS, SERVICES } from '@/data/constants';
 import { notFound } from 'next/navigation';
 import SmartQuoteForm from '@/components/forms/SmartQuoteForm';
+import { generateSmartMetadata } from '@/lib/seo-config';
 
 export async function generateStaticParams() {
     return LOCATIONS.map((loc) => ({
@@ -10,11 +11,11 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: { city: string } }) {
     const city = LOCATIONS.find(c => c.slug === params.city);
-    if (!city) return { title: 'Not Found' };
-    return {
-        title: `Ecommerce SEO in ${city.name} | Nexolance`,
-        description: `Scale your online store in ${city.name} with our expert Ecommerce SEO.`
-    };
+    const service = SERVICES.find(s => s.slug === 'ecommerce-seo');
+
+    if (!city || !service) return { title: 'Not Found' };
+
+    return generateSmartMetadata({ city, service });
 }
 
 export default function CityEcommercePage({ params }: { params: { city: string } }) {

@@ -69,13 +69,26 @@ export default function SmartQuoteForm() {
     };
 
     const submitForm = async () => {
-        // Here you would typically send data to your backend or Formspree
-        console.log("Submitting:", formData);
+        try {
+            const response = await fetch("https://formspree.io/f/mjggbdbp", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(formData)
+            });
 
-        // Simulate API call
-        setTimeout(() => {
-            setIsSubmitted(true);
-        }, 1000);
+            if (response.ok) {
+                setIsSubmitted(true);
+            } else {
+                console.error("Form submission failed");
+                alert("There was an error submitting your request. Please try again.");
+            }
+        } catch (error) {
+            console.error("Error submitting form:", error);
+            alert("Something went wrong. Please check your connection and try again.");
+        }
     };
 
     if (isSubmitted) {

@@ -1,6 +1,7 @@
-import { LOCATIONS } from '@/data/constants';
+import { LOCATIONS, SERVICES } from '@/data/constants';
 import { notFound } from 'next/navigation';
 import SmartQuoteForm from '@/components/forms/SmartQuoteForm';
+import { generateSmartMetadata } from '@/lib/seo-config';
 
 // Static Params
 export async function generateStaticParams() {
@@ -11,11 +12,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: { city: string } }) {
     const city = LOCATIONS.find(c => c.slug === params.city);
-    if (!city) return { title: 'Not Found' };
-    return {
-        title: `SEO Services in ${city.name} | Nexolance`,
-        description: `Rank #1 in ${city.name} with our data-driven SEO strategies.`
-    };
+    // Assuming "SEO Services" is the first item or finding by slug 'seo-services'
+    const service = SERVICES.find(s => s.slug === 'seo-services');
+
+    if (!city || !service) return { title: 'Not Found' };
+
+    return generateSmartMetadata({ city, service });
 }
 
 export default function CitySEOPage({ params }: { params: { city: string } }) {

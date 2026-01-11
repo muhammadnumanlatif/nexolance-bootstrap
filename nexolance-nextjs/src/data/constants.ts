@@ -59,3 +59,13 @@ export const INDUSTRIES = [
     { slug: "insurance-agencies", name: "Insurance", multiplier: 1.4, icon: Shield, proofType: "chart" },
     { slug: "accounting-cpa", name: "Accounting & CPA", multiplier: 1.3, icon: Briefcase, proofType: "chart" }
 ];
+
+export const CONTACT_INFO = {
+    phone: "+1 (816) 367-9231",
+    phoneRaw: "+18163679231",
+    email: "contact@nexolance.agency",
+    address: "123 Market St, Wichita, KS",
+    facebook: "https://www.facebook.com/nexolance",
+    twitter: "https://twitter.com/nexolance",
+    linkedin: "https://www.linkedin.com/company/nexolance"
+};

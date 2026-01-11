@@ -3,10 +3,14 @@ import { LOCATIONS } from '@/data/constants';
 import { ArrowRight, MapPin } from 'lucide-react';
 import OrganizationSchema from '@/components/seo/OrganizationSchema';
 
-export const metadata = {
-    title: 'Kansas Digital Marketing Hub | Nexolance',
-    description: 'Your gateway to premier SEO, Web Design, and Local Marketing services across Kansas.',
-};
+import { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+    return {
+        title: `Kansas Digital Marketing Hub | Serving ${LOCATIONS.length} Cities`,
+        description: `Your gateway to premier SEO, Web Design, and Local Marketing services across ${LOCATIONS.length} major Kansas locations including ${LOCATIONS[0].name} and ${LOCATIONS[1].name}.`,
+    };
+}
 
 export default function KansasPage() {
     return (

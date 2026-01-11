@@ -7,6 +7,7 @@ import OrganizationSchema from '@/components/seo/OrganizationSchema';
 import SmartQuoteForm from '@/components/forms/SmartQuoteForm';
 import GrowthSimulator from '@/components/calculator/GrowthSimulator';
 import { ArrowRight, BarChart3, MapPin, Monitor } from 'lucide-react';
+import { LOCATIONS } from '@/data/constants';
 
 export default function Home() {
   const cities = getAllCities();
@@ -16,21 +17,21 @@ export default function Home() {
       title: "SEO Dominance",
       description: "Rank #1 on Google for high-value keywords. We use advanced semantic strategies to outrank competitors.",
       icon: <BarChart3 className="w-8 h-8 text-primary" />,
-      link: "/services/seo-services",
+      link: "/kansas/seo-services",
       color: "bg-blue-50 border-blue-100"
     },
     {
       title: "Local Map Pack",
       description: "Capture local customers searching right now. Optimize your Google Business Profile for maximum visibility.",
       icon: <MapPin className="w-8 h-8 text-green-600" />,
-      link: "/services/local-seo",
+      link: "/kansas/local-services",
       color: "bg-green-50 border-green-100"
     },
     {
       title: "High-Convert Web Design",
       description: "Turn visitors into paying clients with a blazing fast, mobile-first website designed for conversions.",
       icon: <Monitor className="w-8 h-8 text-purple-600" />,
-      link: "/services/landing-page-optimization",
+      link: "/kansas/web-design",
       color: "bg-purple-50 border-purple-100"
     }
   ];
@@ -53,7 +54,7 @@ export default function Home() {
               className="lg:w-1/2 text-center lg:text-left"
             >
               <div className="inline-block px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent font-semibold text-sm mb-6">
-                🚀 #1 Digital Growth Agency in Kansas
+                🚀 Serving {LOCATIONS.length} Major Kansas Hubs
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
                 Turn Your Website Into A <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-400">Revenue Machine</span>
@@ -65,11 +66,11 @@ export default function Home() {
                 <Link href="#calculator" className="px-8 py-4 bg-primary hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-900/50 flex items-center justify-center gap-2">
                   Calculate ROI <ArrowRight size={20} />
                 </Link>
-                <Link href="/services" className="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl border border-slate-700 transition-all">
+                <Link href="/kansas/services" className="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl border border-slate-700 transition-all">
                   Explore Services
                 </Link>
               </div>
-            </motion.div>
+            </motion.div >
 
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
@@ -79,12 +80,12 @@ export default function Home() {
             >
               <SmartQuoteForm />
             </motion.div>
-          </div>
-        </div>
-      </section>
+          </div >
+        </div >
+      </section >
 
       {/* Services Grid */}
-      <section className="py-24 bg-white">
+      < section className="py-24 bg-white" >
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Complete Digital Domination</h2>
@@ -110,10 +111,10 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section >
 
       {/* ROI Calculator Section */}
-      <section id="calculator" className="py-24 bg-slate-50 border-y border-slate-200">
+      < section id="calculator" className="py-24 bg-slate-50 border-y border-slate-200" >
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row items-center gap-16">
             <div className="lg:w-1/2">
@@ -141,14 +142,14 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section >
 
       {/* Locations Section */}
-      <section className="py-24 bg-white">
+      < section className="py-24 bg-white" >
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-end mb-12">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900 mb-2">Serving All of Kansas</h2>
+              <h2 className="text-3xl font-bold text-slate-900 mb-2">Serving {LOCATIONS.length}+ Kansas Cities</h2>
               <p className="text-slate-600">Local expertise in your specific market.</p>
             </div>
             <Link href="/kansas" className="hidden md:inline-flex items-center px-6 py-3 border border-slate-200 rounded-lg text-slate-700 font-bold hover:bg-slate-50 transition-colors">
@@ -173,7 +174,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
+      </section >
     </>
   );
 }

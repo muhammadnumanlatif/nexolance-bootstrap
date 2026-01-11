@@ -2,10 +2,14 @@ import Link from 'next/link';
 import { SERVICES } from '@/data/constants';
 import { ArrowRight, Layers } from 'lucide-react';
 
-export const metadata = {
-    title: 'Digital Marketing Services | Nexolance Kansas',
-    description: 'Explore our comprehensive suite of SEO, Web Design, and Local Marketing services available throughout Kansas.',
-};
+import { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+    return {
+        title: `Digital Marketing Services | ${SERVICES.length} Specialized Solutions for Kansas`,
+        description: `Explore our comprehensive suite of ${SERVICES.map(s => s.name).join(', ')} services available throughout Kansas.`,
+    };
+}
 
 export default function ServicesIndexPage() {
     return (

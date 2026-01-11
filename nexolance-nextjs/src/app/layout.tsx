@@ -3,14 +3,14 @@ import './globals.scss';
 import BootstrapProvider from '@/components/BootstrapProvider';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-
 import CookieConsent from '@/components/CookieConsent';
-
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import { generateSmartMetadata } from '@/lib/seo-config';
+import { generateStructuredData } from '@/lib/schema-generator';
 
-import { defaultMetadata } from '@/lib/seo-config';
+export const metadata: Metadata = generateSmartMetadata({}); // Default Main Site Metadata
 
-export const metadata: Metadata = defaultMetadata;
+const jsonLd = generateStructuredData({}); // Default Org Schema
 
 export default function RootLayout({
   children,
@@ -21,6 +21,10 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <GoogleAnalytics gaId="G-PLACEHOLDER" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <BootstrapProvider>
           <div className="d-flex flex-column min-vh-100">
             <Header />

@@ -1,10 +1,14 @@
 import { LOCATIONS } from '@/data/constants';
 import Link from 'next/link';
 
-export const metadata = {
-    title: 'Kansas Web Design | High-Converting Websites',
-    description: 'Custom web design and development services for Kansas businesses.',
-};
+import { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+    return {
+        title: `Kansas Web Design Agency | Serving all ${LOCATIONS.length} Major Hubs`,
+        description: `High-performance, mobile-first web design services for businesses in ${LOCATIONS.map(c => c.name).slice(0, 4).join(', ')} and surrounding Kansas areas.`,
+    };
+}
 
 export default function WebDesignIndex() {
     return (

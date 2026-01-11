@@ -8,13 +8,16 @@ export async function generateStaticParams() {
     }));
 }
 
+import { generateSmartMetadata } from '@/lib/seo-config';
+import { SERVICES } from '@/data/constants';
+
 export async function generateMetadata({ params }: { params: { city: string } }) {
     const city = LOCATIONS.find(c => c.slug === params.city);
-    if (!city) return { title: 'Not Found' };
-    return {
-        title: `Web Design in ${city.name} | Nexolance`,
-        description: `High-performance web design services for businesses in ${city.name}, KS.`
-    };
+    const service = SERVICES.find(s => s.slug === 'landing-page-optimization'); // Using 'Landing Page CRO' as proxy for Web Design
+
+    if (!city || !service) return { title: 'Not Found' };
+
+    return generateSmartMetadata({ city, service });
 }
 
 export default function CityWebDesignPage({ params }: { params: { city: string } }) {

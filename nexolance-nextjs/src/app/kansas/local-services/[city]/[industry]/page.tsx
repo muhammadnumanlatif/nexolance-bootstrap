@@ -13,16 +13,15 @@ export async function generateStaticParams() {
     return params;
 }
 
+import { generateSmartMetadata } from '@/lib/seo-config';
+
 export async function generateMetadata({ params }: { params: { city: string; industry: string } }) {
     const city = LOCATIONS.find(c => c.slug === params.city);
     const industry = INDUSTRIES.find(i => i.slug === params.industry);
 
     if (!city || !industry) return { title: 'Not Found' };
 
-    return {
-        title: `${industry.name} SEO in ${city.name} | Nexolance`,
-        description: `Top-rated SEO and marketing for ${industry.name} businesses in ${city.name}, KS.`
-    };
+    return generateSmartMetadata({ city, industry });
 }
 
 export default function CityIndustryPage({ params }: { params: { city: string; industry: string } }) {

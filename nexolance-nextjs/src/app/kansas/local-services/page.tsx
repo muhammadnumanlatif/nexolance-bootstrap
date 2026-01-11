@@ -1,10 +1,15 @@
 import { LOCATIONS } from '@/data/constants';
 import Link from 'next/link';
 
-export const metadata = {
-    title: 'Kansas Local Industry SEO | Specialized Growth',
-    description: 'Industry-specific SEO strategies for every major Kansas city.',
-};
+import { Metadata } from 'next';
+import { INDUSTRIES } from '@/data/constants';
+
+export async function generateMetadata(): Promise<Metadata> {
+    return {
+        title: `Local Industry SEO in Kansas | Growing ${INDUSTRIES.length} Unique Niches`,
+        description: `Specialized SEO growth strategies for ${INDUSTRIES[0].name}, ${INDUSTRIES[1].name}, and other key sectors across ${LOCATIONS.length} Kansas cities.`,
+    };
+}
 
 export default function LocalServicesIndex() {
     return (

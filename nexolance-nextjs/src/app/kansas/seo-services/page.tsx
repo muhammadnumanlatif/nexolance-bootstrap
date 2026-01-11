@@ -1,10 +1,14 @@
 import { LOCATIONS } from '@/data/constants';
 import Link from 'next/link';
 
-export const metadata = {
-    title: 'Kansas SEO Services | Rank #1 in Your City',
-    description: 'Select your city to see our specialized SEO strategies for local dominance.',
-};
+import { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+    return {
+        title: `Kansas SEO Services | Rank #1 in ${LOCATIONS.length} Major Cities`,
+        description: `Specialized SEO strategies for local dominance in ${LOCATIONS.map(c => c.name).slice(0, 3).join(', ')} and beyond. Select your city to get started.`,
+    };
+}
 
 export default function SeoServicesIndex() {
     return (
