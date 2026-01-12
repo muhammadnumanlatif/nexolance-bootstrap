@@ -1,7 +1,8 @@
 import { LOCATIONS } from '@/data/constants';
 import Link from 'next/link';
-
 import { Metadata } from 'next';
+import { Row, Col, Card } from 'react-bootstrap';
+import StandardPage from '@/components/layout/StandardPage';
 
 export async function generateMetadata(): Promise<Metadata> {
     return {
@@ -12,16 +13,20 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function SeoServicesIndex() {
     return (
-        <div className="container mx-auto px-4 py-20">
-            <h1 className="text-4xl font-bold mb-8 text-center">Kansas SEO Services Locations</h1>
-            <div className="grid md:grid-cols-3 gap-4">
+        <StandardPage service="seo-services">
+            <h2 className="display-4 fw-bold mb-5 text-center text-dark">Kansas SEO Services Locations</h2>
+            <Row className="g-4">
                 {LOCATIONS.map(city => (
-                    <Link key={city.slug} href={`/kansas/seo-services/${city.slug}`} className="block p-6 border rounded-xl hover:shadow-lg hover:border-primary transition-all">
-                        <h2 className="text-xl font-bold">{city.name} SEO</h2>
-                        <p className="text-slate-500">Rank #1 in {city.name}</p>
-                    </Link>
+                    <Col key={city.slug} md={6} lg={4}>
+                        <Link key={city.slug} href={`/kansas/seo-services/${city.slug}`} className="text-decoration-none">
+                            <Card className="p-4 border shadow-sm hover-shadow transition-all h-100">
+                                <h2 className="h4 fw-bold text-dark mb-1">{city.name} SEO</h2>
+                                <p className="text-muted small mb-0">Rank #1 in {city.name}</p>
+                            </Card>
+                        </Link>
+                    </Col>
                 ))}
-            </div>
-        </div>
+            </Row>
+        </StandardPage>
     );
 }

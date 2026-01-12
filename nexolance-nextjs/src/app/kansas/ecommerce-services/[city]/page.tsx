@@ -1,7 +1,7 @@
 import { LOCATIONS, SERVICES } from '@/data/constants';
 import { notFound } from 'next/navigation';
-import SmartQuoteForm from '@/components/forms/SmartQuoteForm';
 import { generateSmartMetadata } from '@/lib/seo-config';
+import StandardPage from '@/components/layout/StandardPage';
 
 export async function generateStaticParams() {
     return LOCATIONS.map((loc) => ({
@@ -9,33 +9,21 @@ export async function generateStaticParams() {
     }));
 }
 
-export async function generateMetadata({ params }: { params: { city: string } }) {
-    const city = LOCATIONS.find(c => c.slug === params.city);
-    const service = SERVICES.find(s => s.slug === 'ecommerce-seo');
+export async function generateMetadata({ params }: { params: Promise<{ city: string }> }) {
+    const { city: citySlug } = await params;
+    const city = LOCATIONS.find(c => c.slug === citySlug);
+    const service = SERVICES.find(s => s.slug === 'ecommerce-services');
 
     if (!city || !service) return { title: 'Not Found' };
 
-    return generateSmartMetadata({ city, service });
+    return generateSmartMetadata({ city, service, path: `/kansas/ecommerce-services/${citySlug}` });
 }
 
-export default function CityEcommercePage({ params }: { params: { city: string } }) {
-    const city = LOCATIONS.find(c => c.slug === params.city);
+export default async function CityEcommercePage({ params }: { params: Promise<{ city: string }> }) {
+    const { city: citySlug } = await params;
+    const city = LOCATIONS.find(c => c.slug === citySlug);
+
     if (!city) notFound();
 
-    return (
-        <div className="bg-white py-20">
-            <div className="container mx-auto px-4">
-                <h1 className="text-4xl font-bold mb-6">Ecommerce SEO in {city.name}</h1>
-                <p className="text-xl mb-8">Drive more sales to your online store from customers in {city.name}.</p>
-                <div className="flex flex-col lg:flex-row gap-12">
-                    <div className="lg:w-2/3 prose max-w-none">
-                        <p>Our strategies are tailored for the {city.multiplier}x growth potential in the {city.name} market.</p>
-                    </div>
-                    <div className="lg:w-1/3">
-                        <SmartQuoteForm />
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
+    return <StandardPage city={citySlug} service="ecommerce-services" />;
 }

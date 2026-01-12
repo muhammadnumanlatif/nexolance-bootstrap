@@ -2,60 +2,63 @@ import Link from 'next/link';
 import { LOCATIONS } from '@/data/constants';
 import { ArrowRight, MapPin } from 'lucide-react';
 import OrganizationSchema from '@/components/seo/OrganizationSchema';
-
+import { generateSmartMetadata } from '@/lib/seo-config';
 import { Metadata } from 'next';
+import { Container, Row, Col, Badge } from 'react-bootstrap';
 
 export async function generateMetadata(): Promise<Metadata> {
-    return {
-        title: `Kansas Digital Marketing Hub | Serving ${LOCATIONS.length} Cities`,
-        description: `Your gateway to premier SEO, Web Design, and Local Marketing services across ${LOCATIONS.length} major Kansas locations including ${LOCATIONS[0].name} and ${LOCATIONS[1].name}.`,
-    };
+    return generateSmartMetadata({ path: '/kansas' });
 }
 
 export default function KansasPage() {
     return (
         <>
             <OrganizationSchema />
-            <section className="relative py-24 bg-slate-900 border-b border-white/10 overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10"></div>
-                <div className="container mx-auto px-4 relative z-10 text-center">
-                    <div className="inline-flex items-center justify-center p-3 bg-white/10 rounded-full mb-6 border border-white/20 backdrop-blur-sm">
-                        <MapPin className="w-6 h-6 text-primary mr-2" />
-                        <span className="text-white font-bold">Serving 100% of Kansas</span>
-                    </div>
-                    <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-8 tracking-tight">
-                        Kansas <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-400">Growth Engine</span>
+            <section className="bg-dark text-white py-5 py-lg-10 position-relative overflow-hidden">
+
+                <div className="hero-grid"></div>
+                <Container className="position-relative z-1 text-center">
+                    <Badge pill bg="primary" className="bg-opacity-10 text-primary border border-primary border-opacity-20 py-2 px-3 mb-4">
+                        <MapPin className="me-2" size={18} />
+                        Serving 100% of Kansas
+                    </Badge>
+                    <h1 className="display-3 fw-extrabold mb-4">
+                        Kansas <span className="text-primary">Growth Engine</span>
                     </h1>
-                    <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                    <p className="lead text-secondary opacity-75 max-w-2xl mx-auto mb-5">
                         Select your service needs or explore our local impact across the state.
                     </p>
 
-                    <div className="flex flex-wrap justify-center gap-4">
-                        <Link href="/kansas/locations" className="px-8 py-4 bg-primary text-white font-bold rounded-xl hover:bg-blue-700 transition-all flex items-center">
-                            Browse by City <ArrowRight className="ml-2 w-5 h-5" />
+                    <div className="d-flex flex-wrap justify-content-center gap-3">
+                        <Link href="/kansas/locations" className="btn btn-primary btn-lg px-5 py-3 fw-bold rounded-3">
+                            Browse by City <ArrowRight className="ms-2" size={20} />
                         </Link>
-                        <Link href="/kansas/services" className="px-8 py-4 bg-slate-800 text-white font-bold rounded-xl border border-slate-700 hover:bg-slate-700 transition-all">
+                        <Link href="/kansas/services" className="btn btn-outline-light btn-lg px-5 py-3 fw-bold rounded-3">
                             Browse by Service
                         </Link>
                     </div>
-                </div>
+                </Container>
             </section>
 
-            <section className="py-20 bg-white">
-                <div className="container mx-auto px-4">
-                    <h2 className="text-3xl font-bold text-center text-slate-900 mb-12">Our Regional Presence</h2>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <section className="py-5 py-lg-10 bg-white">
+                <Container>
+                    <h2 className="display-6 fw-bold text-center text-dark mb-5">Our Regional Presence</h2>
+                    <Row className="g-3 justify-content-center">
                         {LOCATIONS.map((city) => (
-                            <Link key={city.slug} href={`/kansas/locations`} className="group block">
-                                <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 text-center hover:shadow-lg hover:border-primary transition-all duration-300">
-                                    <h3 className="font-bold text-slate-700 group-hover:text-primary mb-1">{city.name}</h3>
-                                    <p className="text-xs text-slate-400">{city.zipCodes[0]}</p>
-                                </div>
-                            </Link>
+                            <Col key={city.slug} xs={6} md={4} lg={3}>
+                                <Link href={`/kansas/locations`} className="text-decoration-none">
+                                    <div className="p-4 bg-light rounded-4 text-center border border-transparent location-card transition-all">
+                                        <h3 className="fw-bold text-dark mb-1 h5">{city.name}</h3>
+                                        <p className="text-muted small mb-0">{city.zipCodes[0]}</p>
+                                    </div>
+                                </Link>
+                            </Col>
                         ))}
-                    </div>
-                </div>
+                    </Row>
+                </Container>
             </section>
+
+
         </>
     );
 }

@@ -1,7 +1,7 @@
 import {
     MapPin, ShoppingCart, Cpu, FileText, Globe, MousePointerClick,
     Building2, Building, GraduationCap, Wheat, Shield, Activity,
-    Gavel, Stethoscope, Home, Briefcase, Wrench, Truck
+    Gavel, Stethoscope, Home, Briefcase, Wrench, Truck, Monitor
 } from 'lucide-react';
 
 export const LOCATIONS = [
@@ -28,10 +28,10 @@ export const LOCATIONS = [
 ];
 
 export const SERVICES = [
-    { slug: "seo-services", name: "SEO Services", multiplier: 1.0, icon: Globe, hasIndustries: false },
-    { slug: "local-seo", name: "Local SEO", multiplier: 1.0, icon: MapPin, hasIndustries: true }, // Unlocks Array C
-    { slug: "ecommerce-seo", name: "Ecommerce SEO", multiplier: 1.3, icon: ShoppingCart, hasIndustries: false },
-    { slug: "landing-page-optimization", name: "Landing Page CRO", multiplier: 1.2, icon: MousePointerClick, hasIndustries: false }
+    { slug: "seo-services", name: "Google Ranking", shortDescription: "Get found on the first page of Google when customers search for you.", multiplier: 1.0, icon: Globe, hasIndustries: false },
+    { slug: "local-services", name: "Local Area SEO", shortDescription: "Be the #1 choice for neighbors searching in your specific zip code.", multiplier: 1.0, icon: MapPin, hasIndustries: true },
+    { slug: "ecommerce-services", name: "Store Growth", shortDescription: "Turn your online shop into a high-revenue sales machine.", multiplier: 1.3, icon: ShoppingCart, hasIndustries: false },
+    { slug: "web-design", name: "Modern Websites", shortDescription: "Fast, professional websites built to turn visitors into phone calls.", multiplier: 1.2, icon: Monitor, hasIndustries: false }
 ];
 
 export const INDUSTRIES = [

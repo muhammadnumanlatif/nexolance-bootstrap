@@ -1,83 +1,100 @@
 import { LOCATIONS, SERVICES, INDUSTRIES } from '@/data/constants';
 
-const BASE_URL = 'https://nexolance.com';
+const SITE_URL = 'https://nexolance.agency';
+const SITE_NAME = 'Nexolance';
 
-type SchemaContext = {
-    city?: typeof LOCATIONS[0];
-    service?: typeof SERVICES[0];
-    industry?: typeof INDUSTRIES[0];
-};
-
-export function generateStructuredData(context: SchemaContext) {
-    const { city, service, industry } = context;
-
-    // Base Organization Schema
-    const baseSchema = {
+export function generateLocalBusinessSchema(city: any) {
+    return {
         '@context': 'https://schema.org',
-        '@type': 'ProfessionalService',
-        name: 'Nexolance',
-        url: BASE_URL,
-        logo: `${BASE_URL}/logo.png`,
-        image: `${BASE_URL}/og-image.jpg`,
-        priceRange: '$$',
-        address: {
+        '@type': 'LocalBusiness',
+        'name': `${SITE_NAME} ${city.name}`,
+        'url': `${SITE_URL}/kansas/locations`,
+        'logo': `${SITE_URL}/icon.png`,
+        'image': `${SITE_URL}/images/office-${city.slug}.jpg`,
+        'description': `Top-rated SEO and Web Design agency serving ${city.name}, Kansas.`,
+        'address': {
             '@type': 'PostalAddress',
-            addressRegion: 'KS',
-            addressCountry: 'US'
+            'addressLocality': city.name,
+            'addressRegion': 'KS',
+            'addressCountry': 'US',
+            'postalCode': city.zipCodes[0]
         },
-        contactPoint: {
-            '@type': 'ContactPoint',
-            telephone: '+1-816-367-9231',
-            email: 'contact@nexolance.agency',
-            contactType: 'sales',
-            areaServed: 'KS'
-        }
+        'geo': {
+            '@type': 'GeoCoordinates',
+            'latitude': city.coordinates?.lat || 38.935, // Placeholder if real coords aren't in constants
+            'longitude': city.coordinates?.lng || -94.67
+        },
+        'areaServed': {
+            '@type': 'City',
+            'name': city.name
+        },
+        'telephone': '+1-816-367-9231'
     };
+}
 
-    // If City Page -> LocalBusiness with specific detailed address/area
-    if (city) {
-        return {
-            ...baseSchema,
-            name: `Nexolance - ${city.name}`,
-            areaServed: {
-                '@type': 'City',
-                name: city.name,
-                sameAs: `https://en.wikipedia.org/wiki/${city.name.replace(' ', '_')},_Kansas`
-            },
-            description: `SEO and Web Design services specifically for business owners in ${city.name}, Kansas.`,
-            aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: '4.9',
-                reviewCount: '127'
+export function generateServiceSchema(service: any, city?: any) {
+    const cityName = city ? city.name : 'Kansas';
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        'name': `${service.name} in ${cityName}`,
+        'serviceType': service.name,
+        'provider': {
+            '@type': 'LocalBusiness',
+            'name': SITE_NAME,
+            'url': SITE_URL
+        },
+        'areaServed': {
+            '@type': 'State',
+            'name': 'Kansas'
+        },
+        'description': service.shortDescription
+    };
+}
+
+export function generateFAQSchema(faqItems: { question: string, answer: string }[]) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': faqItems.map(item => ({
+            '@type': 'Question',
+            'name': item.question,
+            'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': item.answer
             }
-        };
-    }
+        }))
+    };
+}
 
-    // If Service Page -> Service Schema
-    if (service) {
-        return {
-            '@context': 'https://schema.org',
-            '@type': 'Service',
-            serviceType: service.name,
-            provider: baseSchema,
-            areaServed: {
-                '@type': 'State',
-                name: 'Kansas'
-            },
-            description: `Professional ${service.name} services optimizing for ${service.multiplier}x ROI.`
-        };
-    }
-
-    // Default Organization
+export function generateBreadcrumbSchema(items: { name: string, item: string }[]) {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': items.map((item, index) => ({
+            '@type': 'ListItem',
+            'position': index + 1,
+            'name': item.name,
+            'item': `${SITE_URL}${item.item}`
+        }))
+    };
+}
+export function generateOrganizationSchema() {
     return {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'Nexolance',
-        url: BASE_URL,
-        sameAs: [
-            'https://www.facebook.com/nexolance',
+        'name': SITE_NAME,
+        'url': SITE_URL,
+        'logo': `${SITE_URL}/icon.png`,
+        'sameAs': [
+            'https://facebook.com/nexolance',
             'https://twitter.com/nexolance',
-            'https://www.linkedin.com/company/nexolance'
-        ]
+            'https://linkedin.com/company/nexolance'
+        ],
+        'contactPoint': {
+            '@type': 'ContactPoint',
+            'telephone': '+1-816-367-9231',
+            'contactType': 'customer service'
+        }
     };
 }

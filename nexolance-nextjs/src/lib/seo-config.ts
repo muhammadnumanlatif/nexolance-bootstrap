@@ -2,17 +2,18 @@ import { LOCATIONS, SERVICES, INDUSTRIES } from '@/data/constants';
 import { Metadata } from 'next';
 
 const SITE_NAME = 'Nexolance';
-const SITE_URL = 'https://nexolance.com'; // Replace with actual URL
+const SITE_URL = 'https://nexolance.agency';
 const DEFAULT_LOCALE = 'en_US';
 
 type PageContext = {
     city?: typeof LOCATIONS[0];
     service?: typeof SERVICES[0];
     industry?: typeof INDUSTRIES[0];
+    path?: string; // Add path for dynamic canonicals
 };
 
 export function generateSmartMetadata(context: PageContext): Metadata {
-    const { city, service, industry } = context;
+    const { city, service, industry, path = '' } = context;
 
     let title = `${SITE_NAME} | Premier Digital Marketing Agency in Kansas`;
     let description = 'Nexolance helps Kansas businesses dominate local search, generate qualified leads, and grow revenue through data-driven SEO and independent strategies.';
@@ -47,13 +48,27 @@ export function generateSmartMetadata(context: PageContext): Metadata {
         description = `Grow your ${industry.name} practice in ${city.name} with our specialized local SEO strategies. Exclusive to 1 partner per zone.`;
     }
 
+    const canonicalUrl = `${SITE_URL}${path}`;
+
     return {
         title,
         description,
+        robots: {
+            index: true,
+            follow: true,
+            nocache: true,
+            googleBot: {
+                index: true,
+                follow: true,
+                'max-video-preview': -1,
+                'max-image-preview': 'large',
+                'max-snippet': -1,
+            },
+        },
         openGraph: {
             title,
             description,
-            url: SITE_URL,
+            url: canonicalUrl,
             siteName: SITE_NAME,
             locale: DEFAULT_LOCALE,
             type: 'website',
@@ -64,10 +79,11 @@ export function generateSmartMetadata(context: PageContext): Metadata {
             description,
         },
         icons: {
-            icon: '/favicon.ico',
+            icon: '/icon.png',
+            apple: '/apple-icon.png',
         },
         alternates: {
-            canonical: SITE_URL,
+            canonical: canonicalUrl,
         }
     };
 }

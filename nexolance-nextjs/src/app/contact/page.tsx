@@ -1,10 +1,10 @@
 
 import QuotePage, { metadata as quoteMetadata } from '../quote/page';
 
-export const metadata = {
-    ...quoteMetadata,
-    title: 'Contact Us | Nexolance Kansas',
-};
+import { generateSmartMetadata } from '@/lib/seo-config';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = generateSmartMetadata({ path: '/contact' });
 
 export default function ContactPage() {
     return <QuotePage />;

@@ -1,60 +1,49 @@
 import Link from 'next/link';
 import { LOCATIONS } from '@/data/constants';
 import { MapPin } from 'lucide-react';
-
 import { Metadata } from 'next';
+import { Row, Col, Card } from 'react-bootstrap';
+import { generateSmartMetadata } from '@/lib/seo-config';
+import StandardPage from '@/components/layout/StandardPage';
 
 export async function generateMetadata(): Promise<Metadata> {
-    return {
-        title: `Kansas Service Areas | Serving ${LOCATIONS.length} Cities`,
-        description: `Find your local Nexolance team. We serve businesses across ${LOCATIONS[0].name}, ${LOCATIONS[1].name}, ${LOCATIONS[2].name}, and ${LOCATIONS.length - 3} other major Kansas hubs.`,
-    };
+    return generateSmartMetadata({ path: '/kansas/locations' });
 }
 
 export default function LocationsIndexPage() {
     return (
-        <div className="bg-white">
-            <section className="py-20 bg-slate-900 border-b border-white/10">
-                <div className="container mx-auto px-4 text-center">
-                    <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">Service Locations</h1>
-                    <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-                        Local expertise, statewide reach. Select your city to get started.
-                    </p>
-                </div>
-            </section>
-
-            <section className="py-20 container mx-auto px-4">
-                <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    {LOCATIONS.map((city) => (
-                        <div key={city.slug} className="group flex flex-col h-full">
-                            <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-xl hover:border-primary transition-all duration-300 flex-1 flex flex-col">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div className="p-2 bg-blue-50 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
-                                        <MapPin className="w-6 h-6 text-primary group-hover:text-white" />
-                                    </div>
-                                    <h3 className="text-xl font-bold text-slate-900">{city.name}</h3>
+        <StandardPage>
+            <h2 className="display-4 fw-bold mb-5 text-center text-dark">Service Locations</h2>
+            <Row className="g-4">
+                {LOCATIONS.map((city) => (
+                    <Col key={city.slug} md={6} lg={4} xl={3}>
+                        <Card className="h-100 border-0 shadow-sm p-4 hover-lift">
+                            <div className="d-flex align-items-center gap-3 mb-4">
+                                <div className="p-2 bg-primary bg-opacity-10 rounded-3 text-primary">
+                                    <MapPin size={24} />
                                 </div>
+                                <h3 className="h5 fw-bold text-dark mb-0">{city.name}</h3>
+                            </div>
 
-                                <div className="flex-1 space-y-2 mb-6">
-                                    <Link href={`/kansas/seo-services/${city.slug}`} className="block text-sm text-slate-600 hover:text-primary py-1 border-b border-slate-50 last:border-0 hover:pl-2 transition-all">
-                                        SEO Services
-                                    </Link>
-                                    <Link href={`/kansas/local-services/${city.slug}`} className="block text-sm text-slate-600 hover:text-green-600 py-1 border-b border-slate-50 last:border-0 hover:pl-2 transition-all">
-                                        Industry Solutions
-                                    </Link>
-                                    <Link href={`/kansas/web-design/${city.slug}`} className="block text-sm text-slate-600 hover:text-pink-600 py-1 border-b border-slate-50 last:border-0 hover:pl-2 transition-all">
-                                        Web Design
-                                    </Link>
-                                </div>
-
-                                <Link href={`/locations/${city.slug}`} className="w-full py-2 text-center text-sm font-bold bg-slate-50 text-slate-700 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors">
-                                    View Market Profile
+                            <div className="list-group list-group-flush mb-4">
+                                <Link href={`/kansas/seo-services/${city.slug}`} className="list-group-item list-group-item-action border-0 px-0 py-2 text-muted small hover-primary transition-all">
+                                    SEO Services
+                                </Link>
+                                <Link href={`/kansas/local-services/${city.slug}`} className="list-group-item list-group-item-action border-0 px-0 py-2 text-muted small hover-success transition-all">
+                                    Industry Solutions
+                                </Link>
+                                <Link href={`/kansas/web-design/${city.slug}`} className="list-group-item list-group-item-action border-0 px-0 py-2 text-muted small hover-danger transition-all">
+                                    Web Design
                                 </Link>
                             </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-        </div>
+
+                            <Link href={`/locations/${city.slug}`} className="btn btn-light w-100 fw-bold py-2 mt-auto">
+                                View Market Profile
+                            </Link>
+                        </Card>
+                    </Col>
+                ))}
+            </Row>
+        </StandardPage>
     );
 }

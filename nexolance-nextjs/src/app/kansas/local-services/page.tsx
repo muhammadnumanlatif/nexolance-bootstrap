@@ -1,8 +1,8 @@
-import { LOCATIONS } from '@/data/constants';
+import { LOCATIONS, INDUSTRIES } from '@/data/constants';
 import Link from 'next/link';
-
 import { Metadata } from 'next';
-import { INDUSTRIES } from '@/data/constants';
+import { Row, Col, Card } from 'react-bootstrap';
+import StandardPage from '@/components/layout/StandardPage';
 
 export async function generateMetadata(): Promise<Metadata> {
     return {
@@ -13,16 +13,20 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function LocalServicesIndex() {
     return (
-        <div className="container mx-auto px-4 py-20">
-            <h1 className="text-4xl font-bold mb-8 text-center">Local Industry Solutions</h1>
-            <div className="grid md:grid-cols-3 gap-4">
+        <StandardPage service="local-services">
+            <h2 className="display-4 fw-bold mb-5 text-center text-dark">Local Industry Solutions</h2>
+            <Row className="g-4">
                 {LOCATIONS.map(city => (
-                    <Link key={city.slug} href={`/kansas/local-services/${city.slug}`} className="block p-6 border rounded-xl hover:shadow-lg hover:border-green-600 transition-all">
-                        <h2 className="text-xl font-bold">{city.name} Industries</h2>
-                        <p className="text-slate-500">View niches in {city.name}</p>
-                    </Link>
+                    <Col key={city.slug} md={6} lg={4}>
+                        <Link key={city.slug} href={`/kansas/local-services/${city.slug}`} className="text-decoration-none">
+                            <Card className="p-4 border shadow-sm hover-shadow transition-all h-100">
+                                <h2 className="h4 fw-bold text-dark mb-1">{city.name} Industries</h2>
+                                <p className="text-muted small mb-0">View specialized niches in {city.name}</p>
+                            </Card>
+                        </Link>
+                    </Col>
                 ))}
-            </div>
-        </div>
+            </Row>
+        </StandardPage>
     );
 }

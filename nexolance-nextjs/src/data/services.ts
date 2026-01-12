@@ -19,8 +19,8 @@ export const services: Service[] = [
         pricing: 'Custom quotes based on needs',
     },
     {
-        name: 'Local SEO',
-        slug: 'local-seo',
+        name: 'Local Services SEO',
+        slug: 'local-services',
         shortDescription: 'Dominate your local market with specialized map pack and location-based optimization.',
         icon: 'map-marker',
         benefits: ['Top Google Maps rankings', 'Increased foot traffic', 'More local phone calls', 'Better online reputation', 'Community visibility'],
@@ -38,7 +38,7 @@ export const services: Service[] = [
     },
     {
         name: 'E-commerce SEO',
-        slug: 'ecommerce-seo',
+        slug: 'ecommerce-services',
         shortDescription: 'Drive more sales to your online store with product and category page optimization.',
         icon: 'shopping-cart',
         benefits: ['Increased product visibility', 'Higher average order value', 'Reduced cart abandonment', 'Brand authority', 'Scalable revenue'],

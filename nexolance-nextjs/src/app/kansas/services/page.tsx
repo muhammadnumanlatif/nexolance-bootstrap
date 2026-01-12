@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { SERVICES } from '@/data/constants';
-import { ArrowRight, Layers } from 'lucide-react';
-
+import { ArrowRight } from 'lucide-react';
 import { Metadata } from 'next';
+import { Container, Row, Col, Card } from 'react-bootstrap';
 
 export async function generateMetadata(): Promise<Metadata> {
     return {
@@ -14,50 +14,71 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function ServicesIndexPage() {
     return (
         <div className="bg-white">
-            <section className="py-20 bg-slate-50 border-b border-slate-200">
-                <div className="container mx-auto px-4 text-center">
-                    <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">Our Services</h1>
-                    <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+            <section className="py-5 py-lg-10 bg-light border-bottom">
+
+                <Container className="text-center">
+                    <h1 className="display-4 fw-extrabold text-dark mb-4">Our Services</h1>
+                    <p className="lead text-muted max-w-2xl mx-auto">
                         Data-driven strategies tailored for Kansas businesses. Choose a specialized service to learn more.
                     </p>
-                </div>
+                </Container>
             </section>
 
-            <section className="py-20 container mx-auto px-4">
-                <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                    <Link href="/kansas/seo-services" className="group p-8 rounded-2xl border border-slate-200 hover:border-primary hover:shadow-xl transition-all">
-                        <div className="flex items-center justify-between mb-4">
-                            <h2 className="text-2xl font-bold text-slate-900 group-hover:text-primary">SEO Services</h2>
-                            <ArrowRight className="text-slate-300 group-hover:text-primary transition-colors" />
-                        </div>
-                        <p className="text-slate-600">Rank #1 on Google across Kansas cities.</p>
-                    </Link>
+            <section className="py-5 py-lg-10">
+                <Container>
+                    <Row className="g-4 justify-content-center">
+                        <Col md={6} lg={5}>
+                            <Link href="/kansas/seo-services" className="text-decoration-none">
+                                <Card className="p-4 p-md-5 rounded-4 border-2 h-100 hover-shadow transition-all border-primary-subtle">
+                                    <div className="d-flex align-items-center justify-content-between mb-3">
+                                        <h2 className="display-6 fw-bold text-dark mb-0 h4">SEO Services</h2>
+                                        <ArrowRight className="text-primary" />
+                                    </div>
+                                    <p className="text-muted mb-0">Rank #1 on Google across Kansas cities.</p>
+                                </Card>
+                            </Link>
+                        </Col>
 
-                    <Link href="/kansas/local-services" className="group p-8 rounded-2xl border border-slate-200 hover:border-green-500 hover:shadow-xl transition-all">
-                        <div className="flex items-center justify-between mb-4">
-                            <h2 className="text-2xl font-bold text-slate-900 group-hover:text-green-600">Local Services SEO</h2>
-                            <ArrowRight className="text-slate-300 group-hover:text-green-600 transition-colors" />
-                        </div>
-                        <p className="text-slate-600">Industry-specific growth for niche markets.</p>
-                    </Link>
+                        <Col md={6} lg={5}>
+                            <Link href="/kansas/local-services" className="text-decoration-none">
+                                <Card className="p-4 p-md-5 rounded-4 border-2 h-100 hover-shadow transition-all border-success-subtle">
+                                    <div className="d-flex align-items-center justify-content-between mb-3">
+                                        <h2 className="display-6 fw-bold text-dark mb-0 h4">Local Services SEO</h2>
+                                        <ArrowRight className="text-success" />
+                                    </div>
+                                    <p className="text-muted mb-0">Industry-specific growth for niche markets.</p>
+                                </Card>
+                            </Link>
+                        </Col>
 
-                    <Link href="/kansas/ecommerce-services" className="group p-8 rounded-2xl border border-slate-200 hover:border-purple-500 hover:shadow-xl transition-all">
-                        <div className="flex items-center justify-between mb-4">
-                            <h2 className="text-2xl font-bold text-slate-900 group-hover:text-purple-600">Ecommerce SEO</h2>
-                            <ArrowRight className="text-slate-300 group-hover:text-purple-600 transition-colors" />
-                        </div>
-                        <p className="text-slate-600">Drive sales for your online store.</p>
-                    </Link>
+                        <Col md={6} lg={5}>
+                            <Link href="/kansas/ecommerce-services" className="text-decoration-none">
+                                <Card className="p-4 p-md-5 rounded-4 border-2 h-100 hover-shadow transition-all border-info-subtle">
+                                    <div className="d-flex align-items-center justify-content-between mb-3">
+                                        <h2 className="display-6 fw-bold text-dark mb-0 h4">Ecommerce SEO</h2>
+                                        <ArrowRight className="text-info" />
+                                    </div>
+                                    <p className="text-muted mb-0">Drive sales for your online store.</p>
+                                </Card>
+                            </Link>
+                        </Col>
 
-                    <Link href="/kansas/web-design" className="group p-8 rounded-2xl border border-slate-200 hover:border-pink-500 hover:shadow-xl transition-all">
-                        <div className="flex items-center justify-between mb-4">
-                            <h2 className="text-2xl font-bold text-slate-900 group-hover:text-pink-600">Web Design</h2>
-                            <ArrowRight className="text-slate-300 group-hover:text-pink-600 transition-colors" />
-                        </div>
-                        <p className="text-slate-600">High-converting websites optimized for speed.</p>
-                    </Link>
-                </div>
+                        <Col md={6} lg={5}>
+                            <Link href="/kansas/web-design" className="text-decoration-none">
+                                <Card className="p-4 p-md-5 rounded-4 border-2 h-100 hover-shadow transition-all border-danger-subtle">
+                                    <div className="d-flex align-items-center justify-content-between mb-3">
+                                        <h2 className="display-6 fw-bold text-dark mb-0 h4">Web Design</h2>
+                                        <ArrowRight className="text-danger" />
+                                    </div>
+                                    <p className="text-muted mb-0">High-converting websites optimized for speed.</p>
+                                </Card>
+                            </Link>
+                        </Col>
+                    </Row>
+                </Container>
             </section>
+
+
         </div>
     );
 }
