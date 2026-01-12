@@ -6,9 +6,9 @@
 ```
 Framework Preset: Next.js
 Root Directory: ./
-Build Command: next build
-Output Directory: .next
-Install Command: npm install
+Build Command: (leave empty - auto-detected)
+Output Directory: (leave empty - auto-detected)
+Install Command: (leave empty - auto-detected)
 Node.js Version: 20.x
 ```
 

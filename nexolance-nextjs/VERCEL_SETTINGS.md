@@ -24,18 +24,21 @@ Next.js
 
 ### Build Command
 ```
-next build
+(leave empty)
 ```
+*Vercel auto-detects: `next build`*
 
 ### Output Directory
 ```
-.next
+(leave empty)
 ```
+*Vercel auto-detects: `.next`*
 
 ### Install Command
 ```
-npm install
+(leave empty)
 ```
+*Vercel auto-detects: `npm install`*
 
 ### Development Command
 ```
