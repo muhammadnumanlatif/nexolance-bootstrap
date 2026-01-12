@@ -34,7 +34,9 @@ $breakpoints: (
 
 @mixin media-down($breakpoint) {
     @if map-has-key($breakpoints, $breakpoint) {
-        @media (max-width: map-get($breakpoints, $breakpoint) - 0.02) {
+        $max-width: map-get($breakpoints, $breakpoint) - 0.02px;
+
+        @media (max-width: $max-width) {
             @content;
         }
     }
